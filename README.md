@@ -14,8 +14,9 @@ Node 24 (see `.nvmrc`) and npm.
 
 ```sh
 npm ci
+npx playwright install chromium   # once: the build prints the CV to PDF with it
 npm run dev       # dev server at http://localhost:4321/portfolio/
-npm run build     # type-check (astro check) and build to dist/
+npm run build     # type-check (astro check), build to dist/ and print the CV PDFs into it
 npm run preview   # serve the built dist/
 ```
 
@@ -155,6 +156,13 @@ ATS systems read it in order. Printed, it fills A4 pages without the header, and
 experience or project entry is split between pages. Its link to the portfolio carries
 `?ref=cv` and is absolute, so it still works in a PDF.
 
+"Download CV" in the contact section gives the PDF of the page's language, at a fixed
+address you can also link to directly: `/en/cv/wojciech-piekielny-cv-en.pdf` and
+`/pl/cv/wojciech-piekielny-cv-pl.pdf` (under the site root). The PDFs are not in the
+repository: `npm run build` prints them from the built CV pages with Playwright's Chromium
+(`npm run cv:pdf`, `scripts/cv-pdf.ts`), so every deploy publishes a PDF that matches the
+page. Their text can be selected and copied, which is also how ATS systems read them.
+
 ## Languages
 
 Pages live under `/en/` and `/pl/`. The site root `/` picks one: the choice saved
@@ -165,9 +173,10 @@ Every page declares `hreflang` alternates for both languages and `x-default` (En
 ## Deployment
 
 `.github/workflows/ci.yml` builds and tests every pull request and every push
-to `main` and `portfolio`. On `main`, once tests pass, the site is built with
-the official Astro action and published to GitHub Pages. Failing tests block
-the deploy.
+to `main` and `portfolio`. Both the tests and the deploy build with `npm run build`,
+so the tested output includes the CV PDFs. On `main`, once tests pass, the site is
+built with the official Astro action and published to GitHub Pages. Failing tests
+block the deploy.
 
 The published URL and base path are set in `site.config.ts`.
 
@@ -175,6 +184,16 @@ The published URL and base path are set in `site.config.ts`.
 
 - Every page passes its own title and description to `BaseLayout`, written in
   the page's language (`src/components/Seo.astro` renders them).
+- Every page has Open Graph and Twitter Card tags, so a link shared on LinkedIn
+  or in a messenger shows a preview card. Each language's home page and every
+  case study get a preview image of their own, drawn at build time in the site
+  palette by `src/pages/og/[...image].ts` (astro-og-canvas): the name and
+  headline for the home page, the project name, summary and author for a case
+  study. A new case study gets its image with no code changes. Other pages (the
+  CV, the site root) show their language's home page image. The text comes from
+  `src/lib/previews.ts`; the colors from `src/styles/global.css`. The images
+  use Noto Sans from `src/assets/fonts/` (SIL Open Font License), because the
+  default font has no Polish letters.
 - `@astrojs/sitemap` writes `sitemap-index.xml` with every language page and
   its hreflang alternates. The root `/` is left out because it only redirects
   to a language.
