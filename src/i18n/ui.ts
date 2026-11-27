@@ -4,12 +4,16 @@ import type { Locale } from './locales';
 
 const en = {
   'languageSwitcher.label': 'Language',
+  'hero.projects': 'Projects',
+  'hero.contact': 'Contact',
 } as const;
 
 export type UiKey = keyof typeof en;
 
 const pl: Record<UiKey, string> = {
   'languageSwitcher.label': 'Język',
+  'hero.projects': 'Projekty',
+  'hero.contact': 'Kontakt',
 };
 
 const dictionaries: Record<Locale, Record<UiKey, string>> = { en, pl };

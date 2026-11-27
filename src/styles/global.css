@@ -1,1 +1,39 @@
 @import 'tailwindcss';
+
+/*
+ * Palette: the only place colors are defined. Use these tokens (bg-canvas, bg-surface, text-fg,
+ * text-fg-muted, text-accent, border-accent, border-line, …) instead of Tailwind's default colors.
+ * Dark navy background, blue surfaces, light cyan accent, light text. Every text color passes
+ * WCAG AA (4.5:1) on canvas, surface and surface-raised; the lowest pair is fg-muted on
+ * surface-raised at 6.3:1. Text on an accent fill uses canvas (11.3:1).
+ */
+@theme {
+  --color-canvas: #0a1930;
+  --color-surface: #112a4d;
+  --color-surface-raised: #183a66;
+  --color-line: #2b5185;
+  --color-accent: #5ce1f2;
+  --color-accent-hover: #9aedf7;
+  --color-fg: #f1f5f9;
+  --color-fg-muted: #b3c1d4;
+}
+
+@layer base {
+  /* Dark theme only, whatever the visitor's system preference. */
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}

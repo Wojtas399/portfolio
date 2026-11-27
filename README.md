@@ -44,10 +44,22 @@ source of truth, Polish its translation. The build fails when an entry is
 missing in either language (collections use `localizedGlob()` from
 `src/i18n/localized-glob.ts`).
 
-- `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page.
+- `src/content/profile/<locale>/profile.yaml`: name, role, the hero's positioning line
+  (`headline`) and sentence (`intro`), and the photo's alt text.
+
+The hero photo is `src/assets/profile/portrait.jpg` (now a placeholder). Replace it with a
+JPEG of the same name, at least 576 × 576 px; the build crops it to a square and serves
+AVIF and WebP in several sizes.
 
 Interface text (labels, buttons, section headings) lives in `src/i18n/ui.ts`.
 Add a key to the English dictionary and `astro check` fails until Polish has it too.
+
+## Colors
+
+The site has a dark theme only. Its palette (navy background, blue surfaces, cyan accent,
+light text) is defined once, as Tailwind theme tokens in `src/styles/global.css`: use
+`bg-canvas`, `bg-surface`, `text-fg`, `text-fg-muted`, `text-accent` and friends rather than
+Tailwind's default colors. A test checks every page for WCAG AA text contrast.
 
 ## Languages
 
