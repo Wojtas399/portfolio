@@ -4,12 +4,28 @@ import type { Locale } from './locales';
 
 const en = {
   'languageSwitcher.label': 'Language',
+  'projects.heading': 'Projects',
+  'projects.other': 'Other projects',
+  'projects.technologies': 'Technologies',
+  'projects.platforms': 'Platforms',
+  'projects.period': 'Active',
+  'projects.present': 'present',
+  'projects.repoLink': 'Code on GitHub',
+  'projects.screenshotsPending': 'Screenshots coming soon',
 } as const;
 
 export type UiKey = keyof typeof en;
 
 const pl: Record<UiKey, string> = {
   'languageSwitcher.label': 'Język',
+  'projects.heading': 'Projekty',
+  'projects.other': 'Inne projekty',
+  'projects.technologies': 'Technologie',
+  'projects.platforms': 'Platformy',
+  'projects.period': 'Okres aktywności',
+  'projects.present': 'obecnie',
+  'projects.repoLink': 'Kod na GitHubie',
+  'projects.screenshotsPending': 'Screenshoty wkrótce',
 };
 
 const dictionaries: Record<Locale, Record<UiKey, string>> = { en, pl };

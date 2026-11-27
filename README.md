@@ -45,6 +45,13 @@ missing in either language (collections use `localizedGlob()` from
 `src/i18n/localized-glob.ts`).
 
 - `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page.
+- `src/content/projects/<locale>/<slug>.md`: projects on the home page. Featured ones
+  (`featured: true`) get a large card, the rest sit under "Other projects"; `order` sorts
+  each group. Screenshots live in `src/assets/projects/<slug>/`, and the first one is shown
+  on the card. Mark screenshots that already show a phone around the app with
+  `includesDeviceFrame: true`; the others get a phone frame drawn in CSS. The Markdown body
+  of a featured project is its case study. Only `summary`, screenshot `alt` texts and the
+  body are translated: the build fails when any other field differs between languages.
 
 Interface text (labels, buttons, section headings) lives in `src/i18n/ui.ts`.
 Add a key to the English dictionary and `astro check` fails until Polish has it too.
