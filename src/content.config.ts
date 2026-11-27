@@ -1,10 +1,11 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { localizedGlob } from './i18n/localized-glob';
 
-// One file per language, named after its locale: profile/en.yaml -> entry id "en".
+// Every collection uses localizedGlob(): one file per language under <collection>/<locale>/,
+// and the build fails when any entry lacks a translation.
 const profile = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './src/content/profile' }),
+  loader: localizedGlob({ pattern: '**/*.yaml', base: './src/content/profile' }),
   schema: z.object({
     name: z.string().min(1),
     role: z.string().min(1),

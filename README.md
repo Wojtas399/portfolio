@@ -29,6 +29,7 @@ everything in `tests/`.
 npx playwright install chromium   # once, downloads the browser
 npm test
 npx playwright test --ui          # interactive runner
+PREVIEW_PORT=4400 npm test        # another port, e.g. to run two checkouts at once
 ```
 
 ## Content
@@ -37,7 +38,23 @@ Site content lives in Astro content collections under `src/content/`,
 validated by Zod schemas in `src/content.config.ts`. A missing or invalid
 field fails the build.
 
-- `src/content/profile/<locale>.yaml`: name and role shown on the home page.
+Every collection has one file per language: `src/content/<collection>/<locale>/<id>.<ext>`.
+Files with the same `<id>` are language versions of one entry. English is the
+source of truth, Polish its translation. The build fails when an entry is
+missing in either language (collections use `localizedGlob()` from
+`src/i18n/localized-glob.ts`).
+
+- `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page.
+
+Interface text (labels, buttons, section headings) lives in `src/i18n/ui.ts`.
+Add a key to the English dictionary and `astro check` fails until Polish has it too.
+
+## Languages
+
+Pages live under `/en/` and `/pl/`. The site root `/` picks one: the choice saved
+by the header language switcher, else the browser language (`pl*` → Polish,
+anything else → English). Without JavaScript it shows links to both versions.
+Every page declares `hreflang` alternates for both languages and `x-default` (English).
 
 ## Deployment
 

@@ -1,5 +1,46 @@
 ---
+// The site root picks the language before anything renders: the choice saved by the
+// language switcher, else the browser language (pl, pl-PL -> Polish), else English.
+// The script is inline, so the redirect costs no extra request.
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { defaultLocale, locales } from '../i18n/locales';
+import { preferredLocaleKey } from '../i18n/preference';
+import { languageNames } from '../i18n/ui';
+import { getProfile } from '../lib/profile';
 
-return Astro.redirect(getRelativeLocaleUrl('en'));
+const profile = await getProfile(defaultLocale);
+const localeUrls = Object.fromEntries(locales.map((locale) => [locale, getRelativeLocaleUrl(locale)]));
 ---
+
+<BaseLayout title={`${profile.name} · ${profile.role}`}>
+  <script slot="head" is:inline define:vars={{ localeUrls, defaultLocale, preferredLocaleKey }}>
+    let locale = null;
+    try {
+      locale = localStorage.getItem(preferredLocaleKey);
+    } catch {
+      // Storage blocked: fall back to the browser language.
+    }
+    if (!Object.hasOwn(localeUrls, locale)) {
+      const language = (navigator.language || '').toLowerCase().split('-')[0];
+      locale = Object.hasOwn(localeUrls, language) ? language : defaultLocale;
+    }
+    location.replace(localeUrls[locale] + location.search + location.hash);
+  </script>
+  <noscript>
+    <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-6 px-6">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{profile.name}</h1>
+      <ul class="flex gap-6 text-xl">
+        {
+          locales.map((locale) => (
+            <li>
+              <a href={localeUrls[locale]} hreflang={locale} lang={locale} class="text-cyan-300 underline">
+                {languageNames[locale]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </noscript>
+</BaseLayout>

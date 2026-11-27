@@ -1,9 +1,7 @@
-import { getEntry } from 'astro:content';
+import { getLocalizedEntry } from '../i18n/content';
+import type { Locale } from '../i18n/locales';
 
-export async function getProfile(locale: string) {
-  const entry = await getEntry('profile', locale);
-  if (!entry) {
-    throw new Error(`Missing profile for locale "${locale}" in src/content/profile/`);
-  }
+export async function getProfile(locale: Locale) {
+  const entry = await getLocalizedEntry('profile', locale, 'profile');
   return entry.data;
 }

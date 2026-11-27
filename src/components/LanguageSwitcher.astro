@@ -1,0 +1,50 @@
+---
+// Links to the current page in every language and remembers the visitor's choice.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { locales } from '../i18n/locales';
+import type { Locale } from '../i18n/locales';
+import { parsePageUrl } from '../i18n/routing';
+import { languageNames, useTranslations } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { path } = parsePageUrl(Astro.url);
+const t = useTranslations(locale);
+---
+
+<nav aria-label={t('languageSwitcher.label')}>
+  <ul class="flex gap-3 text-sm">
+    {
+      locales.map((target) => (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(target, path)}
+            hreflang={target}
+            lang={target}
+            aria-current={target === locale ? 'page' : undefined}
+            data-preferred-locale={target}
+            class="text-slate-300 hover:text-cyan-300 aria-[current=page]:font-semibold aria-[current=page]:text-cyan-300"
+          >
+            {languageNames[target]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  import { isLocale } from '../i18n/locales';
+  import { saveLocale } from '../i18n/preference';
+
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[data-preferred-locale]') : null;
+    const locale = link?.getAttribute('data-preferred-locale');
+    if (isLocale(locale)) {
+      saveLocale(locale);
+    }
+  });
+</script>

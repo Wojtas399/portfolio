@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import { basePath } from './site.config';
 
-const port = 4322;
+// PREVIEW_PORT lets parallel checkouts run their suites side by side.
+const port = Number(process.env.PREVIEW_PORT ?? 4322);
 const baseURL = `http://localhost:${port}${basePath}/`;
 
 export default defineConfig({
