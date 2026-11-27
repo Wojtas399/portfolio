@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import ExperienceSection from '../../components/ExperienceSection.astro';
+import Hero from '../../components/Hero.astro';
 import HowIWork from '../../components/HowIWork.astro';
 import { locales } from '../../i18n/locales';
 import type { Locale } from '../../i18n/locales';
@@ -17,10 +18,7 @@ const profile = await getProfile(locale);
 
 <BaseLayout title={`${profile.name} · ${profile.role}`} description={profile.description}>
   <main>
-    <div class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-2 px-6">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{profile.name}</h1>
-      <p class="text-xl text-cyan-300">{profile.role}</p>
-    </div>
+    <Hero locale={locale} />
 
     <ExperienceSection locale={locale} />
 

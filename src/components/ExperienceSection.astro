@@ -14,27 +14,27 @@ const entries = await getExperience(locale);
 const { education } = await getProfile(locale);
 ---
 
-<section id="experience" aria-labelledby="experience-heading" class="mx-auto max-w-3xl px-6 py-16">
+<section id="experience" aria-labelledby="experience-heading" class="mx-auto max-w-5xl px-6 py-16">
   <h2 id="experience-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">{t('experience.heading')}</h2>
 
-  <ol class="mt-8 space-y-8 border-l border-slate-700 pl-6">
+  <ol class="mt-8 space-y-8 border-l border-line pl-6">
     {
       entries.map(({ company, role, employment, start, end, description, technologies }) => (
         <li class="relative">
-          <span aria-hidden="true" class="absolute top-2 -left-[1.8rem] size-2.5 rounded-full bg-cyan-300" />
+          <span aria-hidden="true" class="absolute top-2 -left-[1.8rem] size-2.5 rounded-full bg-accent" />
           <h3 class="text-lg font-semibold">{company}</h3>
-          <p class="text-cyan-300">{role}</p>
-          <p class="text-sm text-slate-400">
+          <p class="text-accent">{role}</p>
+          <p class="text-sm text-fg-muted">
             <time datetime={start}>{formatYearMonth(start, locale)}</time>
             {' – '}
             {end ? <time datetime={end}>{formatYearMonth(end, locale)}</time> : t('experience.present')}
             {' · '}
             {employment}
           </p>
-          <p class="mt-2 text-slate-300">{description}</p>
+          <p class="mt-2 text-fg-muted">{description}</p>
           <ul aria-label={t('experience.technologies')} class="mt-3 flex flex-wrap gap-2">
             {technologies.map((technology) => (
-              <li class="rounded-full border border-slate-700 px-3 py-0.5 text-xs text-slate-300">{technology}</li>
+              <li class="rounded-full border border-line px-3 py-0.5 text-xs text-fg-muted">{technology}</li>
             ))}
           </ul>
         </li>
@@ -42,8 +42,8 @@ const { education } = await getProfile(locale);
     }
   </ol>
 
-  <p class="mt-10 text-slate-300">
-    <span class="font-semibold text-slate-100">{t('experience.education')}:</span>{' '}
+  <p class="mt-10 text-fg-muted">
+    <span class="font-semibold text-fg">{t('experience.education')}:</span>{' '}
     {education.school}, <span class="whitespace-nowrap">{education.start}–{education.end}</span>
   </p>
 </section>

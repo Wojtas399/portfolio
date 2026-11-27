@@ -20,9 +20,9 @@ const links = [
 ];
 ---
 
-<section id="contact" aria-labelledby="contact-heading" class="mx-auto max-w-3xl px-6 py-16">
+<section id="contact" aria-labelledby="contact-heading" class="mx-auto max-w-5xl px-6 py-16">
   <h2 id="contact-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">{t('contact.heading')}</h2>
-  <p class="mt-4 text-slate-300">{t('contact.lead')}</p>
+  <p class="mt-4 text-fg-muted">{t('contact.lead')}</p>
 
   <ul class="mt-8 space-y-3">
     {
@@ -30,10 +30,10 @@ const links = [
         <li>
           <a
             href={href}
-            class="flex flex-col gap-x-4 gap-y-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 hover:border-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:flex-row sm:items-baseline"
+            class="flex flex-col gap-x-4 gap-y-1 rounded-lg border border-line bg-surface px-4 py-3 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-row sm:items-baseline"
           >
-            <span class="font-semibold text-cyan-300 sm:w-24">{label}</span>{' '}
-            <span class="text-slate-300 [overflow-wrap:anywhere]">{address}</span>
+            <span class="font-semibold text-accent sm:w-24">{label}</span>{' '}
+            <span class="text-fg-muted [overflow-wrap:anywhere]">{address}</span>
           </a>
         </li>
       ))
