@@ -1,13 +1,13 @@
 ---
 // A featured project's case study, from the Markdown body of its Projects entry.
 // The body's "##" sections are checked at build time (src/lib/case-studies.ts).
-import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GitHubIcon from '../../../components/GitHubIcon.astro';
-import PhoneFrame from '../../../components/PhoneFrame.astro';
+import Period from '../../../components/Period.astro';
 import ScreenRecording from '../../../components/ScreenRecording.astro';
+import Screenshot from '../../../components/Screenshot.astro';
 import { sharedId } from '../../../i18n/content';
 import { locales } from '../../../i18n/locales';
 import type { Locale } from '../../../i18n/locales';
@@ -39,15 +39,13 @@ const sections = headings.filter(({ depth }) => depth === 2);
 const profile = await getProfile(locale);
 const projectsOnHome = `${getRelativeLocaleUrl(locale)}#projects`;
 
-const monthFormat = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const formatMonth = (yearMonth: string) => monthFormat.format(new Date(`${yearMonth}-01T00:00:00Z`));
 // Rendered widths in the strip below: screenshots in h-64 items, the recording in an h-[32rem] one, big enough
 // for the browser's play and full screen controls.
 const screenshotWidth = 125;
 const recordingWidth = 230;
 ---
 
-<BaseLayout title={`${t('caseStudy.title').replace('{project}', name)} · ${profile.name}`} description={summary}>
+<BaseLayout title={`${t('caseStudy.title', { project: name })} · ${profile.name}`} description={summary}>
   <main class="mx-auto max-w-3xl px-6 pb-20">
     <a href={projectsOnHome} class="text-sm text-fg-muted underline-offset-4 hover:text-accent hover:underline">
       <span aria-hidden="true">←</span>{' '}
@@ -70,9 +68,7 @@ const recordingWidth = 230;
         <dd>{platforms.join(' · ')}</dd>
         <dt class="text-fg-muted">{t('projects.period')}</dt>
         <dd>
-          <time datetime={period.start}>{formatMonth(period.start)}</time>
-          {' – '}
-          {period.end ? <time datetime={period.end}>{formatMonth(period.end)}</time> : t('projects.present')}
+          <Period locale={locale} start={period.start} end={period.end} />
         </dd>
       </dl>
       <a
@@ -96,36 +92,14 @@ const recordingWidth = 230;
               <ScreenRecording
                 src={recording.src}
                 poster={recording.poster}
-                label={t('caseStudy.recording').replace('{project}', name)}
+                label={t('caseStudy.recording', { project: name })}
                 width={recordingWidth}
               />
             </li>
           )}
           {screenshots.map((screenshot) => (
             <li class="h-64 shrink-0 snap-center">
-              {screenshot.includesDeviceFrame ? (
-                <Picture
-                  src={screenshot.src}
-                  alt={screenshot.alt}
-                  formats={['avif']}
-                  fallbackFormat="webp"
-                  widths={[screenshotWidth, screenshotWidth * 2]}
-                  sizes={`${screenshotWidth}px`}
-                  class="h-full w-auto max-w-none"
-                />
-              ) : (
-                <PhoneFrame>
-                  <Picture
-                    src={screenshot.src}
-                    alt={screenshot.alt}
-                    formats={['avif']}
-                    fallbackFormat="webp"
-                    widths={[screenshotWidth, screenshotWidth * 2]}
-                    sizes={`${screenshotWidth}px`}
-                    class="h-full w-auto max-w-none"
-                  />
-                </PhoneFrame>
-              )}
+              <Screenshot screenshot={screenshot} width={screenshotWidth} />
             </li>
           ))}
         </ul>

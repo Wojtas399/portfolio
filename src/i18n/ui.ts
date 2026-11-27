@@ -6,16 +6,15 @@ const en = {
   'languageSwitcher.label': 'Language',
   'hero.projects': 'Projects',
   'hero.contact': 'Contact',
+  'period.present': 'present',
   'projects.heading': 'Projects',
   'projects.other': 'Other projects',
   'projects.technologies': 'Technologies',
   'projects.platforms': 'Platforms',
   'projects.period': 'Active',
-  'projects.present': 'present',
   'projects.repoLink': 'Code on GitHub',
   'projects.screenshotsPending': 'Screenshots coming soon',
   'experience.heading': 'Experience',
-  'experience.present': 'present',
   'experience.technologies': 'Technologies',
   'experience.education': 'Education',
   'contact.heading': 'Contact',
@@ -48,16 +47,15 @@ const pl: Record<UiKey, string> = {
   'languageSwitcher.label': 'Język',
   'hero.projects': 'Projekty',
   'hero.contact': 'Kontakt',
+  'period.present': 'obecnie',
   'projects.heading': 'Projekty',
   'projects.other': 'Inne projekty',
   'projects.technologies': 'Technologie',
   'projects.platforms': 'Platformy',
   'projects.period': 'Okres aktywności',
-  'projects.present': 'obecnie',
   'projects.repoLink': 'Kod na GitHubie',
   'projects.screenshotsPending': 'Screenshoty wkrótce',
   'experience.heading': 'Doświadczenie',
-  'experience.present': 'obecnie',
   'experience.technologies': 'Technologie',
   'experience.education': 'Wykształcenie',
   'contact.heading': 'Kontakt',
@@ -86,8 +84,19 @@ const pl: Record<UiKey, string> = {
 
 const dictionaries: Record<Locale, Record<UiKey, string>> = { en, pl };
 
-export function useTranslations(locale: Locale): (key: UiKey) => string {
-  return (key) => dictionaries[locale][key];
+/**
+ * The text of a key in one language. A `{name}` placeholder takes `params.name`:
+ * `t('caseStudy.title', { project: 'Runnoter' })`. A missing value fails the build.
+ */
+export function useTranslations(locale: Locale): (key: UiKey, params?: Record<string, string>) => string {
+  return (key, params = {}) =>
+    dictionaries[locale][key].replace(/\{(\w+)\}/g, (_, name: string) => {
+      const value = params[name];
+      if (value === undefined) {
+        throw new Error(`UI text "${key}" (${locale}) needs a value for {${name}}.`);
+      }
+      return value;
+    });
 }
 
 /** Each language's name in that language, as shown in the language switcher. */

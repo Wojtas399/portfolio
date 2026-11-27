@@ -1,0 +1,21 @@
+---
+// A span of months, such as a job or a project: "Oct 2025 – present", with machine-readable dates.
+import type { Locale } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+import { formatYearMonth } from '../lib/dates';
+
+interface Props {
+  locale: Locale;
+  /** 'YYYY-MM'. */
+  start: string;
+  /** 'YYYY-MM'; none while it lasts. */
+  end?: string;
+}
+
+const { locale, start, end } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<time datetime={start}>{formatYearMonth(start, locale)}</time>
+{' – '}
+{end ? <time datetime={end}>{formatYearMonth(end, locale)}</time> : t('period.present')}

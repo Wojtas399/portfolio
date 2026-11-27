@@ -1,7 +1,8 @@
 ---
+import Period from './Period.astro';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
-import { formatYearMonth, getExperience } from '../lib/experience';
+import { getExperience } from '../lib/experience';
 import { getProfile } from '../lib/profile';
 
 interface Props {
@@ -25,9 +26,7 @@ const { education } = await getProfile(locale);
           <h3 class="text-lg font-semibold">{company}</h3>
           <p class="text-accent">{role}</p>
           <p class="text-sm text-fg-muted">
-            <time datetime={start}>{formatYearMonth(start, locale)}</time>
-            {' – '}
-            {end ? <time datetime={end}>{formatYearMonth(end, locale)}</time> : t('experience.present')}
+            <Period locale={locale} start={start} end={end} />
             {' · '}
             {employment}
           </p>

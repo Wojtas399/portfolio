@@ -1,0 +1,28 @@
+---
+// A project screenshot, sized by its parent's height. Screenshots that already show a phone around the app
+// are shown as they are; the others get the phone drawn in CSS.
+import { Picture } from 'astro:assets';
+import PhoneFrame from './PhoneFrame.astro';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  screenshot: Project['data']['screenshots'][number];
+  /** Rendered width in CSS pixels at the parent's height; the image is made for 1x and 2x screens. */
+  width: number;
+}
+
+const { screenshot, width } = Astro.props;
+const Frame = screenshot.includesDeviceFrame ? Fragment : PhoneFrame;
+---
+
+<Frame>
+  <Picture
+    src={screenshot.src}
+    alt={screenshot.alt}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[width, width * 2]}
+    sizes={`${width}px`}
+    class="h-full w-auto max-w-none"
+  />
+</Frame>

@@ -2,12 +2,13 @@
 // The CV, built from the same Profile, Experience and Projects collections as the home page.
 // One column of plain text, so ATS systems read it in order; no images.
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import Period from '../../components/Period.astro';
 import CvLayout from '../../layouts/CvLayout.astro';
 import { locales } from '../../i18n/locales';
 import type { Locale } from '../../i18n/locales';
 import { useTranslations } from '../../i18n/ui';
 import { displayUrl } from '../../lib/display-url';
-import { formatYearMonth, getExperience } from '../../lib/experience';
+import { getExperience } from '../../lib/experience';
 import { getProfile } from '../../lib/profile';
 import { getProjects } from '../../lib/projects';
 
@@ -68,9 +69,7 @@ const sectionHeading =
               <div class="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 class="font-semibold">{company}</h3>
                 <p class="text-sm text-fg-muted">
-                  <time datetime={start}>{formatYearMonth(start, locale)}</time>
-                  {' – '}
-                  {end ? <time datetime={end}>{formatYearMonth(end, locale)}</time> : t('experience.present')}
+                  <Period locale={locale} start={start} end={end} />
                 </p>
               </div>
               <p>
@@ -97,13 +96,7 @@ const sectionHeading =
               <div class="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 class="font-semibold">{name}</h3>
                 <p class="text-sm text-fg-muted">
-                  <time datetime={period.start}>{formatYearMonth(period.start, locale)}</time>
-                  {' – '}
-                  {period.end ? (
-                    <time datetime={period.end}>{formatYearMonth(period.end, locale)}</time>
-                  ) : (
-                    t('projects.present')
-                  )}
+                  <Period locale={locale} start={period.start} end={period.end} />
                 </p>
               </div>
               <p class="mt-1 text-fg-muted">{summary}</p>
