@@ -1,0 +1,127 @@
+---
+// The CV, built from the same Profile, Experience and Projects collections as the home page.
+// One column of plain text, so ATS systems read it in order; no images.
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import CvLayout from '../../layouts/CvLayout.astro';
+import { locales } from '../../i18n/locales';
+import type { Locale } from '../../i18n/locales';
+import { useTranslations } from '../../i18n/ui';
+import { displayUrl } from '../../lib/display-url';
+import { formatYearMonth, getExperience } from '../../lib/experience';
+import { getProfile } from '../../lib/profile';
+import { getProjects } from '../../lib/projects';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+const profile = await getProfile(locale);
+const experience = await getExperience(locale);
+const { featured, other } = await getProjects(locale);
+const projects = [...featured, ...other];
+
+// Absolute, so the links still work in the printed PDF. ?ref=cv tags visits that come from the CV.
+const portfolio = `${getAbsoluteLocaleUrl(locale)}?ref=cv`;
+const contactLinks = [
+  { label: t('contact.email'), href: `mailto:${profile.contact.email}`, address: profile.contact.email },
+  { label: 'LinkedIn', href: profile.contact.linkedin, address: displayUrl(profile.contact.linkedin) },
+  { label: 'GitHub', href: profile.contact.github, address: displayUrl(profile.contact.github) },
+  { label: 'Portfolio', href: portfolio, address: displayUrl(portfolio) },
+];
+
+const sectionHeading = 'border-b border-line pb-1 text-sm font-bold tracking-widest text-accent uppercase break-after-avoid';
+---
+
+<CvLayout
+  locale={locale}
+  title={`${profile.name} · ${profile.role} · ${t('cv.title')}`}
+  description={t('cv.description')}
+>
+  <main class="mx-auto flex max-w-3xl flex-col gap-8 px-6 pt-4 pb-16 print:max-w-none print:gap-6 print:p-0">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight">{profile.name}</h1>
+      <p class="mt-1 text-lg font-medium text-accent">{profile.headline}</p>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {
+          contactLinks.map(({ label, href, address }) => (
+            <li>
+              <a href={href} class="underline-offset-4 hover:text-accent hover:underline">
+                <span class="font-semibold">{label}:</span>{' '}<span class="[overflow-wrap:anywhere]">{address}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4 text-fg-muted">{profile.intro}</p>
+    </div>
+
+    <section aria-labelledby="cv-experience">
+      <h2 id="cv-experience" class={sectionHeading}>{t('experience.heading')}</h2>
+      <ol class="mt-4 flex flex-col gap-5">
+        {
+          experience.map(({ company, role, employment, start, end, description, technologies }) => (
+            <li class="break-inside-avoid">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-semibold">{company}</h3>
+                <p class="text-sm text-fg-muted">
+                  <time datetime={start}>{formatYearMonth(start, locale)}</time>
+                  {' – '}
+                  {end ? <time datetime={end}>{formatYearMonth(end, locale)}</time> : t('experience.present')}
+                </p>
+              </div>
+              <p>
+                {role}
+                {' · '}
+                <span class="text-fg-muted">{employment}</span>
+              </p>
+              <p class="mt-1 text-fg-muted">{description}</p>
+              <p class="mt-1 text-sm text-fg-muted">
+                {t('experience.technologies')}: {technologies.join(', ')}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="cv-projects">
+      <h2 id="cv-projects" class={sectionHeading}>{t('projects.heading')}</h2>
+      <ul class="mt-4 flex flex-col gap-5">
+        {
+          projects.map(({ data: { name, summary, technologies, period, repo } }) => (
+            <li class="break-inside-avoid">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-semibold">{name}</h3>
+                <p class="text-sm text-fg-muted">
+                  <time datetime={period.start}>{formatYearMonth(period.start, locale)}</time>
+                  {' – '}
+                  {period.end ? (
+                    <time datetime={period.end}>{formatYearMonth(period.end, locale)}</time>
+                  ) : (
+                    t('projects.present')
+                  )}
+                </p>
+              </div>
+              <p class="mt-1 text-fg-muted">{summary}</p>
+              <p class="mt-1 text-sm text-fg-muted">
+                {t('projects.technologies')}: {technologies.join(', ')}
+              </p>
+              <a href={repo} class="text-sm text-accent underline-offset-4 [overflow-wrap:anywhere] hover:underline">
+                {displayUrl(repo)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="cv-education" class="break-inside-avoid">
+      <h2 id="cv-education" class={sectionHeading}>{t('experience.education')}</h2>
+      <p class="mt-4">
+        {profile.education.school}, <span class="whitespace-nowrap">{profile.education.start}–{profile.education.end}</span>
+      </p>
+    </section>
+  </main>
+</CvLayout>

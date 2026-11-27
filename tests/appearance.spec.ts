@@ -19,6 +19,9 @@ function colorOf(page: Page, selector: string, property: 'backgroundColor' | 'co
   }, property);
 }
 
+// The CV is a document to read and print like paper: the one page with dark text on white.
+const isCv = (path: string) => /(^|\/)cv\/$/.test(path);
+
 test.describe('every page of the site', () => {
   // Without JavaScript the site root shows its language links instead of redirecting, so it gets checked too.
   test.use({ javaScriptEnabled: false });
@@ -35,7 +38,7 @@ test.describe('every page of the site', () => {
     test.use({ colorScheme: 'light' });
 
     test('stays dark, with light text on an opaque navy background', async ({ page }) => {
-      for (const path of paths) {
+      for (const path of paths.filter((path) => !isCv(path))) {
         await page.goto(path);
 
         const background = await colorOf(page, 'html', 'backgroundColor');
@@ -43,6 +46,25 @@ test.describe('every page of the site', () => {
         expect(background.luminance, `page background on /${path}`).toBeLessThan(0.05);
         expect((await colorOf(page, 'body', 'color')).luminance, `text on /${path}`).toBeGreaterThan(0.7);
         await expect(page.locator('html'), `color-scheme on /${path}`).toHaveCSS('color-scheme', 'dark');
+      }
+    });
+  });
+
+  test.describe('in a browser that prefers a dark theme', () => {
+    test.use({ colorScheme: 'dark' });
+
+    test('shows the CV as dark text on white paper', async ({ page }) => {
+      const cvPaths = paths.filter(isCv);
+      expect(cvPaths).toEqual(['en/cv/', 'pl/cv/']);
+
+      for (const path of cvPaths) {
+        await page.goto(path);
+
+        const background = await colorOf(page, 'html', 'backgroundColor');
+        expect(background.alpha, `page background on /${path}`).toBe(1);
+        expect(background.luminance, `page background on /${path}`).toBeGreaterThan(0.95);
+        expect((await colorOf(page, 'body', 'color')).luminance, `text on /${path}`).toBeLessThan(0.05);
+        await expect(page.locator('html'), `color-scheme on /${path}`).toHaveCSS('color-scheme', 'light');
       }
     });
   });
