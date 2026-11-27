@@ -6,7 +6,6 @@ intro: Tworzę aplikacje mobilne od 2021 roku. Obecnie pracuję w Droids On Roid
 photo:
   src: ../../../assets/profile/portrait.jpg
   alt: Portret Wojciecha Piekielnego
-# AUTOR: potwierdź adres LinkedIn (te same wartości w en/profile.yaml).
 contact:
   email: wojciech.piekielny.24@gmail.com
   linkedin: https://www.linkedin.com/in/wojtek-piekielny-357243200/

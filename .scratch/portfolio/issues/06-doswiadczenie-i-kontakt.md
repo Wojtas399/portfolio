@@ -16,3 +16,4 @@
 
 - 2026-11-27: Code done on `portfolio`. Author: real email in both `profile.yaml`, confirm LinkedIn URL, anonymous current-project description (industry, scale, role), verify experience drafts (`AUTHOR` comments), optional degree/field.
 - 2026-11-27: Real e-mail set in both `profile.yaml`.
+- 2026-11-27: Author verified the experience entries (NDA project: e-commerce, 100k+ users, full ownership of the mobile app; Gotiva: Coloria, Primio; Synergity: app planning and initial build) and the LinkedIn URL. Remaining: degree and field of study.

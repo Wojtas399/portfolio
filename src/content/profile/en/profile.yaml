@@ -6,7 +6,6 @@ intro: I've been building mobile apps since 2021. Today I work at Droids On Roid
 photo:
   src: ../../../assets/profile/portrait.jpg
   alt: Portrait of Wojciech Piekielny
-# AUTHOR: confirm the LinkedIn URL (same values in pl/profile.yaml).
 contact:
   email: wojciech.piekielny.24@gmail.com
   linkedin: https://www.linkedin.com/in/wojtek-piekielny-357243200/

@@ -1,8 +1,9 @@
-# Szkic AI do weryfikacji przez autora. Klient jest objęty NDA: nigdy go nie nazywaj.
-# AUTOR: opisz projekt anonimowo (branża, skala, Twoja rola).
+# Klient jest objęty NDA: nigdy go nie nazywaj.
 company: Droids On Roids
 role: Mobile Developer
 employment: Pełny etat
 start: '2025-10'
-description: Rozwijam aplikację mobilną w React Native dla klienta objętego NDA.
+description: >-
+  Aplikacja w React Native dla znanej polskiej firmy e-commerce (klient objęty NDA) z ponad 100 tys. użytkowników.
+  Odpowiadam praktycznie za całą aplikację mobilną: od implementacji funkcjonalności, przez integracje z zewnętrznymi serwisami, po wydania.
 technologies: [React Native]

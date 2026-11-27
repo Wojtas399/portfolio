@@ -1,8 +1,9 @@
-# AI draft, to be verified by the author. The client is under NDA: never name it.
-# AUTHOR: describe the project anonymously (industry, scale, your role).
+# The client is under NDA: never name it.
 company: Droids On Roids
 role: Mobile Developer
 employment: Full-time
 start: '2025-10'
-description: Building a React Native mobile app for a client under NDA.
+description: >-
+  React Native app for a well-known Polish e-commerce company (client under NDA) with over 100,000 users.
+  I look after practically the whole mobile app, from building features and integrating external services to running releases.
 technologies: [React Native]
