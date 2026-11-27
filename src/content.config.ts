@@ -10,6 +10,8 @@ const profile = defineCollection({
     z.object({
       name: z.string().min(1),
       role: z.string().min(1),
+      // One or two sentences about the author: the home page description in search results.
+      description: z.string().min(1),
       // Hero: positioning line and the sentence under it. No years-of-experience count.
       headline: z.string().min(1),
       intro: z.string().min(1),

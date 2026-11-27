@@ -1,0 +1,17 @@
+---
+import { cloudflareAnalyticsToken } from '../../site.config';
+
+// Cloudflare Web Analytics stores nothing in the browser (no cookies, no
+// localStorage), so the site needs no consent banner.
+---
+
+{
+  cloudflareAnalyticsToken && (
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })}
+    />
+  )
+}
