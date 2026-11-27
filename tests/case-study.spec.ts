@@ -21,7 +21,10 @@ const languages = [
 ];
 
 // Add a project here once its case study is written.
-const caseStudies = [{ slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app' }];
+const caseStudies = [
+  { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app' },
+  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid' },
+];
 
 for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink } of languages) {
   for (const { slug, name, repo } of caseStudies) {
