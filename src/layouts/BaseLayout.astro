@@ -1,12 +1,14 @@
 ---
+import Seo from '../components/Seo.astro';
 import '../styles/global.css';
 
 interface Props {
   lang: string;
   title: string;
+  description: string;
 }
 
-const { lang, title } = Astro.props;
+const { lang, title, description } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
@@ -18,7 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="icon" href={`${base}favicon.ico`} />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <Seo title={title} description={description} />
   </head>
   <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
     <slot />

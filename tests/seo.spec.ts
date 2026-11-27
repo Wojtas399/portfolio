@@ -1,0 +1,83 @@
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { basePath, siteUrl } from '../site.config';
+
+// The address the site is published at; sitemap entries must point there.
+const publishedRoot = `${siteUrl}${basePath}/`;
+
+function locs(xml: string): string[] {
+  return [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) => loc!);
+}
+
+// Path relative to the Playwright baseURL, e.g. "en/".
+function toSitePath(publishedUrl: string): string {
+  expect(publishedUrl.startsWith(publishedRoot), `${publishedUrl} is under ${publishedRoot}`).toBe(true);
+  return publishedUrl.slice(publishedRoot.length);
+}
+
+async function sitemapPages(request: APIRequestContext): Promise<string[]> {
+  const index = await request.get('sitemap-index.xml');
+  expect(index.ok(), 'sitemap-index.xml exists').toBe(true);
+
+  const pages: string[] = [];
+  for (const sitemap of locs(await index.text())) {
+    const response = await request.get(toSitePath(sitemap));
+    expect(response.ok(), `${sitemap} exists`).toBe(true);
+    pages.push(...locs(await response.text()).map(toSitePath));
+  }
+  return pages;
+}
+
+// Every HTML page reachable from the English home page through links and
+// hreflang alternates. The site root is left out: it only picks a language.
+async function reachablePages(page: Page): Promise<string[]> {
+  const root = new URL(test.info().project.use.baseURL!);
+  const seen = new Set<string>(['en/']);
+  const queue = ['en/'];
+
+  while (queue.length > 0) {
+    const path = queue.shift()!;
+    const response = await page.goto(path);
+    expect(response?.ok(), `${path} loads`).toBe(true);
+
+    const hrefs = await page
+      .locator('a[href], link[rel="alternate"][hreflang]')
+      .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
+
+    for (const href of hrefs) {
+      const url = new URL(href);
+      if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) continue;
+      const linked = url.pathname.slice(root.pathname.length);
+      const isPage = linked.endsWith('/');
+      if (!isPage || linked === '' || seen.has(linked)) continue;
+      seen.add(linked);
+      queue.push(linked);
+    }
+  }
+  return [...seen].sort();
+}
+
+test('the sitemap lists every page a visitor can reach, in every language', async ({ page, request }) => {
+  const sitemap = await sitemapPages(request);
+
+  expect(sitemap).toEqual(expect.arrayContaining(await reachablePages(page)));
+});
+
+test('every page in the sitemap has a title and description of its own', async ({ page, request }) => {
+  const titles = new Map<string, string>();
+  const descriptions = new Map<string, string>();
+
+  for (const path of await sitemapPages(request)) {
+    await page.goto(path);
+    const title = (await page.title()).trim();
+    const description = await page.evaluate(
+      () => document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() ?? '',
+    );
+
+    expect(title, `${path} has a title`).not.toBe('');
+    expect(description, `${path} has a description`).not.toBe('');
+    expect(titles.get(title), `title "${title}" of ${path} is unique`).toBeUndefined();
+    expect(descriptions.get(description), `description of ${path} is unique`).toBeUndefined();
+    titles.set(title, path);
+    descriptions.set(description, path);
+  }
+});
