@@ -1,8 +1,5 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { basePath, cloudflareAnalyticsToken, siteUrl } from '../site.config';
-
-// The address the site is published at; sitemap entries must point there.
-const publishedRoot = `${siteUrl}${basePath}/`;
+import { cloudflareAnalyticsToken, rootUrl } from '../site.config';
 
 function locs(xml: string): string[] {
   return [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) => loc!);
@@ -10,8 +7,8 @@ function locs(xml: string): string[] {
 
 // Path relative to the Playwright baseURL, e.g. "en/".
 function toSitePath(publishedUrl: string): string {
-  expect(publishedUrl.startsWith(publishedRoot), `${publishedUrl} is under ${publishedRoot}`).toBe(true);
-  return publishedUrl.slice(publishedRoot.length);
+  expect(publishedUrl.startsWith(rootUrl), `${publishedUrl} is under ${rootUrl}`).toBe(true);
+  return publishedUrl.slice(rootUrl.length);
 }
 
 async function sitemapPages(request: APIRequestContext): Promise<string[]> {
@@ -60,6 +57,13 @@ test('the sitemap lists every page a visitor can reach, in every language', asyn
   const sitemap = await sitemapPages(request);
 
   expect(sitemap).toEqual(expect.arrayContaining(await reachablePages(page)));
+});
+
+test('robots.txt points search engines to the sitemap', async ({ request }) => {
+  const robots = await request.get('robots.txt');
+
+  expect(robots.ok(), 'robots.txt exists').toBe(true);
+  expect(await robots.text()).toContain(`Sitemap: ${rootUrl}sitemap-index.xml`);
 });
 
 test('every page in the sitemap has a title and description of its own', async ({ page, request }) => {
