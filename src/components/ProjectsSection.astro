@@ -15,14 +15,14 @@ const { featured, other } = await getProjects(locale);
 ---
 
 <section id="projects" aria-labelledby="projects-heading" class="mx-auto max-w-5xl px-6 py-16">
-  <h2 id="projects-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">{t('projects.heading')}</h2>
+  <h2 id="projects-heading" data-reveal class="text-2xl font-bold tracking-tight sm:text-3xl">{t('projects.heading')}</h2>
 
-  <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <div data-reveal-stagger="3" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {featured.map((project) => <ProjectCard project={project} locale={locale} variant="featured" />)}
   </div>
 
   <details class="group mt-12">
-    <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-5 py-2 text-lg font-semibold hover:border-accent [&::-webkit-details-marker]:hidden">
+    <summary data-reveal class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-5 py-2 text-lg font-semibold hover:border-accent [&::-webkit-details-marker]:hidden">
       {t('projects.other')}
       <svg
         aria-hidden="true"
@@ -32,7 +32,7 @@ const { featured, other } = await getProjects(locale);
         <path d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" />
       </svg>
     </summary>
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
+    <div data-reveal-stagger="2" class="mt-6 grid gap-6 md:grid-cols-2">
       {other.map((project) => <ProjectCard project={project} locale={locale} variant="compact" />)}
     </div>
   </details>

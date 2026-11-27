@@ -15,12 +15,12 @@ const { education } = await getProfile(locale);
 ---
 
 <section id="experience" aria-labelledby="experience-heading" class="mx-auto max-w-5xl px-6 py-16">
-  <h2 id="experience-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">{t('experience.heading')}</h2>
+  <h2 id="experience-heading" data-reveal class="text-2xl font-bold tracking-tight sm:text-3xl">{t('experience.heading')}</h2>
 
   <ol class="mt-8 space-y-8 border-l border-line pl-6">
     {
       entries.map(({ company, role, employment, start, end, description, technologies }) => (
-        <li class="relative">
+        <li data-reveal class="relative">
           <span aria-hidden="true" class="absolute top-2 -left-[1.8rem] size-2.5 rounded-full bg-accent" />
           <h3 class="text-lg font-semibold">{company}</h3>
           <p class="text-accent">{role}</p>
@@ -42,7 +42,7 @@ const { education } = await getProfile(locale);
     }
   </ol>
 
-  <p class="mt-10 text-fg-muted">
+  <p data-reveal class="mt-10 text-fg-muted">
     <span class="font-semibold text-fg">{t('experience.education')}:</span>{' '}
     {education.school}, <span class="whitespace-nowrap">{education.start}–{education.end}</span>
   </p>

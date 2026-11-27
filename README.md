@@ -73,6 +73,20 @@ light text) is defined once, as Tailwind theme tokens in `src/styles/global.css`
 `bg-canvas`, `bg-surface`, `text-fg`, `text-fg-muted`, `text-accent` and friends rather than
 Tailwind's default colors. A test checks every page for WCAG AA text contrast.
 
+## Scroll animations
+
+Content fades in and slides up a little as it scrolls into view. Opt an element in with an
+attribute (the CSS lives in `src/styles/global.css`):
+
+- `data-reveal`: the element reveals on its own (a heading, a paragraph, a list item).
+- `data-reveal-stagger="2"` or `"3"` on a grid: each child reveals, the children of a row one
+  after another. The value is the number of columns in the widest layout.
+
+Don't nest them (fades multiply), and leave out the first screen and anything that grows when
+opened, such as a `<details>` (put the attribute on its `<summary>`). The scroll position drives
+the animation (CSS `animation-timeline: view()`), so it works without JavaScript. Browsers without
+scroll-driven animations and visitors who prefer reduced motion see all content at once.
+
 ## Languages
 
 Pages live under `/en/` and `/pl/`. The site root `/` picks one: the choice saved

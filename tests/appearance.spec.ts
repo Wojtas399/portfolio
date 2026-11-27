@@ -49,7 +49,9 @@ test.describe('every page of the site', () => {
 
   test.describe('with JavaScript', () => {
     // axe needs JavaScript; the site root then redirects to a language version, which the loop covers anyway.
-    test.use({ javaScriptEnabled: true });
+    // Reduced motion shows all content as it ends up: otherwise content still fading in as it scrolls
+    // into view would be measured half transparent, and content below the fold not at all.
+    test.use({ javaScriptEnabled: true, reducedMotion: 'reduce' });
 
     test('has text with WCAG AA contrast', async ({ page }) => {
       for (const path of paths.filter((path) => path !== '')) {
