@@ -1,2 +1,12 @@
 name: Wojciech Piekielny
 role: Mobile Developer
+# AUTOR: podmień zastępczy e-mail i potwierdź adres LinkedIn (te same wartości w en/profile.yaml).
+contact:
+  email: author-email-placeholder@example.com
+  linkedin: https://www.linkedin.com/in/wojtek-piekielny-357243200/
+  github: https://github.com/Wojtas399
+# AUTOR: dopisz kierunek i stopień, jeśli chcesz je pokazać.
+education:
+  school: Uniwersytet Wrocławski
+  start: 2020
+  end: 2024

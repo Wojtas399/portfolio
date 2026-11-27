@@ -1,2 +1,12 @@
 name: Wojciech Piekielny
 role: Mobile Developer
+# AUTHOR: replace the placeholder e-mail and confirm the LinkedIn URL (same values in pl/profile.yaml).
+contact:
+  email: author-email-placeholder@example.com
+  linkedin: https://www.linkedin.com/in/wojtek-piekielny-357243200/
+  github: https://github.com/Wojtas399
+# AUTHOR: add the degree and field of study if you want them shown.
+education:
+  school: University of Wrocław
+  start: 2020
+  end: 2024
