@@ -26,6 +26,7 @@ const lang = locale ?? defaultLocale;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="icon" href={`${base}favicon.ico`} />
     <meta name="generator" content={Astro.generator} />
@@ -33,10 +34,10 @@ const lang = locale ?? defaultLocale;
     <LanguageAlternates />
     <slot name="head" />
   </head>
-  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+  <body class="min-h-screen antialiased">
     {
       locale && (
-        <header class="mx-auto flex max-w-3xl justify-end px-6 py-4">
+        <header class="mx-auto flex max-w-5xl justify-end px-6 py-4">
           <LanguageSwitcher locale={locale} />
         </header>
       )

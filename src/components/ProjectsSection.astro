@@ -14,20 +14,20 @@ const t = useTranslations(locale);
 const { featured, other } = await getProjects(locale);
 ---
 
-<section id="projects" aria-labelledby="projects-heading" class="mx-auto max-w-5xl scroll-mt-8 px-6 py-20">
-  <h2 id="projects-heading" class="text-3xl font-bold tracking-tight text-slate-50">{t('projects.heading')}</h2>
+<section id="projects" aria-labelledby="projects-heading" class="mx-auto max-w-5xl px-6 py-16">
+  <h2 id="projects-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">{t('projects.heading')}</h2>
 
-  <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {featured.map((project) => <ProjectCard project={project} locale={locale} variant="featured" />)}
   </div>
 
   <details class="group mt-12">
-    <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-slate-700 px-5 py-2 text-lg font-semibold text-slate-100 hover:border-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 [&::-webkit-details-marker]:hidden">
+    <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-5 py-2 text-lg font-semibold hover:border-accent [&::-webkit-details-marker]:hidden">
       {t('projects.other')}
       <svg
         aria-hidden="true"
         viewBox="0 0 20 20"
-        class="size-5 fill-current text-cyan-300 group-open:rotate-180 motion-safe:transition-transform"
+        class="size-5 fill-current text-accent group-open:rotate-180 motion-safe:transition-transform"
       >
         <path d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" />
       </svg>
