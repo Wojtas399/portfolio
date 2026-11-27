@@ -24,6 +24,7 @@ const profile = defineCollection({
       }),
       education: z.object({
         school: z.string().min(1),
+        degree: z.string().min(1).optional(),
         start: z.number().int(),
         end: z.number().int(),
       }),

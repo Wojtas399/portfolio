@@ -43,6 +43,6 @@ const { education } = await getProfile(locale);
 
   <p data-reveal class="mt-10 text-fg-muted">
     <span class="font-semibold text-fg">{t('experience.education')}:</span>{' '}
-    {education.school}, <span class="whitespace-nowrap">{education.start}–{education.end}</span>
+    {education.degree && `${education.degree}, `}{education.school}, <span class="whitespace-nowrap">{education.start}–{education.end}</span>
   </p>
 </section>

@@ -10,9 +10,9 @@ contact:
   email: wojciech.piekielny.24@gmail.com
   linkedin: https://www.linkedin.com/in/wojtek-piekielny-357243200/
   github: https://github.com/Wojtas399
-# AUTHOR: add the degree and field of study if you want them shown.
 education:
   school: University of Wrocław
+  degree: BEng in Applied Computer Science and Measurement Systems
   start: 2020
   end: 2024
 howIWork:

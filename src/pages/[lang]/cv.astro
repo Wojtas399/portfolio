@@ -115,7 +115,7 @@ const sectionHeading =
     <section aria-labelledby="cv-education" class="break-inside-avoid">
       <h2 id="cv-education" class={sectionHeading}>{t('experience.education')}</h2>
       <p class="mt-4">
-        {profile.education.school}, <span class="whitespace-nowrap">{profile.education.start}–{profile.education.end}</span>
+        {profile.education.degree && `${profile.education.degree}, `}{profile.education.school}, <span class="whitespace-nowrap">{profile.education.start}–{profile.education.end}</span>
       </p>
     </section>
   </main>
