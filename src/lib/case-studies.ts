@@ -25,13 +25,10 @@ function hasCaseStudy(project: Project): boolean {
   return project.data.featured && (project.body ?? '').trim() !== '';
 }
 
-function caseStudyPath(locale: Locale, slug: string): string {
-  return getRelativeLocaleUrl(locale, `projects/${slug}/`);
-}
-
 /** Link to a project's case study in one language, or undefined while it has none. */
 export async function caseStudyHref(locale: Locale, slug: string): Promise<string | undefined> {
-  return hasCaseStudy(await getLocalizedEntry('projects', locale, slug)) ? caseStudyPath(locale, slug) : undefined;
+  const project = await getLocalizedEntry('projects', locale, slug);
+  return hasCaseStudy(project) ? getRelativeLocaleUrl(locale, `projects/${slug}/`) : undefined;
 }
 
 /** The case studies in one language. Fails the build when any case study breaks the rules above. */
