@@ -44,7 +44,7 @@ source of truth, Polish its translation. The build fails when an entry is
 missing in either language (collections use `localizedGlob()` from
 `src/i18n/localized-glob.ts`).
 
-- `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page.
+- `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page, and the text of the "How I work" section.
 
 Interface text (labels, buttons, section headings) lives in `src/i18n/ui.ts`.
 Add a key to the English dictionary and `astro check` fails until Polish has it too.
