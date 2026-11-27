@@ -1,2 +1,33 @@
 name: Wojciech Piekielny
 role: Mobile Developer
+howIWork:
+  intro: >-
+    Programuję z agentami AI i odpowiadam za to, co dostarczają. Agenci dają tempo, a o jakość dba
+    proces, który wokół nich buduję. Najpełniej widać go w BH Cycling, mojej aplikacji treningowej dla
+    kolarzy: większość jej kodu piszą agenci, pracując według poniższych zasad.
+  practices:
+    - title: Najpierw specyfikacja, potem kod
+      text: >-
+        Każda nowa funkcjonalność zaczyna się od specyfikacji, w której razem z agentem szukam luk,
+        zanim powstanie jakikolwiek kod. Specyfikację dzielę na małe tickety, a każdy pull request
+        realizuje jeden ticket i do niego linkuje.
+    - title: Spisany kontekst i wspólne skille
+      text: >-
+        Agenci czytają to samo, co nowa osoba w zespole: słownik domeny, rekordy decyzji
+        architektonicznych i standardy kodu trzymane w repozytorium. Powtarzalne zadania, takie jak
+        implementacja zaczynająca się od testów czy code review, przechodzą przez wspólne skille agentów,
+        więc każda zmiana przechodzi te same kroki.
+    - title: Zasady pilnowane przez narzędzia
+      text: >-
+        Ważnej zasady pilnuje narzędzie, a nie prompt. W BH Cycling lint nie przepuszcza useEffect,
+        komentarzy w kodzie ani asercji typów, a każdą z tych reguł uzasadnia osobny rekord decyzji,
+        więc kod pisany przez agentów nie rozjeżdża się po cichu.
+    - title: Testy, CI i review przed włączeniem zmian
+      text: >-
+        Testy w Jest pokrywają logikę biznesową, a testy end-to-end ścieżki użytkownika na prawdziwym
+        środowisku stagingowym, na iOS i Androidzie. Nic nie trafia na główną gałąź bez pull requesta:
+        CI musi przejść lint, formatowanie, sprawdzanie typów i testy w Jest, a diff przeglądam, zanim
+        go zmerguję.
+  outro: >-
+    Ta strona powstała w ten sam sposób: ze specyfikacji i ticketów, z kodem pisanym przez agentów
+    i testami Playwright uruchamianymi w CI przed każdym wdrożeniem.

@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+import { getProfile } from '../lib/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const { howIWork } = await getProfile(locale);
+---
+
+<section aria-labelledby="how-i-work-heading" class="flex flex-col gap-6 py-16">
+  <h2 id="how-i-work-heading" class="text-3xl font-bold tracking-tight">{t('howIWork.heading')}</h2>
+  <p class="text-lg text-slate-300">{howIWork.intro}</p>
+  <ul class="grid gap-6 sm:grid-cols-2">
+    {
+      howIWork.practices.map((practice) => (
+        <li class="flex flex-col gap-2">
+          <h3 class="text-lg font-semibold text-cyan-300">{practice.title}</h3>
+          <p class="text-slate-300">{practice.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="text-slate-300">{howIWork.outro}</p>
+</section>
