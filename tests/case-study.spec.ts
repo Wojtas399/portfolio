@@ -24,6 +24,7 @@ const languages = [
 const caseStudies = [
   { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app' },
   { slug: 'runnoter', name: 'Runnoter', repo: 'https://github.com/Wojtas399/runnoter' },
+  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid' },
 ];
 
 for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink } of languages) {
