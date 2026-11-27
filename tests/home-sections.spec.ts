@@ -15,3 +15,16 @@ for (const { path, heading } of anchors) {
     await expect(page.getByRole('heading', { level: 2, name: heading })).toBeInViewport();
   });
 }
+
+const sectionOrder = [
+  { lang: 'en', headings: ['Experience', 'How I work', 'Contact'] },
+  { lang: 'pl', headings: ['Doświadczenie', 'Jak pracuję', 'Kontakt'] },
+];
+
+for (const { lang, headings } of sectionOrder) {
+  test(`/${lang}/ shows the sections in order: ${headings.join(', ')}`, async ({ page }) => {
+    await page.goto(`${lang}/`);
+
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(headings);
+  });
+}

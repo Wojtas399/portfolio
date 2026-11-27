@@ -46,7 +46,7 @@ missing in either language (collections use `localizedGlob()` from
 
 - `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page,
   the home page description for search engines, contact links (e-mail, LinkedIn,
-  GitHub) and education.
+  GitHub), education, and the text of the "How I work" section.
 - `src/content/experience/<locale>/<company>.yaml`: one entry per job in the
   experience timeline (company, role, form of cooperation, `start`/`end` as `YYYY-MM`,
   no `end` for the current job, description, technologies), shown newest first.

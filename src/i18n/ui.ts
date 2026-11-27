@@ -11,6 +11,8 @@ const en = {
   'contact.heading': 'Contact',
   'contact.lead': 'Want to talk about a role or a project? Write to me or find me on LinkedIn and GitHub.',
   'contact.email': 'E-mail',
+  'howIWork.heading': 'How I work',
+  'howIWork.caseStudyLink': 'Read the BH Cycling case study',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -24,6 +26,8 @@ const pl: Record<UiKey, string> = {
   'contact.heading': 'Kontakt',
   'contact.lead': 'Chcesz porozmawiać o roli lub projekcie? Napisz do mnie albo znajdź mnie na LinkedInie i GitHubie.',
   'contact.email': 'E-mail',
+  'howIWork.heading': 'Jak pracuję',
+  'howIWork.caseStudyLink': 'Przeczytaj case study BH Cycling',
 };
 
 const dictionaries: Record<Locale, Record<UiKey, string>> = { en, pl };
