@@ -16,6 +16,8 @@
   --color-accent-hover: #9aedf7;
   --color-fg: #f1f5f9;
   --color-fg-muted: #b3c1d4;
+  /* The phone drawn in CSS around screenshots: its camera cutout and its shadow. */
+  --color-device: #000000;
 }
 
 @layer base {
