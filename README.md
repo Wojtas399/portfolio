@@ -92,6 +92,36 @@ AVIF and WebP in several sizes.
 Interface text (labels, buttons, section headings) lives in `src/i18n/ui.ts`.
 Add a key to the English dictionary and `astro check` fails until Polish has it too.
 
+### Screen recordings
+
+A project's `recording` (`src`: the video's path under `public/`; `poster`: an image in
+`src/assets/`) shows as the first, larger phone in its case study's screenshot strip. Give it the
+same values in both language files. It plays muted, in a loop, only for visitors who don't ask
+for reduced motion; with reduced motion, or without JavaScript, it waits on its poster, and its
+controls show either way. `tests/recording.spec.ts` lists the projects that have one.
+
+BH Cycling's recording and poster are placeholders now. Replace both files, keeping their names
+(the Projects entry needs no change):
+
+1. Record 15–30 s of the app from the iOS Simulator: `xcrun simctl io booted recordVideo --codec=h264 recording.mov`,
+   Ctrl+C stops it. It records the screen only, which is what the page wants (it draws the phone in CSS).
+   `xcrun simctl status_bar booted override --time 9:41 --batteryLevel 100` tidies the status bar first.
+2. Compress it to an H.264 MP4 (every browser plays it, iOS Safari included) without sound, 960 px
+   tall, about twice the size it's shown at. Aim for 1–2 MB; if it comes out larger, raise `-crf`
+   (30, 32) or trim it with `-t`.
+
+   ```sh
+   ffmpeg -i recording.mov -an -vf "scale=-2:960:flags=lanczos,fps=30" \
+     -c:v libx264 -profile:v high -preset slow -crf 28 -pix_fmt yuv420p \
+     -movflags +faststart public/recordings/bh-cycling.mp4
+   ```
+
+3. Take its first frame as the poster, so playback starts without a jump:
+
+   ```sh
+   ffmpeg -i public/recordings/bh-cycling.mp4 -frames:v 1 -q:v 2 -y src/assets/projects/bh-cycling/recording-poster.jpg
+   ```
+
 ## Colors
 
 The site has a dark theme only. Its palette (navy background, blue surfaces, cyan accent,

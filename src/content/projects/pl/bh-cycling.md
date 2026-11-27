@@ -16,6 +16,11 @@ screenshots:
     alt: 'Szczegóły treningu: profil zaplanowany obok przejechanego i czas w strefach'
   - src: ../../../assets/projects/bh-cycling/activity-details.png
     alt: 'Szczegóły aktywności: wyścig z mapą trasy i profilem mocy'
+# AUTHOR: the recording and its poster are placeholders. Replace both files as described in
+# "Screen recordings" in README.md; this entry needs no change.
+recording:
+  src: /recordings/bh-cycling.mp4
+  poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
 featured: true
 order: 1
 ---
