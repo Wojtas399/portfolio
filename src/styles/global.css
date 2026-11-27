@@ -37,3 +37,47 @@
     outline-offset: 3px;
   }
 }
+
+/*
+ * Scroll reveal: an element with data-reveal fades in and slides up a little as it scrolls into view.
+ * So does every child of a data-reveal-stagger="2" or "3" grid, the children of a row one after
+ * another; the value is the number of columns in the widest layout. The scroll position drives it, so
+ * it needs no JavaScript. Browsers without scroll-driven animations and visitors who prefer reduced
+ * motion get the content as is. Don't nest revealed elements: their fades would multiply.
+ */
+@property --reveal-step {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal],
+    [data-reveal-stagger] > * {
+      animation-name: reveal;
+      animation-timing-function: linear;
+      /* Only before and during the fade: once in view, the element is left exactly as styled. */
+      animation-fill-mode: backwards;
+      animation-timeline: view();
+      /* Within the entry range, which always completes, even for the last element of a page. */
+      animation-range: entry calc(var(--reveal-step) * 20%) entry calc(60% + var(--reveal-step) * 20%);
+    }
+
+    [data-reveal-stagger='2'] > :nth-child(2n),
+    [data-reveal-stagger='3'] > :nth-child(3n + 2) {
+      --reveal-step: 1;
+    }
+
+    [data-reveal-stagger='3'] > :nth-child(3n) {
+      --reveal-step: 2;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}

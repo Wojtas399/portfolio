@@ -24,10 +24,10 @@ const links = [
 ---
 
 <section id="contact" aria-labelledby="contact-heading" class="mx-auto max-w-5xl px-6 py-16">
-  <h2 id="contact-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">{t('contact.heading')}</h2>
-  <p class="mt-4 text-fg-muted">{t('contact.lead')}</p>
+  <h2 id="contact-heading" data-reveal class="text-2xl font-bold tracking-tight sm:text-3xl">{t('contact.heading')}</h2>
+  <p data-reveal class="mt-4 text-fg-muted">{t('contact.lead')}</p>
 
-  <ul class="mt-8 space-y-3">
+  <ul data-reveal class="mt-8 space-y-3">
     {
       links.map(({ label, href, address }) => (
         <li>
@@ -43,7 +43,7 @@ const links = [
     }
   </ul>
 
-  <p class="mt-8 flex flex-wrap gap-4">
+  <p data-reveal class="mt-8 flex flex-wrap gap-4">
     <a
       href={`${base}${cvPdfPath(locale)}`}
       download

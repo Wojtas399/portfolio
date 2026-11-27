@@ -27,6 +27,18 @@ const en = {
   'cv.description': 'CV with commercial experience, projects, education and contact details, ready to print on A4.',
   'howIWork.heading': 'How I work',
   'howIWork.caseStudyLink': 'Read the BH Cycling case study',
+  'caseStudy.cardLink': 'Read the case study',
+  'caseStudy.label': 'Case study',
+  'caseStudy.title': '{project} case study',
+  'caseStudy.back': 'Back to projects',
+  'caseStudy.screenshots': 'Screenshots',
+  'caseStudy.contents': 'On this page',
+  'caseStudy.problem': 'Problem',
+  'caseStudy.decisions': 'Key decisions',
+  'caseStudy.hardestProblem': 'The hardest problem',
+  'caseStudy.quality': 'Quality',
+  'caseStudy.differently': 'What I’d do differently today',
+  'caseStudy.architecture': 'Architecture diagram',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -56,6 +68,18 @@ const pl: Record<UiKey, string> = {
   'cv.description': 'CV z doświadczeniem komercyjnym, projektami, wykształceniem i danymi kontaktowymi, gotowe do druku na A4.',
   'howIWork.heading': 'Jak pracuję',
   'howIWork.caseStudyLink': 'Przeczytaj case study BH Cycling',
+  'caseStudy.cardLink': 'Przeczytaj case study',
+  'caseStudy.label': 'Case study',
+  'caseStudy.title': 'Case study {project}',
+  'caseStudy.back': 'Wróć do projektów',
+  'caseStudy.screenshots': 'Screenshoty',
+  'caseStudy.contents': 'Na tej stronie',
+  'caseStudy.problem': 'Problem',
+  'caseStudy.decisions': 'Kluczowe decyzje',
+  'caseStudy.hardestProblem': 'Najtrudniejszy problem',
+  'caseStudy.quality': 'Jakość',
+  'caseStudy.differently': 'Co zrobiłbym dziś inaczej',
+  'caseStudy.architecture': 'Diagram architektury',
 };
 
 const dictionaries: Record<Locale, Record<UiKey, string>> = { en, pl };
