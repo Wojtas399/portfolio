@@ -40,8 +40,11 @@ for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink 
       test('opens from the project card on the home page', async ({ page }) => {
         await page.goto(`${lang}/`);
         const card = page.getByRole('region', { name: projectsHeading, exact: true }).getByRole('article', { name, exact: true });
+        const link = card.getByRole('link', { name: caseStudyLink });
+        // Cards slide in as they scroll into view, so a click that scrolls first can land where the link was a frame earlier.
+        await link.scrollIntoViewIfNeeded();
 
-        await card.getByRole('link', { name: caseStudyLink }).click();
+        await link.click();
 
         await expect(page).toHaveURL(new RegExp(`/${lang}/projects/${slug}/$`));
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
