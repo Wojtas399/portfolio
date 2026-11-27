@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/*
+ * The CV is a document to read on screen and print on A4, so unlike the rest of the site it is dark
+ * text on white paper. Same token names as global.css, so shared components (the language switcher)
+ * fit in; paper values. Every text color passes WCAG AA (4.5:1) on white.
+ */
+@theme {
+  --color-canvas: #ffffff;
+  --color-line: #c9d3e0;
+  --color-accent: #0e6178;
+  --color-fg: #0a1930;
+  --color-fg-muted: #3f5068;
+}
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media print {
+    html {
+      font-size: 10pt;
+    }
+  }
+}
