@@ -21,6 +21,11 @@ screenshots:
 recording:
   src: /recordings/bh-cycling.mp4
   poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
+role: Solo developer, directing AI coding agents
+highlights:
+  - 'Planned workouts pair with rides from either side of the link, so a ride imported from Strava no longer leaves its workout marked as missed.'
+  - 'Rules that AI agents kept breaking are now automated checks, after a clean-up of about 1,666 comments and 158 type assertions.'
+  - 'Every change merges through a pull request that must pass ESLint, tsc and 159 Jest test files, and 16 ADRs record the decisions.'
 featured: true
 order: 1
 ---

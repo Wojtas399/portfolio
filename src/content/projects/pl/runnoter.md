@@ -17,6 +17,11 @@ screenshots:
   - src: ../../../assets/projects/runnoter/health.png
     alt: 'Zdrowie: dzisiejszy pomiar oraz wykresy tętna spoczynkowego i wagi na czczo'
     includesDeviceFrame: true
+role: Jedyny programista
+highlights:
+  - 'Jeden kod we Flutterze na Androida, iOS i przeglądarkę, po angielsku i po polsku: 2096 commitów i około 35 000 linii Darta.'
+  - 'Zapisy offline nie blokują już ekranu do powrotu połączenia: jedna funkcja, wywoływana 31 razy w 10 serwisach, przekazuje je do lokalnej pamięci Firestore.'
+  - 'Firebase siedzi za 13 serwisami w osobnym pakiecie, więc 116 plików testów aplikacji działa na mockach zamiast na Firestore.'
 featured: true
 order: 2
 ---

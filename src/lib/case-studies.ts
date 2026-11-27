@@ -11,6 +11,9 @@ import type { Project } from './projects';
 // src/content/projects/<locale>/<slug>.md, published at /<locale>/projects/<slug>/.
 // A featured project with an empty body has no case study yet.
 
+/** A project with its case study written, and the TL;DR its page opens with. */
+export type CaseStudy = Project & { data: { role: string; highlights: string[] } };
+
 /** The `##` sections every case study has, in this order. Their titles come from the UI dictionary. */
 const sections = [
   'caseStudy.problem',
@@ -39,6 +42,10 @@ function hasCaseStudy(project: Project): boolean {
   return project.data.featured && (project.body ?? '').trim() !== '';
 }
 
+function hasTldr(project: Project): project is CaseStudy {
+  return project.data.role !== undefined && project.data.highlights !== undefined;
+}
+
 /** Link to a project's case study in one language, or undefined while it has none. */
 export async function caseStudyHref(locale: Locale, slug: string): Promise<string | undefined> {
   const project = await getLocalizedEntry('projects', locale, slug);
@@ -46,9 +53,9 @@ export async function caseStudyHref(locale: Locale, slug: string): Promise<strin
 }
 
 /** The case studies in one language. Fails the build when any case study breaks the rules above. */
-export async function getCaseStudies(locale: Locale): Promise<Project[]> {
+export async function getCaseStudies(locale: Locale): Promise<CaseStudy[]> {
   await assertCaseStudiesAreComplete();
-  return (await getLocalizedEntries('projects', locale)).filter(hasCaseStudy);
+  return (await getLocalizedEntries('projects', locale)).filter(hasCaseStudy).filter(hasTldr);
 }
 
 async function assertCaseStudiesAreComplete(): Promise<void> {
@@ -90,6 +97,9 @@ async function structureProblems(project: Project, locale: Locale): Promise<stri
   const found = headings.filter(({ depth }) => depth === 2).map(({ text }) => text);
   const problems: string[] = [];
 
+  if (!hasTldr(project)) {
+    problems.push(`"${project.id}" needs a \`role\` and three \`highlights\` in its frontmatter, for the TL;DR its page opens with`);
+  }
   if (headings.some(({ depth }) => depth === 1)) {
     problems.push(`"${project.id}" has a "#" heading; the page title is the project name, so sections start at "##"`);
   }

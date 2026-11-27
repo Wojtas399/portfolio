@@ -57,16 +57,24 @@ missing in either language (collections use `localizedGlob()` from
   each group. Screenshots live in `src/assets/projects/<slug>/`, and the first one is shown
   on the card. Mark screenshots that already show a phone around the app with
   `includesDeviceFrame: true`; the others get a phone frame drawn in CSS. The Markdown body
-  of a featured project is its case study. Only `summary`, screenshot `alt` texts and the
-  body are translated: the build fails when any other field differs between languages.
+  of a featured project is its case study. Only `summary`, screenshot `alt` texts, `role`,
+  `highlights` and the body are translated: the build fails when any other field differs
+  between languages.
 
 ### Case studies
 
 Writing the Markdown body of a featured project, in both languages, publishes its case study
 at `/<locale>/projects/<slug>/` and adds a "Read the case study" link to its card. No code
-changes are needed. The build fails when:
+changes are needed. The page opens with a TL;DR box, on the first screen: your `role` on the
+project, its technologies, period and platforms, the three `highlights` (concrete outcomes,
+with numbers where you have them) and the repository link. The card link and the page show
+the reading time, counted at build time from the body's words without the diagram, at 200
+words a minute, rounded up. Keep the body short enough to skim: the tests cap BH Cycling at
+900 words and the other case studies at 600, diagram not counted. The build fails when:
 
 - a case study exists in one language only;
+- a case study has no `role` or `highlights` in its frontmatter, or `highlights` is not
+  three items;
 - a project that isn't featured has a body;
 - the body's `##` sections are not exactly, in this order: Problem, Key decisions,
   The hardest problem, Quality, What I'd do differently today, Architecture diagram (in

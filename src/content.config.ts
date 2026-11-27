@@ -82,6 +82,9 @@ const projects = defineCollection({
       ),
       // A short screen recording: video file under public/, path relative to the site root.
       recording: z.object({ src: z.string().min(1), poster: image() }).optional(),
+      // A case study's TL;DR: the author's role and three outcomes. Required once the case study is written.
+      role: z.string().min(1).optional(),
+      highlights: z.array(z.string().min(1)).length(3).optional(),
       featured: z.boolean(),
       // Position among the featured projects, or among the other projects.
       order: z.number().int(),

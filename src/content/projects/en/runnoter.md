@@ -28,6 +28,11 @@ screenshots:
   - src: ../../../assets/projects/runnoter/health.png
     alt: "Health screen: today's measurement and charts of resting heart rate and fasting weight"
     includesDeviceFrame: true
+role: Solo developer
+highlights:
+  - 'One Flutter codebase for Android, iOS and the web, in English and Polish: 2,096 commits and about 35,000 lines of Dart.'
+  - 'Writes made offline no longer hold the screen until the connection returns: one helper, called 31 times from 10 services, hands them to Firestore’s local cache.'
+  - 'Firebase sits behind 13 services in a package of its own, so the app’s 116 test files run against mocks instead of Firestore.'
 featured: true
 order: 2
 ---

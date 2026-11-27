@@ -8,6 +8,11 @@ platforms: [Android, iOS]
 period: { start: '2024-02', end: '2025-05' }
 repo: https://github.com/Wojtas399/betgrid
 screenshots: []
+role: Jedyny programista
+highlights:
+  - 'Utrzymywana przez sezony Formuły 1 2024 i 2025: aplikacja gracza na Androida i iOS, aplikacja administratora na iOS i Cloud Functions w Pythonie.'
+  - 'Punkty liczone są raz, na serwerze: poprawiony wynik przelicza punkty wszystkich graczy, a zmiana punktacji jednej reguły zajęła jedną linię w funkcji, bez aktualizacji aplikacji.'
+  - 'Model danych przeszedł z jednego sezonu na wszystkie, więc typ z 2024 nadal wskazuje skład z 2024, gdy kierowcy zmieniają zespoły.'
 featured: true
 order: 3
 ---

@@ -11,6 +11,9 @@ const languages = [
     repoLink: 'Code on GitHub',
     backLink: 'Back to projects',
     readingTime: (minutes: number) => `${minutes} min read`,
+    tldr: 'TL;DR',
+    tldrTerms: ['Role', 'Technologies', 'Active', 'Platforms'],
+    outcomes: 'Outcomes',
     cardLinkWithTime: (minutes: number) => `Read the case study (${minutes} min)`,
   },
   {
@@ -21,6 +24,9 @@ const languages = [
     repoLink: 'Kod na GitHubie',
     backLink: 'Wróć do projektów',
     readingTime: (minutes: number) => `${minutes} min czytania`,
+    tldr: 'W skrócie',
+    tldrTerms: ['Rola', 'Technologie', 'Okres aktywności', 'Platformy'],
+    outcomes: 'Efekty',
     cardLinkWithTime: (minutes: number) => `Przeczytaj case study (${minutes} min)`,
   },
 ];
@@ -48,7 +54,19 @@ function bodyWords(page: Page): Promise<number> {
     });
 }
 
-for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink, readingTime, cardLinkWithTime } of languages) {
+for (const {
+  lang,
+  sections,
+  projectsHeading,
+  caseStudyLink,
+  repoLink,
+  backLink,
+  readingTime,
+  cardLinkWithTime,
+  tldr,
+  tldrTerms,
+  outcomes,
+} of languages) {
   for (const { slug, name, repo } of caseStudies) {
     test.describe(`${lang} ${name} case study`, () => {
       test('has every section, in order', async ({ page }) => {
@@ -70,6 +88,25 @@ for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink,
 
         await expect(page).toHaveURL(new RegExp(`/${lang}/projects/${slug}/$`));
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      });
+
+      test('opens with a TL;DR that fits the first screen: role, stack, period, platforms, three outcomes and the code', async ({
+        page,
+      }) => {
+        await page.goto(`${lang}/projects/${slug}/`);
+        const summary = page.getByRole('main').getByRole('region', { name: tldr, exact: true });
+
+        await expect(summary).toBeInViewport({ ratio: 1 });
+        await expect(summary.getByRole('term')).toHaveText(tldrTerms);
+        for (const definition of await summary.getByRole('definition').all()) {
+          await expect(definition).not.toBeEmpty();
+        }
+        const highlights = summary.getByRole('list', { name: outcomes, exact: true }).getByRole('listitem');
+        await expect(highlights).toHaveCount(3);
+        for (const highlight of await highlights.all()) {
+          await expect(highlight).not.toBeEmpty();
+        }
+        await expect(summary.getByRole('link', { name: repoLink })).toHaveAttribute('href', repo);
       });
 
       test('says how long it takes to read, the same on the page and on its card', async ({ page }) => {
