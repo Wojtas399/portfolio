@@ -13,7 +13,7 @@ const profile = await getProfile(defaultLocale);
 const localeUrls = Object.fromEntries(locales.map((locale) => [locale, getRelativeLocaleUrl(locale)]));
 ---
 
-<BaseLayout title={`${profile.name} · ${profile.role}`}>
+<BaseLayout title={`${profile.name} · ${profile.role}`} description={profile.description} trackVisit={false}>
   <script slot="head" is:inline define:vars={{ localeUrls, defaultLocale, preferredLocaleKey }}>
     let locale = null;
     try {

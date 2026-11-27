@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { basePath, siteUrl } from './site.config';
+import { basePath, rootUrl, siteUrl } from './site.config';
 import { defaultLocale, locales } from './src/i18n/locales';
 
 export default defineConfig({
@@ -15,6 +16,14 @@ export default defineConfig({
       redirectToDefaultLocale: false,
     },
   },
+  integrations: [
+    sitemap({
+      // The root only picks a language and redirects; search engines get the language pages.
+      filter: (page) => page !== rootUrl,
+      // Links each page to its other-language versions (hreflang) in the sitemap.
+      i18n: { defaultLocale, locales: Object.fromEntries(locales.map((locale) => [locale, locale])) },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

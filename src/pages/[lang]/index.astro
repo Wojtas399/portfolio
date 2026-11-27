@@ -12,7 +12,7 @@ const locale = Astro.params.lang as Locale;
 const profile = await getProfile(locale);
 ---
 
-<BaseLayout title={`${profile.name} · ${profile.role}`}>
+<BaseLayout title={`${profile.name} · ${profile.role}`} description={profile.description}>
   <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-2 px-6">
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{profile.name}</h1>
     <p class="text-xl text-cyan-300">{profile.role}</p>

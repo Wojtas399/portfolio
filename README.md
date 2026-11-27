@@ -44,7 +44,8 @@ source of truth, Polish its translation. The build fails when an entry is
 missing in either language (collections use `localizedGlob()` from
 `src/i18n/localized-glob.ts`).
 
-- `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page.
+- `src/content/profile/<locale>/profile.yaml`: name and role shown on the home page,
+  and the home page description for search engines.
 
 Interface text (labels, buttons, section headings) lives in `src/i18n/ui.ts`.
 Add a key to the English dictionary and `astro check` fails until Polish has it too.
@@ -64,3 +65,93 @@ the official Astro action and published to GitHub Pages. Failing tests block
 the deploy.
 
 The published URL and base path are set in `site.config.ts`.
+
+## Search engines
+
+- Every page passes its own title and description to `BaseLayout`, written in
+  the page's language (`src/components/Seo.astro` renders them).
+- `@astrojs/sitemap` writes `sitemap-index.xml` with every language page and
+  its hreflang alternates. The root `/` is left out because it only redirects
+  to a language.
+- `robots.txt` points crawlers to the sitemap. Crawlers only read it at the
+  domain root, so it starts to count once the custom domain is connected.
+  After that, you can also submit `https://<domain>/sitemap-index.xml` in
+  Google Search Console.
+
+## Custom domain
+
+The site is served at https://wojtas399.github.io/portfolio/ until a domain is
+connected. These steps assume the domain is registered at Cloudflare, and they
+use `example.dev` as a placeholder.
+
+1. **DNS** (Cloudflare → the domain → DNS → Records). Set every record to
+   **DNS only** (grey cloud), so that GitHub can issue the HTTPS certificate.
+
+   | Type  | Name  | Content                |
+   | ----- | ----- | ---------------------- |
+   | A     | `@`   | `185.199.108.153`      |
+   | A     | `@`   | `185.199.109.153`      |
+   | A     | `@`   | `185.199.110.153`      |
+   | A     | `@`   | `185.199.111.153`      |
+   | AAAA  | `@`   | `2606:50c0:8000::153`  |
+   | AAAA  | `@`   | `2606:50c0:8001::153`  |
+   | AAAA  | `@`   | `2606:50c0:8002::153`  |
+   | AAAA  | `@`   | `2606:50c0:8003::153`  |
+   | CNAME | `www` | `wojtas399.github.io`  |
+
+2. **Verify the domain** (recommended, guards against takeover): GitHub →
+   your profile Settings → Pages → Add a domain, then add the TXT record it
+   shows (`_github-pages-challenge-wojtas399`) in Cloudflare.
+3. **Switch the site to the domain**, in one commit:
+   - in `site.config.ts`, set `customDomain = 'example.dev'` (this sets the
+     site URL and drops the `/portfolio` base path);
+   - add `public/CNAME` containing just `example.dev`;
+   - update the "Live" link at the top of this README.
+4. **Connect it on GitHub**, right after that commit is deployed to `main`:
+   repository Settings → Pages → Custom domain → `example.dev` → Save. Do steps
+   3 and 4 back to back: in between, the deployed build expects the domain
+   while GitHub still serves it under `/portfolio/`, so pages load without
+   styles and links break. GitHub then redirects `www.example.dev` to
+   `example.dev`.
+5. **Enforce HTTPS**: tick Settings → Pages → Enforce HTTPS as soon as it is
+   available ("It can take up to 24 hours before this option is available").
+   `.dev` domains only work over HTTPS, so the site is not reachable on the
+   domain until the certificate is issued.
+
+The domain that counts is the one in the repository settings: "If you are
+publishing from a custom GitHub Actions workflow, [...] any existing `CNAME`
+file is ignored and is not required" ([GitHub docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)).
+`public/CNAME` keeps the domain recorded in the repo, as Astro's deploy guide
+recommends.
+
+## Analytics
+
+Cloudflare Web Analytics counts visits, pages and referrers without cookies or
+browser storage, so the site shows no consent banner.
+
+1. Cloudflare → Analytics & Logs → Web Analytics → Add a site → enter the
+   custom domain (the token only works on that hostname, so connect the domain
+   first). Because the DNS records are DNS only, Cloudflare offers a manual JS
+   snippet.
+2. Copy the token from the snippet (`data-cf-beacon='{"token": "…"}'`) into
+   `cloudflareAnalyticsToken` in `site.config.ts` and push. The token is public
+   (every page ships it), so it is fine to commit. Every page then loads the
+   beacon, and the analytics tests check it.
+
+Playwright runs block the beacon host, so test runs never reach the dashboard.
+
+### Tracking where visitors come from (`?ref=`)
+
+Tag links you share with their source: `https://example.dev/en/?ref=cv`,
+`?ref=linkedin`, `?ref=email`. Use one lowercase word per channel and keep the
+list stable.
+
+Cloudflare Web Analytics does **not** record query strings ("Cloudflare Web
+Analytics do not log query strings to avoid collecting potentially sensitive
+data", [FAQ](https://developers.cloudflare.com/web-analytics/faq/)), and it
+does not support UTM parameters. The `ref` value therefore does not show up in
+the dashboard. What it shows is the Referer: clicks from LinkedIn appear as a
+LinkedIn host, while clicks from a PDF CV or most messengers arrive with no
+referrer. Telling those channels apart needs a decision beyond this setup (for
+example, one landing path per channel, or a different cookie-free analytics
+tool).
