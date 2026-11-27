@@ -59,6 +59,32 @@ missing in either language (collections use `localizedGlob()` from
   of a featured project is its case study. Only `summary`, screenshot `alt` texts and the
   body are translated: the build fails when any other field differs between languages.
 
+### Case studies
+
+Writing the Markdown body of a featured project, in both languages, publishes its case study
+at `/<locale>/projects/<slug>/` and adds a "Read the case study" link to its card. No code
+changes are needed. The build fails when:
+
+- a case study exists in one language only;
+- a project that isn't featured has a body;
+- the body's `##` sections are not exactly, in this order: Problem, Key decisions,
+  The hardest problem, Quality, What I'd do differently today, Architecture diagram (in
+  Polish: Problem, Kluczowe decyzje, Najtrudniejszy problem, Jakość, Co zrobiłbym dziś
+  inaczej, Diagram architektury). The titles come from `src/i18n/ui.ts` (`caseStudy.*`).
+  Use `###` inside a section; the page's only `#` heading is the project name;
+- the last section has no inline `<svg>` diagram.
+
+Draw the diagram as an inline `<svg role="img">` inside `<figure class="diagram">`, with a
+`<title>` (its name must contain "architecture" / "architektura") and a `<desc>` that says
+the same in words. Keep the figure free of blank lines, or Markdown ends the HTML block
+early. The page colors the SVG through classes, so give it no colors of its own:
+`group` (dashed frame), `box` (a part of the system), `external` (a service the project
+doesn't own), `edge` (an arrow line, with `marker-end` pointing at a marker whose path is
+`arrowhead`), and on `<text>`: none for a title, `note` for a smaller muted line,
+`group-label` for a frame's label. Keep the `viewBox` about 340 units wide and text at the
+default sizes, so labels stay at least 12 px on a 375 px phone (`tests/case-study.spec.ts`
+checks size and contrast). `src/content/projects/en/bh-cycling.md` is the example.
+
 The hero photo is `src/assets/profile/portrait.jpg` (now a placeholder). Replace it with a
 JPEG of the same name, at least 576 × 576 px; the build crops it to a square and serves
 AVIF and WebP in several sizes.
