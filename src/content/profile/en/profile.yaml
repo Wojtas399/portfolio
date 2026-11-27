@@ -15,7 +15,7 @@ howIWork:
       text: >-
         Agents read what a new teammate would: a domain glossary, architecture decision records and
         coding standards kept in the repository. Recurring work, such as test-first implementation and
-        code review, runs through shared agent skills, so every change goes through the same steps.
+        code review, follows shared agent skills, so every change takes the same steps.
     - title: Rules enforced by tools
       text: >-
         A rule that matters is checked by a tool, not left to a prompt. In BH Cycling, lint fails on
@@ -24,8 +24,9 @@ howIWork:
     - title: Tests, CI and review before merge
       text: >-
         Jest tests cover the business logic, and end-to-end tests cover user flows on a real staging
-        backend, on iOS and Android. Nothing reaches the main branch without a pull request: CI has to
-        pass lint, formatting, type checks and the Jest suite, and I review the diff before I merge it.
+        backend, on iOS and Android. Nothing reaches the main branch without a pull request: lint,
+        formatting, type checks and the Jest suite have to pass in CI, and I review the diff before I
+        merge it.
   outro: >-
     This site is built the same way: from a spec and tickets, with agents writing the code and Playwright
     tests running in CI before every deploy.

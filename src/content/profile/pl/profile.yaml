@@ -15,8 +15,8 @@ howIWork:
       text: >-
         Agenci czytają to samo, co nowa osoba w zespole: słownik domeny, rekordy decyzji
         architektonicznych i standardy kodu trzymane w repozytorium. Powtarzalne zadania, takie jak
-        implementacja zaczynająca się od testów czy code review, przechodzą przez wspólne skille agentów,
-        więc każda zmiana przechodzi te same kroki.
+        implementacja zaczynająca się od testów czy code review, prowadzą wspólne skille agentów, więc
+        każda zmiana przechodzi te same kroki.
     - title: Zasady pilnowane przez narzędzia
       text: >-
         Ważnej zasady pilnuje narzędzie, a nie prompt. W BH Cycling lint nie przepuszcza useEffect,
@@ -26,8 +26,8 @@ howIWork:
       text: >-
         Testy w Jest pokrywają logikę biznesową, a testy end-to-end ścieżki użytkownika na prawdziwym
         środowisku stagingowym, na iOS i Androidzie. Nic nie trafia na główną gałąź bez pull requesta:
-        CI musi przejść lint, formatowanie, sprawdzanie typów i testy w Jest, a diff przeglądam, zanim
-        go zmerguję.
+        w CI muszą przejść lint, formatowanie, sprawdzanie typów i testy w Jest, a diff przeglądam,
+        zanim go zmerguję.
   outro: >-
     Ta strona powstała w ten sam sposób: ze specyfikacji i ticketów, z kodem pisanym przez agentów
     i testami Playwright uruchamianymi w CI przed każdym wdrożeniem.
