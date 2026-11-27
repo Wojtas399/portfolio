@@ -1,0 +1,52 @@
+---
+// A project's screen recording in a phone frame, muted and looping. Sized by its parent's height.
+// Controls show even while it plays, so a visitor can always pause it (WCAG 2.2.2).
+import { getImage } from 'astro:assets';
+import PhoneFrame from './PhoneFrame.astro';
+
+interface Props {
+  /** The video's path under public/, as in the Projects entry. */
+  src: string;
+  poster: ImageMetadata;
+  label: string;
+  /** Rendered width in CSS pixels; the poster is made for 2x screens, up to its own size. */
+  width: number;
+}
+
+const { src, poster, label, width } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const posterImage = await getImage({ src: poster, format: 'webp', width: Math.min(width * 2, poster.width) });
+---
+
+<PhoneFrame>
+  <video
+    src={`${base}${src.replace(/^\//, '')}`}
+    poster={posterImage.src}
+    width={poster.width}
+    height={poster.height}
+    aria-label={label}
+    controls
+    muted
+    loop
+    playsinline
+    preload="none"
+    data-autoplay
+    class="h-full w-auto max-w-none"
+  ></video>
+</PhoneFrame>
+
+<script>
+  // Plays the recordings only for visitors who don't ask for reduced motion, so the HTML carries no
+  // autoplay attribute: with reduced motion, or without JavaScript, a recording waits on its poster.
+  const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const recordings = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+  const followMotionPreference = () => {
+    for (const video of recordings) {
+      // A browser may still refuse to play (iOS Low Power Mode); the poster and controls stay.
+      if (motionAllowed.matches) video.play().catch(() => {});
+      else video.pause();
+    }
+  };
+  followMotionPreference();
+  motionAllowed.addEventListener('change', followMotionPreference);
+</script>

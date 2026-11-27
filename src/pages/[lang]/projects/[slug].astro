@@ -7,6 +7,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GitHubIcon from '../../../components/GitHubIcon.astro';
 import PhoneFrame from '../../../components/PhoneFrame.astro';
+import ScreenRecording from '../../../components/ScreenRecording.astro';
 import { sharedId } from '../../../i18n/content';
 import { locales } from '../../../i18n/locales';
 import type { Locale } from '../../../i18n/locales';
@@ -32,7 +33,7 @@ interface Props {
 const { project } = Astro.props;
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
-const { name, summary, technologies, platforms, period, repo, screenshots } = project.data;
+const { name, summary, technologies, platforms, period, repo, screenshots, recording } = project.data;
 const { Content, headings } = await render(project);
 const sections = headings.filter(({ depth }) => depth === 2);
 const profile = await getProfile(locale);
@@ -40,8 +41,10 @@ const projectsOnHome = `${getRelativeLocaleUrl(locale)}#projects`;
 
 const monthFormat = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const formatMonth = (yearMonth: string) => monthFormat.format(new Date(`${yearMonth}-01T00:00:00Z`));
-// Rendered screenshot width at the h-72 strip below, at 1x and 2x.
+// Rendered widths in the strip below: screenshots in h-64 items, the recording in an h-[32rem] one, big enough
+// for the browser's play and full screen controls.
 const screenshotWidth = 125;
+const recordingWidth = 230;
 ---
 
 <BaseLayout title={`${t('caseStudy.title').replace('{project}', name)} · ${profile.name}`} description={summary}>
@@ -82,14 +85,24 @@ const screenshotWidth = 125;
     </header>
 
     {
-      screenshots.length > 0 && (
+      (screenshots.length > 0 || recording) && (
         <ul
           aria-label={t('caseStudy.screenshots')}
           tabindex="0"
-          class="mt-10 flex h-72 snap-x gap-4 overflow-x-auto rounded-xl bg-surface/60 p-4 sm:justify-center"
+          class="mt-10 flex snap-x items-center gap-4 overflow-x-auto rounded-xl bg-surface/60 p-4 sm:justify-center-safe"
         >
+          {recording && (
+            <li class="h-[32rem] shrink-0 snap-center">
+              <ScreenRecording
+                src={recording.src}
+                poster={recording.poster}
+                label={t('caseStudy.recording').replace('{project}', name)}
+                width={recordingWidth}
+              />
+            </li>
+          )}
           {screenshots.map((screenshot) => (
-            <li class="h-full shrink-0 snap-center">
+            <li class="h-64 shrink-0 snap-center">
               {screenshot.includesDeviceFrame ? (
                 <Picture
                   src={screenshot.src}
