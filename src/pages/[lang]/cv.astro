@@ -31,7 +31,9 @@ const contactLinks = [
   { label: 'Portfolio', href: portfolio, address: displayUrl(portfolio) },
 ];
 
-const sectionHeading = 'border-b border-line pb-1 text-sm font-bold tracking-widest text-accent uppercase break-after-avoid';
+// No letter spacing in print: PDF readers and ATS systems would read spaced letters as separate words.
+const sectionHeading =
+  'border-b border-line pb-1 text-sm font-bold tracking-widest text-accent uppercase break-after-avoid print:tracking-normal';
 ---
 
 <CvLayout

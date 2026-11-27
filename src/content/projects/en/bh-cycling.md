@@ -16,6 +16,11 @@ screenshots:
     alt: 'Workout details: the planned profile next to the ridden one, with time in zones'
   - src: ../../../assets/projects/bh-cycling/activity-details.png
     alt: 'Activity details: a race with its route map and power profile'
+# AUTHOR: the recording and its poster are placeholders. Replace both files as described in
+# "Screen recordings" in README.md; this entry needs no change.
+recording:
+  src: /recordings/bh-cycling.mp4
+  poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
 featured: true
 order: 1
 ---

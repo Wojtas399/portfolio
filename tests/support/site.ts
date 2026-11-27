@@ -30,11 +30,13 @@ export async function crawlSite(page: Page): Promise<string[]> {
   const queue = [''];
 
   for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
-    const response = await page.goto(path);
-    if (!response?.headers()['content-type']?.includes('text/html')) {
+    // Checked before opening: opening a file such as the CV PDF starts a download instead.
+    const response = await page.request.head(path);
+    if (!response.headers()['content-type']?.includes('text/html')) {
       found.delete(path);
       continue;
     }
+    await page.goto(path);
     const hrefs = await page
       .locator('a[href], link[rel="alternate"][href]')
       .evaluateAll((elements) => elements.map((element) => element.getAttribute('href') ?? ''));
