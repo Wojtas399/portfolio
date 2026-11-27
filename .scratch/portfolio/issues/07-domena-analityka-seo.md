@@ -16,3 +16,4 @@
 ## Comments
 
 - 2026-11-27: Sitemap, titles/descriptions, token-gated analytics on `portfolio`. Author: buy domain, DNS + `customDomain` in `site.config.ts` + `public/CNAME`, enforce HTTPS, analytics token (README). Decision needed: Cloudflare Web Analytics does not log query strings, so `?ref=` is not visible (US 48).
+- 2026-11-27: Author decision: keep Cloudflare Web Analytics and accept that `?ref=` is not visible in the dashboard (source is read from the Referer only). `?ref=cv` links stay as harmless tags.

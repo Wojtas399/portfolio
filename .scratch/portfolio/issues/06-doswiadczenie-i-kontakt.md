@@ -15,3 +15,4 @@
 ## Comments
 
 - 2026-11-27: Code done on `portfolio`. Author: real email in both `profile.yaml`, confirm LinkedIn URL, anonymous current-project description (industry, scale, role), verify experience drafts (`AUTHOR` comments), optional degree/field.
+- 2026-11-27: Real e-mail set in both `profile.yaml`.

@@ -6,14 +6,14 @@ const heroes = [
     photoAlt: 'Portrait of Wojciech Piekielny',
     projects: 'Projects',
     contact: 'Contact',
-    intro: "I've been building mobile apps since 2022. Today I work at Droids On Roids, developing a React Native app for a client.",
+    intro: "I've been building mobile apps since 2021. Today I work at Droids On Roids, developing a React Native app for a client.",
   },
   {
     path: 'pl/',
     photoAlt: 'Portret Wojciecha Piekielnego',
     projects: 'Projekty',
     contact: 'Kontakt',
-    intro: 'Tworzę aplikacje mobilne od 2022 roku. Obecnie pracuję w Droids On Roids, gdzie rozwijam aplikację w React Native dla klienta.',
+    intro: 'Tworzę aplikacje mobilne od 2021 roku. Obecnie pracuję w Droids On Roids, gdzie rozwijam aplikację w React Native dla klienta.',
   },
 ];
 

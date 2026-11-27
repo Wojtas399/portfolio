@@ -18,3 +18,4 @@
 ## Comments
 
 - 2026-11-27: Code done on `portfolio`. Author: replace `src/assets/profile/portrait.jpg`, confirm palette hex values in `src/styles/global.css`, approve hero sentence, confirm name form (Wojciech vs Wojtek).
+- 2026-11-27: Author confirmed the name form "Wojciech Piekielny". Hero sentence now says "since 2021" to match Books Manager (11.2021).

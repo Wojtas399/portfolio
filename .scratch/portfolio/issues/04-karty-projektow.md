@@ -16,3 +16,4 @@
 ## Comments
 
 - 2026-11-27: Implemented on `portfolio`. Author follow-ups: Betgrid screenshots (placeholder shown), verify AI-drafted card descriptions, Books Manager start date (11.2021 vs "since 2022"), confirm BH Cycling screenshots may be published (repo is all-rights-reserved).
+- 2026-11-27: Author confirmed the Books Manager start date 11.2021.
