@@ -66,12 +66,15 @@ test('robots.txt points search engines to the sitemap', async ({ request }) => {
   expect(await robots.text()).toContain(`Sitemap: ${rootUrl}sitemap-index.xml`);
 });
 
-test('every page in the sitemap has a title and description of its own', async ({ page, request }) => {
+// Unique within a language: a page and its translation are alternates (hreflang), so they may share a title,
+// such as the author's name and LinkedIn role, which stays in English.
+test('every page in the sitemap has a title and description of its own in its language', async ({ page, request }) => {
   const titles = new Map<string, string>();
   const descriptions = new Map<string, string>();
 
   for (const path of await sitemapPages(request)) {
     await page.goto(path);
+    const lang = path.split('/')[0];
     const title = (await page.title()).trim();
     const description = await page.evaluate(
       () => document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() ?? '',
@@ -79,12 +82,20 @@ test('every page in the sitemap has a title and description of its own', async (
 
     expect(title, `${path} has a title`).not.toBe('');
     expect(description, `${path} has a description`).not.toBe('');
-    expect(titles.get(title), `title "${title}" of ${path} is unique`).toBeUndefined();
-    expect(descriptions.get(description), `description of ${path} is unique`).toBeUndefined();
-    titles.set(title, path);
-    descriptions.set(description, path);
+    expect(titles.get(`${lang} ${title}`), `title "${title}" of ${path} is unique`).toBeUndefined();
+    expect(descriptions.get(`${lang} ${description}`), `description of ${path} is unique`).toBeUndefined();
+    titles.set(`${lang} ${title}`, path);
+    descriptions.set(`${lang} ${description}`, path);
   }
 });
+
+for (const lang of ['en', 'pl']) {
+  test(`the /${lang}/ home page is titled with the author's name and role, as on LinkedIn`, async ({ page }) => {
+    await page.goto(`${lang}/`);
+
+    await expect(page).toHaveTitle('Wojciech Piekielny · Mobile Developer');
+  });
+}
 
 const analyticsBeacon = 'script[src="https://static.cloudflareinsights.com/beacon.min.js"]';
 

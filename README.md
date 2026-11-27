@@ -183,7 +183,9 @@ The published URL and base path are set in `site.config.ts`.
 ## Search engines
 
 - Every page passes its own title and description to `BaseLayout`, written in
-  the page's language (`src/components/Seo.astro` renders them).
+  the page's language (`src/components/Seo.astro` renders them). They are unique
+  within a language; a page and its translation may share a title, as the home
+  pages do with the name and the role as on LinkedIn (`Mobile Developer`).
 - Every page has Open Graph and Twitter Card tags, so a link shared on LinkedIn
   or in a messenger shows a preview card. Each language's home page and every
   case study get a preview image of their own, drawn at build time in the site
