@@ -3,15 +3,15 @@
 # pull requests and commit history). Verify every sentence, and rewrite what you can't defend
 # in an interview, in both languages. Items to check in particular:
 # - Problem: who the app is for and why you built it (the README says what, not why).
-# - Key decisions: the rejected alternatives and the reason for the Bloc -> Cubit move are
-#   inferred from the code, not from your notes. Replace them with your real reasons.
+# - Key decisions: the rejected alternatives are inferred from the code, not from your notes.
+#   Replace them with your real reasons.
 # - Hardest problem: confirm the symptom (a write awaited offline kept the loading dialog open
-#   until the connection came back) and why the web version stops offline instead (the repo never
-#   enables Firestore persistence on the web, where it's off by default).
+#   until the connection came back).
 # - What I'd do differently: the repo has no Firestore security rules. If rules exist in the
 #   Firebase console, say so and keep only the "keep them in the repo, tested" part.
 # - GitHub no longer lists any CI runs for the repo, so the text says what CI runs, not that it's
 #   green. Don't claim passing tests unless you run them again.
+# The text was cut in November 2026 to a skimmable length; the TL;DR (role, highlights) condenses it. Verify both.
 name: Runnoter
 summary: App for managing a running plan. Schedule workouts and races, track mileage, weight and blood test results, and coach other runners in coach mode. Works offline.
 technologies: [Flutter, Dart, Bloc, RxDart, Firebase]
@@ -32,73 +32,53 @@ role: Solo developer
 highlights:
   - 'One Flutter codebase for Android, iOS and the web, in English and Polish: 2,096 commits and about 35,000 lines of Dart.'
   - 'Writes made offline no longer hold the screen until the connection returns: one helper, called 31 times from 10 services, hands them to Firestore’s local cache.'
-  - 'Firebase sits behind 13 services in a package of its own, so the app’s 116 test files run against mocks instead of Firestore.'
+  - 'Firebase sits behind 13 services in a package of its own, so the app’s cubits and repositories are tested against mocks, without Firestore.'
 featured: true
 order: 2
 ---
 
 ## Problem
 
-Runnoter is a training log for runners. A runner plans workouts and races in a calendar and, after each run, marks it done, aborted or undone, with distance, pace, heart rate and how it felt. The app also tracks mileage, resting heart rate, weight and blood test results. In coach mode, a coach gets a list of their runners, plans workouts in each runner's calendar, sees their races, blood tests and statistics, and chats with them.
+Runnoter is a training log for runners: they plan workouts and races in a calendar, log each run's distance, pace and heart rate, and track mileage, weight and blood test results. In coach mode, a coach plans each runner's workouts and chats with them.
 
-I built it on my own from March 2023 to January 2024: 2,096 commits, 66 pull requests and about 35,000 lines of Dart. One Flutter codebase runs on Android, iOS and the web, in English and Polish. Two things made it more than a set of forms: it has to work offline, and in coach mode two people read and change the same training plan.
+I built it on my own from March 2023 to January 2024, one Flutter codebase for Android, iOS and the web. Two things made it more than a set of forms: it works offline, and in coach mode two people change the same plan.
 
 ## Key decisions
 
-### Firebase lives in its own package
+### Firebase in its own package instead of inside the repositories
 
-All Firebase code sits in `firebase/`, a local Dart package that the app depends on by path, with its own `pubspec.yaml` and its own tests. It holds every Firebase SDK the app uses (Core, Auth, Firestore and Storage, plus Google and Facebook sign-in) and exposes 13 `Firebase*Service` classes and the DTOs they return. Apart from start-up and dependency setup, the app reaches it only from `data/`, its repositories and two services, and 24 mappers turn the DTOs into the app's own models. No file in `lib/` imports a Firebase SDK. One screen still imports an enum from the package.
+All Firebase code sits in `firebase/`, a local Dart package that exposes 13 `Firebase*Service` classes and the DTOs they return. Mappers turn the DTOs into the app's own models, so no file in `lib/` imports a Firebase SDK. Calling Firestore straight from the repositories would have meant less code, but every repository test would then need a Firestore fake, and Firestore types would leak into the app's models. Instead, the app's tests replace the 13 services with mocktail mocks.
 
-The payoff is in the tests. The app's tests replace all 13 services with mocktail mocks, so cubits and repositories are tested without Firestore, and the package's tests run as a separate CI job. The alternative, calling Firestore straight from the repositories, means less code, but every repository test would then need a Firestore fake, and Firestore types would leak into the app's models.
+### Coach mode as a relation between users instead of a second app
 
-### Repositories keep a reactive copy of the data
-
-Every repository extends [`StateRepository<T>`](https://github.com/Wojtas399/runnoter/blob/main/lib/data/model/state_repository.dart), which keeps the loaded entities in an rxdart `BehaviorSubject`. A read loads from Firestore, merges the result into that list and returns a stream filtered to what the screen asked for, such as one user's workouts in a date range. A write goes to Firestore and then into the list, so every screen that shows the entity updates at once: change a workout's status, and the calendar behind it changes without reloading.
-
-Repositories are get_it lazy singletons, and signing out resets them, so the next account starts with an empty cache. Training data (workouts, races, measurements, blood tests) is read once with `get()` and cached this way. Chat messages, coaching requests and the user's own document use Firestore's live `snapshots()` instead.
-
-### Coach mode is a relation between users, not a second app
-
-A user is a coach or a runner (`AccountType`), and a runner's user document holds a `coachId`. Either side can send a coaching request (`clientToCoach` or `coachToClient`), and accepting it sets the runner's `coachId`. A coach opens a runner at `/home/client/:clientId`, and [`ClientGuard`](https://github.com/Wojtas399/runnoter/blob/main/lib/ui/config/guards/client_guard.dart) lets the route through only when that runner's `coachId` is the signed-in user.
-
-The coach's screens reuse the runner's. Routes carry the user's id (`workout-preview/:userId/:workoutId`), the client calendar is the same `Calendar` widget given the runner's id, and repositories filter by user id. Coach mode, chat, images in chat (Firebase Storage), read receipts and typing indicators took August and September 2023. [PR #41](https://github.com/Wojtas399/runnoter/pull/41), the coach account, changed 454 files on its own.
-
-### One status model for the cubits that run actions
-
-The 15 cubits that run actions, such as signing in, saving a workout or accepting a client, extend [`CubitWithStatus`](https://github.com/Wojtas399/runnoter/blob/main/lib/ui/model/cubit_with_status.dart), whose state carries one status: loading, complete with an optional info, an error, no internet connection, or no signed-in user. `CubitWithStatusListener` turns these statuses into the same loading dialog, messages and redirect to sign-in on every screen, so a screen only handles the infos and errors specific to it. Cubits that only stream data are plain Cubits.
-
-The model started in March 2023 as `BlocWithStatus`. In September 2023 I turned every Bloc into a Cubit, most of them in [PR #45](https://github.com/Wojtas399/runnoter/pull/45), which deleted more lines than it added (+4,601, −7,546). For these screens, an event class per action added code without adding behavior.
+A runner's document holds a `coachId`, set when a coaching request is accepted, and [`ClientGuard`](https://github.com/Wojtas399/runnoter/blob/main/lib/ui/config/guards/client_guard.dart) shows a runner's screens only to that coach. Because coaching is a relation, the coach's screens reuse the runner's: routes and repositories take the user's id, and the client calendar is the same `Calendar` widget given the runner's id.
 
 ## The hardest problem
 
 ### Writes that work offline
 
-On Android and iOS, Firestore keeps a local cache and queues writes made offline, so offline mode looked free. It wasn't: the Future a write returns completes only when the server confirms the write. Every `await ref.set(…)` or `await collection.add(…)` made without a connection waited until the connection came back, and so did the loading dialog on the screen.
+On Android and iOS, Firestore queues offline writes in its local cache, so offline mode looked free. But a write's Future completes only when the server confirms it, so every `await ref.set(…)` made offline, and the loading dialog with it, waited for the connection.
 
-The fix, in June 2023, was `asyncOrSyncCall()` in the package's [`utils.dart`](https://github.com/Wojtas399/runnoter/blob/main/firebase/lib/utils/utils.dart). It checks connectivity first. Online, it awaits the write as before. Offline, it starts the write without awaiting it: the write lands in Firestore's local cache at once and syncs when the device reconnects. One commit per service moved its writes onto it, and today 10 services call it 31 times. Two more changes made it work:
+The fix was `asyncOrSyncCall()` in the package's [`utils.dart`](https://github.com/Wojtas399/runnoter/blob/main/firebase/lib/utils/utils.dart). Online, it awaits the write as before. Offline, it starts the write without awaiting it, so the write lands in the local cache at once and syncs on reconnect. 10 services call it 31 times. Two more changes made it work:
 
-- **`add()` became `doc()` followed by `set()`.** `doc()` generates the new document's id on the device, so the service knows the id without asking the server and reads the new document back from the cache with `get()`.
-- **What can't work offline says so instead of waiting.** Signing in, signing up and resetting a password need the server, so they check the connection first and show a no-internet dialog ([PR #4](https://github.com/Wojtas399/runnoter/pull/4), March 2023). Without a connection, the chat disables its input and the clients screen shows a warning (September and October 2023).
-
-The web version doesn't work offline at all. When the connection drops, `InternetConnectionCubit` covers the app with a "You're offline" overlay until it comes back ([PR #57](https://github.com/Wojtas399/runnoter/pull/57)).
+- **`add()` became `doc()` followed by `set()`**, so the id is generated on the device and the new document can be read back from the cache.
+- **What needs the server says so instead of waiting.** Signing in, signing up and resetting a password check the connection first and show a no-internet dialog.
 
 ## Quality
 
-- **CI on every change.** [`.github/workflows/main.yml`](https://github.com/Wojtas399/runnoter/blob/main/.github/workflows/main.yml) runs on every push and pull request to `main` and `development`, in three jobs: `Analyze syntax` (code generation with build_runner, then `flutter analyze` with flutter_lints and five extra lint rules), `Test main` for the app and `Test firebase` for the package. `firebase_options.dart` is git-ignored, and CI writes it from a repository secret.
-- **Pull requests.** Apart from the project setup and README edits, code reached `main` through 66 pull requests. From July 2023, features went into `development` first, and release pull requests merged `development` into `main`.
-- **116 test files in the app, 29 in the package.** In the app: 66 for cubits and their states (most cubit tests use bloc_test), 9 for repositories, 24 for mappers and 5 for use cases. They share mocks of the 13 Firebase services and 21 builders of test data in `test/creators/`. The package tests its 13 mappers and 16 DTOs.
-- **What isn't tested.** There are no widget or integration tests, and the `Firebase*Service` classes, where the offline logic lives, have no tests of their own.
+- **CI on every push and pull request** ([`main.yml`](https://github.com/Wojtas399/runnoter/blob/main/.github/workflows/main.yml)): `flutter analyze` with five extra lint rules, and the tests of the app and the package.
+- **116 test files in the app, 29 in the package**, for cubits, repositories, mappers, use cases and DTOs.
+- **Not tested:** widgets, integration flows, and the `Firebase*Service` classes, where the offline logic lives.
 
 ## What I’d do differently today
 
-- **Let Firestore be the cache.** `StateRepository` keeps a second copy of data that Firestore already caches, and the copy is refreshed only when the app asks. When a coach and a runner change the same plan, it goes stale. [PR #55](https://github.com/Wojtas399/runnoter/pull/55), "Data sync corrections" (43 commits, October 2023), added pull-to-refresh by date range, removal of entries deleted elsewhere, and a message when you edit a workout that has just been deleted. Today I'd stream training data with `snapshots()`, as the chat already does, so a coach's change shows up on the runner's phone by itself and offline writes appear through the same stream.
-- **Inject dependencies through constructors.** Repositories, guards and cubits get what they need with `getIt<…>()` inside their constructors, so tests register their mocks in the global get_it container. Constructor parameters would show each class's dependencies in its signature and keep tests independent of each other.
-- **Accept a coach in one step, enforced on the server.** Accepting a request is two separate writes from the app: the runner's `coachId`, then the request's `isAccepted`. Coach access is checked by `ClientGuard`, in the app, and the repository holds no Firestore security rules. Today I'd accept in a transaction or a Cloud Function, and keep security rules in the repository, tested against the Firebase emulator.
-- **Check for the internet, not for a network.** `asyncOrSyncCall()` treats any Wi-Fi, mobile or Ethernet connection as online, so on Wi-Fi without internet a write still waits for the server, and an error from a write that isn't awaited goes unhandled. I'd check that the server is reachable, handle failed writes, and test the offline path.
+- **Let Firestore be the cache.** [`StateRepository`](https://github.com/Wojtas399/runnoter/blob/main/lib/data/model/state_repository.dart) keeps a second copy of the data, refreshed only when the app asks, so it goes stale when a coach and a runner change the same plan. I'd stream training data with `snapshots()`, as the chat does.
+- **Accept a coach on the server.** Accepting is two separate writes from the app, and the repository has no Firestore security rules. I'd use a Cloud Function or a transaction, with rules tested on the emulator.
+- **Check for the internet, not for a network.** On Wi-Fi without internet, `asyncOrSyncCall()` still sees a connection, so the write waits for the server.
 
 ## Architecture diagram
 
-Screens watch cubits, cubits call repositories, and repositories reach Firebase only through the `firebase` package, the one place that imports a Firebase SDK. get_it wires the layers together: a Firebase service is created for each class that asks for one, and repositories live until sign-out. Under the package, Firestore's local cache keeps the mobile apps working without a connection.
+Screens watch cubits, cubits call repositories, and only the `firebase` package talks to Firebase. Under it, Firestore's local cache keeps the mobile apps working offline.
 
 <figure class="diagram">
 <svg viewBox="0 0 340 652" role="img" aria-labelledby="architecture-title architecture-desc">

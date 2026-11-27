@@ -31,11 +31,11 @@ const languages = [
   },
 ];
 
-// Add a project here once its case study is written.
+// Add a project here once its case study is written. maxWords keeps it skimmable (diagram not counted).
 const caseStudies = [
-  { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app' },
-  { slug: 'runnoter', name: 'Runnoter', repo: 'https://github.com/Wojtas399/runnoter' },
-  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid' },
+  { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app', maxWords: 900 },
+  { slug: 'runnoter', name: 'Runnoter', repo: 'https://github.com/Wojtas399/runnoter', maxWords: 600 },
+  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid', maxWords: 600 },
 ];
 
 // Reading time assumes 200 words a minute, rounded up.
@@ -67,7 +67,7 @@ for (const {
   tldrTerms,
   outcomes,
 } of languages) {
-  for (const { slug, name, repo } of caseStudies) {
+  for (const { slug, name, repo, maxWords } of caseStudies) {
     test.describe(`${lang} ${name} case study`, () => {
       test('has every section, in order', async ({ page }) => {
         await page.goto(`${lang}/projects/${slug}/`);
@@ -107,6 +107,12 @@ for (const {
           await expect(highlight).not.toBeEmpty();
         }
         await expect(summary.getByRole('link', { name: repoLink })).toHaveAttribute('href', repo);
+      });
+
+      test(`stays short enough to skim: at most ${maxWords} words, the diagram aside`, async ({ page }) => {
+        await page.goto(`${lang}/projects/${slug}/`);
+
+        expect(await bodyWords(page)).toBeLessThanOrEqual(maxWords);
       });
 
       test('says how long it takes to read, the same on the page and on its card', async ({ page }) => {
