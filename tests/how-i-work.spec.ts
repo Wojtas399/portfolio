@@ -18,5 +18,11 @@ for (const { lang, heading, topics } of versions) {
         await expect(section).toContainText(topic);
       }
     });
+
+    test('opens at the How I work section from a #how-i-work link', async ({ page }) => {
+      await page.goto(`${lang}/#how-i-work`);
+
+      await expect(page.locator(':target')).toHaveAccessibleName(heading);
+    });
   });
 }
