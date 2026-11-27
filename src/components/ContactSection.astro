@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
+import { cvPdfPath } from '../lib/cv-pdf';
 import { displayUrl } from '../lib/display-url';
 import { getProfile } from '../lib/profile';
 
@@ -12,6 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const { contact } = await getProfile(locale);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 // The visible text is the accessible name: the service, then the address it leads to.
 const links = [
@@ -41,7 +43,14 @@ const links = [
     }
   </ul>
 
-  <p data-reveal class="mt-8">
+  <p data-reveal class="mt-8 flex flex-wrap gap-4">
+    <a
+      href={`${base}${cvPdfPath(locale)}`}
+      download
+      class="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-canvas transition-colors hover:bg-accent-hover"
+    >
+      {t('contact.cvDownload')}
+    </a>
     <a
       href={getRelativeLocaleUrl(locale, 'cv/')}
       class="inline-block rounded-full border-2 border-accent px-6 py-2.5 font-semibold text-accent transition-colors hover:bg-surface"
