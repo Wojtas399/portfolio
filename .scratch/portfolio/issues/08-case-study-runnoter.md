@@ -1,0 +1,14 @@
+# 08: Case study Runnoter
+
+**What to build:** Tech lead czyta pełne case study Runnotera w swoim języku: rozbudowana aplikacja Fluttera z trybem trenera, wydzielonym pakietem Firebase, testami i CI. Treść powstaje jako szkic AI z analizy repozytorium (struktura modułów, zależności, testy, historia commitów), który autor weryfikuje i uzupełnia o swoje uzasadnienia.
+
+**Blocked by:** 05
+
+**Status:** ready-for-agent
+
+- [ ] Szkic case study w ustalonej strukturze sekcji, przygotowany na podstawie analizy repozytorium Runnoter
+- [ ] Autor zweryfikował każde zdanie i dopisał uzasadnienia decyzji (HITL)
+- [ ] Diagram architektury
+- [ ] Treść w EN (źródło prawdy) i PL
+- [ ] Karta Runnotera prowadzi do case study
+- [ ] Istniejące testy case studies obejmują Runnotera w obu językach

@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues for Wojtas399/portfolio (via `gh`). See `docs/agents/issue-tracker.md`.
+Issues are tracked as local markdown files under `.scratch/<feature>/` (portfolio: `.scratch/portfolio/`). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

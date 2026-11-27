@@ -1,0 +1,14 @@
+# 09: Case study Betgrid
+
+**What to build:** Tech lead czyta pełne case study Betgrida w swoim języku: projekt utrzymywany od lat, z osobną aplikacją admina i generatorami kodu. Treść powstaje jako szkic AI z analizy repozytorium, który autor weryfikuje i uzupełnia.
+
+**Blocked by:** 05
+
+**Status:** ready-for-agent
+
+- [ ] Szkic case study w ustalonej strukturze sekcji, przygotowany na podstawie analizy repozytorium Betgrid
+- [ ] Autor zweryfikował każde zdanie i dopisał uzasadnienia decyzji (HITL)
+- [ ] Diagram architektury obejmujący aplikację główną i aplikację admina
+- [ ] Treść w EN (źródło prawdy) i PL
+- [ ] Karta Betgrida prowadzi do case study
+- [ ] Istniejące testy case studies obejmują Betgrida w obu językach
