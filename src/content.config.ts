@@ -9,6 +9,8 @@ const profile = defineCollection({
   schema: z.object({
     name: z.string().min(1),
     role: z.string().min(1),
+    // One or two sentences about the author: the home page description in search results.
+    description: z.string().min(1),
     howIWork: z.object({
       intro: z.string().min(1),
       practices: z.array(z.object({ title: z.string().min(1), text: z.string().min(1) })).min(1),
