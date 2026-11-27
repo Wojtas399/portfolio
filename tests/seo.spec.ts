@@ -1,5 +1,5 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { basePath, siteUrl } from '../site.config';
+import { basePath, cloudflareAnalyticsToken, siteUrl } from '../site.config';
 
 // The address the site is published at; sitemap entries must point there.
 const publishedRoot = `${siteUrl}${basePath}/`;
@@ -80,4 +80,38 @@ test('every page in the sitemap has a title and description of its own', async (
     titles.set(title, path);
     descriptions.set(description, path);
   }
+});
+
+const analyticsBeacon = 'script[src="https://static.cloudflareinsights.com/beacon.min.js"]';
+
+test('with an analytics token, every page loads the Cloudflare Web Analytics beacon', async ({ page, request }) => {
+  test.skip(!cloudflareAnalyticsToken, 'no cloudflareAnalyticsToken in site.config.ts');
+
+  for (const path of await sitemapPages(request)) {
+    await page.goto(path);
+    const beacons = await page
+      .locator(analyticsBeacon)
+      .evaluateAll((scripts) => scripts.map((script) => script.getAttribute('data-cf-beacon') ?? ''));
+
+    expect(beacons.map((beacon) => JSON.parse(beacon).token), `${path} loads the beacon once`).toEqual([
+      cloudflareAnalyticsToken,
+    ]);
+  }
+});
+
+test('without an analytics token, pages load no analytics', async ({ page, request }) => {
+  test.skip(!!cloudflareAnalyticsToken, 'cloudflareAnalyticsToken is set in site.config.ts');
+
+  for (const path of await sitemapPages(request)) {
+    await page.goto(path);
+    await expect(page.locator(analyticsBeacon), `${path} has no beacon`).toHaveCount(0);
+  }
+});
+
+test('visiting the site sets no cookies, so there is no consent banner to show', async ({ page, request, context }) => {
+  for (const path of await sitemapPages(request)) {
+    await page.goto(path);
+  }
+
+  expect(await context.cookies()).toEqual([]);
 });
