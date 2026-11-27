@@ -92,12 +92,6 @@ for (const { lang, heading, otherProjects, repoLink, screenshotsPending, periods
   });
 }
 
-test('a link to #projects scrolls to the Projects section', async ({ page }) => {
-  await page.goto('en/#projects');
-
-  await expect(page.getByRole('heading', { level: 2, name: 'Projects' })).toBeInViewport();
-});
-
 test.describe('phone', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 

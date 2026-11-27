@@ -1,0 +1,13 @@
+---
+// What search engines show for a page. Every page passes its own title and
+// description, written in the page's language.
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />

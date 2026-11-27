@@ -12,6 +12,15 @@ const en = {
   'projects.present': 'present',
   'projects.repoLink': 'Code on GitHub',
   'projects.screenshotsPending': 'Screenshots coming soon',
+  'experience.heading': 'Experience',
+  'experience.present': 'present',
+  'experience.technologies': 'Technologies',
+  'experience.education': 'Education',
+  'contact.heading': 'Contact',
+  'contact.lead': 'Want to talk about a role or a project? Write to me or find me on LinkedIn and GitHub.',
+  'contact.email': 'E-mail',
+  'howIWork.heading': 'How I work',
+  'howIWork.caseStudyLink': 'Read the BH Cycling case study',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -26,6 +35,15 @@ const pl: Record<UiKey, string> = {
   'projects.present': 'obecnie',
   'projects.repoLink': 'Kod na GitHubie',
   'projects.screenshotsPending': 'Screenshoty wkrótce',
+  'experience.heading': 'Doświadczenie',
+  'experience.present': 'obecnie',
+  'experience.technologies': 'Technologie',
+  'experience.education': 'Wykształcenie',
+  'contact.heading': 'Kontakt',
+  'contact.lead': 'Chcesz porozmawiać o roli lub projekcie? Napisz do mnie albo znajdź mnie na LinkedInie i GitHubie.',
+  'contact.email': 'E-mail',
+  'howIWork.heading': 'Jak pracuję',
+  'howIWork.caseStudyLink': 'Przeczytaj case study BH Cycling',
 };
 
 const dictionaries: Record<Locale, Record<UiKey, string>> = { en, pl };
