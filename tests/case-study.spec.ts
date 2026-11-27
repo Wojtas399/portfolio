@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
 // Every case study has the same sections, in this order (spec: Case study structure).
 const languages = [
@@ -9,6 +10,8 @@ const languages = [
     caseStudyLink: 'Read the case study',
     repoLink: 'Code on GitHub',
     backLink: 'Back to projects',
+    readingTime: (minutes: number) => `${minutes} min read`,
+    cardLinkWithTime: (minutes: number) => `Read the case study (${minutes} min)`,
   },
   {
     lang: 'pl',
@@ -17,6 +20,8 @@ const languages = [
     caseStudyLink: 'Przeczytaj case study',
     repoLink: 'Kod na GitHubie',
     backLink: 'Wróć do projektów',
+    readingTime: (minutes: number) => `${minutes} min czytania`,
+    cardLinkWithTime: (minutes: number) => `Przeczytaj case study (${minutes} min)`,
   },
 ];
 
@@ -27,7 +32,23 @@ const caseStudies = [
   { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid' },
 ];
 
-for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink } of languages) {
+// Reading time assumes 200 words a minute, rounded up.
+const wordsPerMinute = 200;
+
+/** The words a visitor reads in the case study's sections, the architecture diagram left out. */
+function bodyWords(page: Page): Promise<number> {
+  return page
+    .getByRole('main')
+    .getByRole('heading', { level: 2 })
+    .first()
+    .evaluate((heading) => {
+      const body = heading.parentElement!.cloneNode(true) as Element;
+      body.querySelectorAll('figure').forEach((figure) => figure.remove());
+      return (body.textContent ?? '').split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+    });
+}
+
+for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink, readingTime, cardLinkWithTime } of languages) {
   for (const { slug, name, repo } of caseStudies) {
     test.describe(`${lang} ${name} case study`, () => {
       test('has every section, in order', async ({ page }) => {
@@ -49,6 +70,17 @@ for (const { lang, sections, projectsHeading, caseStudyLink, repoLink, backLink 
 
         await expect(page).toHaveURL(new RegExp(`/${lang}/projects/${slug}/$`));
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      });
+
+      test('says how long it takes to read, the same on the page and on its card', async ({ page }) => {
+        await page.goto(`${lang}/projects/${slug}/`);
+        const minutes = Math.max(1, Math.ceil((await bodyWords(page)) / wordsPerMinute));
+
+        await expect(page.getByRole('main').getByText(readingTime(minutes), { exact: true })).toBeVisible();
+
+        await page.goto(`${lang}/`);
+        const card = page.getByRole('region', { name: projectsHeading, exact: true }).getByRole('article', { name, exact: true });
+        await expect(card.getByRole('link', { name: caseStudyLink })).toContainText(cardLinkWithTime(minutes));
       });
 
       test('links to the code on GitHub and back to the projects on the home page', async ({ page }) => {

@@ -21,6 +21,20 @@ const sections = [
   'caseStudy.architecture',
 ] as const satisfies readonly UiKey[];
 
+const wordsPerMinute = 200;
+
+/** Minutes a case study takes to read: the words of its body, without the architecture diagram, at 200 a minute. */
+export function readingMinutes(project: Project): number {
+  // The same text a browser shows: tags dropped, entities as one non-letter character (a no-break space as a space).
+  const text = (project.rendered?.html ?? '')
+    .replace(/<figure[\s\S]*?<\/figure>/g, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(nbsp|#160|#xa0);/gi, ' ')
+    .replace(/&[^;\s]+;/g, '_');
+  const words = text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+  return Math.max(1, Math.ceil(words / wordsPerMinute));
+}
+
 function hasCaseStudy(project: Project): boolean {
   return project.data.featured && (project.body ?? '').trim() !== '';
 }

@@ -6,7 +6,7 @@ import Screenshot from './Screenshot.astro';
 import { sharedId } from '../i18n/content';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
-import { caseStudyHref } from '../lib/case-studies';
+import { caseStudyHref, readingMinutes } from '../lib/case-studies';
 import type { Project } from '../lib/projects';
 
 interface Props {
@@ -63,7 +63,7 @@ const imageWidth = variant === 'featured' ? 170 : 100;
     {
       caseStudy && (
         <a href={caseStudy} class="self-start font-semibold text-accent underline-offset-4 hover:text-accent-hover hover:underline">
-          {t('caseStudy.cardLink')}{' '}
+          {t('caseStudy.cardLink', { minutes: String(readingMinutes(project)) })}{' '}
           <span aria-hidden="true">→</span>
           <span class="sr-only">{` (${name})`}</span>
         </a>

@@ -12,7 +12,7 @@ import { sharedId } from '../../../i18n/content';
 import { locales } from '../../../i18n/locales';
 import type { Locale } from '../../../i18n/locales';
 import { useTranslations } from '../../../i18n/ui';
-import { getCaseStudies } from '../../../lib/case-studies';
+import { getCaseStudies, readingMinutes } from '../../../lib/case-studies';
 import { getProfile } from '../../../lib/profile';
 import type { Project } from '../../../lib/projects';
 
@@ -53,7 +53,11 @@ const recordingWidth = 230;
     </a>
 
     <header class="mt-8 flex flex-col gap-5">
-      <p class="text-sm font-semibold tracking-widest text-accent uppercase">{t('caseStudy.label')}</p>
+      <p class="flex flex-wrap gap-x-3 text-sm font-semibold tracking-widest text-accent uppercase">
+        <span>{t('caseStudy.label')}</span>
+        <span aria-hidden="true">·</span>
+        <span>{t('caseStudy.readingTime', { minutes: String(readingMinutes(project)) })}</span>
+      </p>
       <h1 class="-mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{name}</h1>
       <p class="text-lg text-fg-muted">{summary}</p>
       <ul aria-label={t('projects.technologies')} class="flex flex-wrap gap-2">
