@@ -4,10 +4,14 @@
 
 **Blocked by:** 04, 06
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Strony CV w obu językach generowane z kolekcji „Profil”, „Doświadczenie” i „Projekty”
 - [ ] Jednokolumnowy układ z prawdziwym tekstem (bez treści w obrazkach)
 - [ ] Style druku: format A4, sensowne łamanie stron, bez elementów nawigacji
 - [ ] Link do CV ze strony głównej
 - [ ] Testy Playwright: CV istnieje w obu językach i zawiera doświadczenie z kolekcji
+
+## Comments
+
+- 2026-11-27: Implemented on `portfolio`; CV is dark on screen, white paper in print/PDF (code review fix).

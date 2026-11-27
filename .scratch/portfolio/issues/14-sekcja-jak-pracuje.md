@@ -4,9 +4,13 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] Sekcja między „Doświadczeniem” a „Kontaktem”, z treścią z kolekcji „Profil” w obu językach
 - [ ] Treść napisana lub zweryfikowana przez autora (HITL)
 - [ ] Link do case study BH Cycling, jeśli już istnieje
 - [ ] Testy Playwright: sekcja widoczna w obu językach
+
+## Comments
+
+- 2026-11-27: Section and AI draft on `portfolio`. Author: verify `howIWork` text in `src/content/profile/{en,pl}/profile.yaml`.

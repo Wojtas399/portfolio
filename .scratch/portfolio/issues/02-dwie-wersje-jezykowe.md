@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Routing i18n Astro z prefiksami `/en/` i `/pl/`
 - [ ] Słownik tekstów interfejsu dla każdego języka
@@ -14,3 +14,7 @@
 - [ ] Przełącznik języka w nagłówku prowadzi do odpowiednika bieżącej strony i zapisuje wybór
 - [ ] Każda strona ma `hreflang` dla obu wersji i `x-default`, a atrybut `lang` dokumentu odpowiada językowi
 - [ ] Testy Playwright: `pl-PL` → `/pl/`, `en-US` i `de-DE` → `/en/`, wybór z przełącznika wygrywa po przeładowaniu, `hreflang` wskazuje na istniejące strony
+
+## Comments
+
+- 2026-11-27: Implemented on branch `portfolio`.

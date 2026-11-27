@@ -4,7 +4,7 @@
 
 **Blocked by:** 05
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] Szkic case study w ustalonej strukturze sekcji, przygotowany na podstawie analizy repozytorium Runnoter
 - [ ] Autor zweryfikował każde zdanie i dopisał uzasadnienia decyzji (HITL)
@@ -12,3 +12,7 @@
 - [ ] Treść w EN (źródło prawdy) i PL
 - [ ] Karta Runnotera prowadzi do case study
 - [ ] Istniejące testy case studies obejmują Runnotera w obu językach
+
+## Comments
+
+- 2026-11-27: AI draft on `portfolio`. Author: verify `src/content/projects/{en,pl}/runnoter.md` (`# AUTHOR:` comments).

@@ -4,7 +4,7 @@
 
 **Blocked by:** 01, zakup domeny przez autora (HITL)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] Domena podpięta pod GitHub Pages (rekordy DNS i CNAME) z wymuszonym HTTPS
 - [ ] Konfiguracja Astro (adres strony) wskazuje na własną domenę
@@ -12,3 +12,7 @@
 - [ ] Mapa strony z oficjalnej integracji Astro, obejmująca obie wersje językowe
 - [ ] Każda strona ma unikalny tytuł i opis w swoim języku
 - [ ] Testy Playwright: każda strona ma tytuł i opis, mapa strony istnieje
+
+## Comments
+
+- 2026-11-27: Sitemap, titles/descriptions, token-gated analytics on `portfolio`. Author: buy domain, DNS + `customDomain` in `site.config.ts` + `public/CNAME`, enforce HTTPS, analytics token (README). Decision needed: Cloudflare Web Analytics does not log query strings, so `?ref=` is not visible (US 48).

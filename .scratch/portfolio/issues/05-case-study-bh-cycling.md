@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] Szablon strony case study generowany z kolekcji „Projekty” dla wyróżnionych projektów, w obu językach
 - [ ] Stała struktura sekcji: Problem → Kluczowe decyzje → Najtrudniejszy problem → Jakość → Co zrobiłbym dziś inaczej → Diagram architektury
@@ -12,3 +12,7 @@
 - [ ] Treść BH Cycling w EN (źródło prawdy) i PL, napisana na podstawie repozytorium i zweryfikowana przez autora. Każde zdanie autor musi umieć obronić (HITL)
 - [ ] Karta projektu prowadzi do case study. Case study ma link do GitHuba i powrót do strony głównej
 - [ ] Testy Playwright: case study istnieje w obu językach, ma wszystkie sekcje, przełącznik języka zachowuje podstronę
+
+## Comments
+
+- 2026-11-27: Template and AI draft on `portfolio`. Author: verify every sentence in `src/content/projects/{en,pl}/bh-cycling.md` (see `# AUTHOR:` comments).

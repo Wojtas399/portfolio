@@ -4,10 +4,14 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] Kolekcja „Doświadczenie” ze schematem: firma, rola, forma współpracy, okres, opis zakresu, technologie. Treść w PL i EN
 - [ ] Wpisy: Droids On Roids (od 10.2025, Mobile Developer, pełny etat, projekt RN dla klienta pod NDA bez nazwy klienta), Gotiva (03–10.2025, Flutter Developer, potem React & Flutter Developer), Synergity (01–02.2023, Junior Flutter Engineer). Daty zgodne z LinkedInem
 - [ ] Wykształcenie (Uniwersytet Wrocławski, 2020–2024) w jednej linii
 - [ ] Sekcja kontaktu z `mailto:`, LinkedIn i GitHub, z dostępnymi etykietami
 - [ ] Testy Playwright: oś czasu i kontakt widoczne w obu językach, linki kontaktowe mają poprawne adresy
+
+## Comments
+
+- 2026-11-27: Code done on `portfolio`. Author: real email in both `profile.yaml`, confirm LinkedIn URL, anonymous current-project description (industry, scale, role), verify experience drafts (`AUTHOR` comments), optional degree/field.
