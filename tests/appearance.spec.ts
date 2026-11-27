@@ -19,7 +19,7 @@ function colorOf(page: Page, selector: string, property: 'backgroundColor' | 'co
   }, property);
 }
 
-// The CV is a document to read and print like paper: the one page with dark text on white.
+// The CV is dark on screen like every page, and dark text on white paper when printed.
 const isCv = (path: string) => /(^|\/)cv\/$/.test(path);
 
 test.describe('every page of the site', () => {
@@ -38,7 +38,7 @@ test.describe('every page of the site', () => {
     test.use({ colorScheme: 'light' });
 
     test('stays dark, with light text on an opaque navy background', async ({ page }) => {
-      for (const path of paths.filter((path) => !isCv(path))) {
+      for (const path of paths) {
         await page.goto(path);
 
         const background = await colorOf(page, 'html', 'backgroundColor');
@@ -50,21 +50,25 @@ test.describe('every page of the site', () => {
     });
   });
 
-  test.describe('in a browser that prefers a dark theme', () => {
-    test.use({ colorScheme: 'dark' });
+  test.describe('printed, as the CV PDF is', () => {
+    // axe needs JavaScript.
+    test.use({ javaScriptEnabled: true, reducedMotion: 'reduce' });
 
-    test('shows the CV as dark text on white paper', async ({ page }) => {
+    test('shows the CV as dark text on white paper, with WCAG AA contrast', async ({ page }) => {
       const cvPaths = paths.filter(isCv);
       expect(cvPaths).toEqual(['en/cv/', 'pl/cv/']);
 
       for (const path of cvPaths) {
         await page.goto(path);
+        await page.emulateMedia({ media: 'print' });
 
         const background = await colorOf(page, 'html', 'backgroundColor');
         expect(background.alpha, `page background on /${path}`).toBe(1);
         expect(background.luminance, `page background on /${path}`).toBeGreaterThan(0.95);
         expect((await colorOf(page, 'body', 'color')).luminance, `text on /${path}`).toBeLessThan(0.05);
         await expect(page.locator('html'), `color-scheme on /${path}`).toHaveCSS('color-scheme', 'light');
+        const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+        expect(violations, `contrast on printed /${path}`).toEqual([]);
       }
     });
   });

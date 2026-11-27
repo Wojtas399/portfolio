@@ -1,5 +1,6 @@
 ---
-// The CV page: a light, single-column document, made to be printed on A4 (and printed to PDF in CI).
+// The CV page: a single-column document, dark on screen like the site, made to be printed on A4 as dark text on
+// white paper (and printed to PDF in every build).
 // It keeps the site's head (title, hreflang, analytics) and the language switcher, which is left out of print.
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import Analytics from '../components/Analytics.astro';
@@ -24,7 +25,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="icon" href={`${base}favicon.ico`} />
     <meta name="generator" content={Astro.generator} />

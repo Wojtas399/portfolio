@@ -130,8 +130,8 @@ light text) is defined once, as Tailwind theme tokens in `src/styles/global.css`
 `bg-canvas`, `bg-surface`, `text-fg`, `text-fg-muted`, `text-accent` and friends rather than
 Tailwind's default colors. A test checks every page for WCAG AA text contrast.
 
-The CV is the one exception: a document to print, so it is dark text on white paper. Its
-stylesheet, `src/styles/cv.css`, gives the same token names paper values.
+The CV is dark on screen too. Printed, and in its PDF, it is dark text on white paper: its
+stylesheet, `src/styles/cv.css`, gives the same token names paper values in `@media print`.
 
 ## Scroll animations
 
