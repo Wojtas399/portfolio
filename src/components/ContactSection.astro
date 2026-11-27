@@ -1,6 +1,8 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
+import { displayUrl } from '../lib/display-url';
 import { getProfile } from '../lib/profile';
 
 interface Props {
@@ -12,11 +14,10 @@ const t = useTranslations(locale);
 const { contact } = await getProfile(locale);
 
 // The visible text is the accessible name: the service, then the address it leads to.
-const withoutScheme = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const links = [
   { label: t('contact.email'), href: `mailto:${contact.email}`, address: contact.email },
-  { label: 'LinkedIn', href: contact.linkedin, address: withoutScheme(contact.linkedin) },
-  { label: 'GitHub', href: contact.github, address: withoutScheme(contact.github) },
+  { label: 'LinkedIn', href: contact.linkedin, address: displayUrl(contact.linkedin) },
+  { label: 'GitHub', href: contact.github, address: displayUrl(contact.github) },
 ];
 ---
 
@@ -39,4 +40,13 @@ const links = [
       ))
     }
   </ul>
+
+  <p data-reveal class="mt-8">
+    <a
+      href={getRelativeLocaleUrl(locale, 'cv/')}
+      class="inline-block rounded-full border-2 border-accent px-6 py-2.5 font-semibold text-accent transition-colors hover:bg-surface"
+    >
+      {t('contact.cv')}
+    </a>
+  </p>
 </section>

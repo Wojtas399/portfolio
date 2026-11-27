@@ -73,6 +73,9 @@ light text) is defined once, as Tailwind theme tokens in `src/styles/global.css`
 `bg-canvas`, `bg-surface`, `text-fg`, `text-fg-muted`, `text-accent` and friends rather than
 Tailwind's default colors. A test checks every page for WCAG AA text contrast.
 
+The CV is the one exception: a document to print, so it is dark text on white paper. Its
+stylesheet, `src/styles/cv.css`, gives the same token names paper values.
+
 ## Scroll animations
 
 Content fades in and slides up a little as it scrolls into view. Opt an element in with an
@@ -86,6 +89,15 @@ Don't nest them (fades multiply), and leave out the first screen and anything th
 opened, such as a `<details>` (put the attribute on its `<summary>`). The scroll position drives
 the animation (CSS `animation-timeline: view()`), so it works without JavaScript. Browsers without
 scroll-driven animations and visitors who prefer reduced motion see all content at once.
+
+## CV
+
+`/en/cv/` and `/pl/cv/` show the CV as a web page, linked from the contact section of the
+home page. It is built from the same Profile, Experience and Projects entries as the home
+page, so updating them updates the CV too. It is one column of plain text (no images), so
+ATS systems read it in order. Printed, it fills A4 pages without the header, and no
+experience or project entry is split between pages. Its link to the portfolio carries
+`?ref=cv` and is absolute, so it still works in a PDF.
 
 ## Languages
 
