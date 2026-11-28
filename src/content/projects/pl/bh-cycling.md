@@ -80,7 +80,7 @@ Aplikacja czyta Intervals.icu bezpośrednio, tokenem OAuth zawodnika. Firebase t
 <figure class="diagram">
 <svg viewBox="0 0 340 634" role="img" aria-labelledby="architecture-title architecture-desc">
   <title id="architecture-title">Architektura BH Cycling</title>
-  <desc id="architecture-desc">Na telefonie ekrany czytają hooki, które korzystają z TanStack Query i React Hook Form nad modułami lib. lib wywołuje API Intervals.icu przez REST tokenem OAuth zawodnika. Firebase SDK rozmawia z Firebase, gdzie Cloud Functions wymieniają token z Intervals.icu i usuwają konta, a Firestore przechowuje token, który aplikacja może czytać, ale nie zapisywać. GitHub Actions sprawdza każdą zmianę, zanim EAS zbuduje lub zaktualizuje aplikację dla buildu deweloperskiego, stagingu i sklepów.</desc>
+  <desc id="architecture-desc">Na telefonie ekrany czytają hooki, które nad modułami lib przygotowują dla nich stan: zapytania, formularze i subskrypcje. lib wywołuje API Intervals.icu przez REST tokenem OAuth zawodnika. Firebase SDK rozmawia z Firebase, gdzie Cloud Functions wymieniają token z Intervals.icu i usuwają konta, a Firestore przechowuje token, który aplikacja może czytać, ale nie zapisywać. GitHub Actions sprawdza każdą zmianę, zanim EAS zbuduje lub zaktualizuje aplikację dla buildu deweloperskiego, stagingu i sklepów.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path class="arrowhead" d="M0 0L10 5L0 10z"/>
@@ -94,7 +94,7 @@ Aplikacja czyta Intervals.icu bezpośrednio, tokenem OAuth zawodnika. Firebase t
   <path class="edge" d="M170 88V106" marker-end="url(#arrow)"/>
   <rect class="box" x="14" y="108" width="312" height="52" rx="10"/>
   <text x="170" y="130" text-anchor="middle">Hooki · hooks/</text>
-  <text class="note" x="170" y="149" text-anchor="middle">TanStack Query · React Hook Form</text>
+  <text class="note" x="170" y="149" text-anchor="middle">stan ekranów: zapytania, formularze, subskrypcje</text>
   <path class="edge" d="M90 160V178" marker-end="url(#arrow)"/>
   <path class="edge" d="M250 160V178" marker-end="url(#arrow)"/>
   <rect class="box" x="14" y="180" width="152" height="72" rx="10"/>
