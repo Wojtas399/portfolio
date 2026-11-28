@@ -39,9 +39,9 @@ I've built it on my own since May 2026. The screens are the smaller part of the 
 
 ## Key decisions
 
-### TanStack Query instead of a cache of my own
+### TanStack Query for all server state instead of per-screen fetching
 
-The first Calendar kept its own in-memory cache per day, with owner tracking, a generation counter and deduplication of fetches in flight ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)). Every new screen would have needed the same machinery, and data only got fresher when the user tapped refresh. Adding time-based invalidation would have rebuilt what the library already does, so I moved all Intervals.icu reads to TanStack Query ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). The Calendar now caches one query per month, stale after 5 minutes and refetched when the app returns to the foreground, and one global `QueryCache.onError` handles every 401.
+Each screen used to fetch Intervals.icu data its own way: Home refetched on every visit with no cache, and the Calendar had a hand-rolled in-memory cache ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)) that every new screen would have copied. I made TanStack Query the single layer for server state across the app ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). Intervals.icu reads are queries; forms that change something remotely (sign-in, settings, connecting Intervals.icu) are mutations. App-wide rules: query keys are scoped to the athlete and never contain the token, data goes stale after 5 minutes and refetches when the app returns to the foreground, sign-out clears the whole cache, and a single global `QueryCache.onError` handles every 401. Rejected: adding time-based invalidation to my own cache, rebuilding what the library already does.
 
 ### Account deletion in a Cloud Function instead of a support e-mail
 

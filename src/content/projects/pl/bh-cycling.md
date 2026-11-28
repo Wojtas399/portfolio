@@ -38,9 +38,9 @@ Rozwijam ją sam, od maja 2026. Ekrany to mniejsza część pracy; trudniejsze j
 
 ## Kluczowe decyzje
 
-### TanStack Query zamiast własnego cache’u
+### TanStack Query dla całego stanu z serwera zamiast pobierania per ekran
 
-Pierwszy Kalendarz miał własny cache w pamięci dla każdego dnia, ze śledzeniem właściciela, licznikiem generacji i deduplikacją trwających zapytań ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)). Każdy kolejny ekran potrzebowałby tej samej maszynerii, a dane odświeżały się tylko wtedy, gdy użytkownik dotknął przycisku odświeżania. Dodanie unieważniania po czasie odtworzyłoby to, co biblioteka już robi, więc przeniosłem wszystkie odczyty z Intervals.icu do TanStack Query ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). Kalendarz trzyma teraz jedno zapytanie na miesiąc, które traci świeżość po 5 minutach i pobiera się ponownie, gdy aplikacja wraca na pierwszy plan, a każdą odpowiedź 401 obsługuje jeden globalny `QueryCache.onError`.
+Każdy ekran pobierał dane z Intervals.icu po swojemu: ekran główny przy każdym wejściu, bez cache’u, a Kalendarz miał własny cache w pamięci ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)), który każdy nowy ekran musiałby skopiować. TanStack Query stał się jedną warstwą stanu z serwera dla całej aplikacji ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). Odczyty z Intervals.icu są zapytaniami (query), a formularze zmieniające coś na serwerze (logowanie, ustawienia, połączenie z Intervals.icu) mutacjami. Zasady wspólne dla całej aplikacji: klucze zapytań są przypisane do zawodnika i nigdy nie zawierają tokenu, dane tracą świeżość po 5 minutach i pobierają się ponownie, gdy aplikacja wraca na pierwszy plan, wylogowanie czyści cały cache, a każdą odpowiedź 401 obsługuje jeden globalny `QueryCache.onError`. Odrzucone: dodanie unieważniania po czasie do własnego cache’u, co odtwarza to, co biblioteka już robi.
 
 ### Usuwanie konta w Cloud Function zamiast e-maila do supportu
 
