@@ -23,9 +23,9 @@ recording:
   poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
 role: Jedyny programista, kieruję pracą agentów AI
 highlights:
-  - 'Zaplanowane treningi parują się z jazdami po dowolnej stronie powiązania, więc jazda zaimportowana ze Stravy nie zostawia już treningu oznaczonego jako opuszczony.'
-  - 'Reguł, które agenci AI wciąż łamali, pilnują teraz automatyczne sprawdzenia, po usunięciu około 1666 komentarzy i 158 asercji typów.'
-  - 'Każda zmiana trafia do main przez pull request, który musi przejść ESLint, tsc i 159 plików testów w Jest, a 16 ADR-ów zapisuje decyzje.'
+  - 'Pokazuje kolarzowi trening z Intervals.icu na telefonie: fitness, zmęczenie, formę i dzisiejszy wellness na jednym ekranie.'
+  - 'Kalendarz treningów, notatek i wyścigów. Przy każdym treningu widać plan obok tego, co faktycznie przejechano, oraz czas w strefach.'
+  - 'Szczegóły jazdy z mapą trasy i profilem mocy, na iOS i Androidzie, z logowaniem i kontem w Firebase.'
 featured: true
 order: 1
 ---

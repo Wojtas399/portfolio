@@ -19,9 +19,9 @@ screenshots:
     includesDeviceFrame: true
 role: Jedyny programista
 highlights:
-  - 'Jeden kod we Flutterze na Androida, iOS i przeglądarkę, po angielsku i po polsku: 2096 commitów i około 35 000 linii Darta.'
-  - 'Zapisy offline nie blokują już ekranu do powrotu połączenia: jedna funkcja, wywoływana 31 razy w 10 serwisach, przekazuje je do lokalnej pamięci Firestore.'
-  - 'Firebase siedzi za 13 serwisami w osobnym pakiecie, więc cubity i repozytoria aplikacji są testowane na mockach, bez Firestore.'
+  - 'Planowanie treningów i startów biegowych oraz kilometraż zaplanowany i przebiegnięty w ujęciu tygodnia i miesiąca.'
+  - 'Dziennik zdrowia: waga, tętno spoczynkowe i wyniki badań krwi.'
+  - 'Tryb trenera do prowadzenia innych biegaczy, z czatem. Działa offline na Androidzie, iOS i w przeglądarce.'
 featured: true
 order: 2
 ---

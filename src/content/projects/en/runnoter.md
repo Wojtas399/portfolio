@@ -30,9 +30,9 @@ screenshots:
     includesDeviceFrame: true
 role: Solo developer
 highlights:
-  - 'One Flutter codebase for Android, iOS and the web, in English and Polish: 2,096 commits and about 35,000 lines of Dart.'
-  - 'Writes made offline no longer hold the screen until the connection returns: one helper, called 31 times from 10 services, hands them to Firestore’s local cache.'
-  - 'Firebase sits behind 13 services in a package of its own, so the app’s cubits and repositories are tested against mocks, without Firestore.'
+  - 'Plan running workouts and races and track scheduled against covered distance, week by week or month by month.'
+  - 'A health log: weight, resting heart rate and blood test results.'
+  - 'Coach mode for guiding other runners, with chat. Works offline on Android, iOS and the web.'
 featured: true
 order: 2
 ---

@@ -10,9 +10,9 @@ repo: https://github.com/Wojtas399/betgrid
 screenshots: []
 role: Jedyny programista
 highlights:
-  - 'Utrzymywałem ją przez sezony Formuły 1 2024 i 2025: aplikację gracza na Androida i iOS, aplikację administratora na iOS i Cloud Functions w Pythonie.'
-  - 'Punkty liczone są raz, na serwerze: poprawiony wynik przelicza punkty wszystkich graczy, a zmiana punktacji jednej reguły zajęła jedną linię w funkcji, bez aktualizacji aplikacji.'
-  - 'Model danych przeszedł z jednego sezonu na wszystkie, więc typ z 2024 nadal wskazuje skład z 2024, gdy kierowcy zmieniają zespoły.'
+  - 'Gracze typują wyniki kwalifikacji i wyścigu każdego Grand Prix Formuły 1.'
+  - 'Punkty naliczają się automatycznie, gdy administrator wprowadzi oficjalne wyniki.'
+  - 'Statystyki graczy, np. najlepszy weekend i punkty za każdego kierowcę; gra działała przez sezony 2024 i 2025.'
 featured: true
 order: 3
 ---

@@ -24,9 +24,9 @@ recording:
   poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
 role: Solo developer, directing AI coding agents
 highlights:
-  - 'Planned workouts pair with rides from either side of the link, so a ride imported from Strava no longer leaves its workout marked as missed.'
-  - 'Rules that AI agents kept breaking are now automated checks, after a clean-up of about 1,666 comments and 158 type assertions.'
-  - 'Every change merges through a pull request that must pass ESLint, tsc and 159 Jest test files, and 16 ADRs record the decisions.'
+  - 'Brings a cyclist''s Intervals.icu training to the phone: fitness, fatigue, form and today''s wellness on one screen.'
+  - 'A calendar of workouts, notes and races; each workout shows the plan next to what was actually ridden, plus time in zones.'
+  - 'Ride details with a route map and power profile, on iOS and Android, with sign-in and accounts in Firebase.'
 featured: true
 order: 1
 ---

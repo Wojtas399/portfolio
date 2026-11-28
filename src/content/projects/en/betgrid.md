@@ -22,9 +22,9 @@ repo: https://github.com/Wojtas399/betgrid
 screenshots: []
 role: Solo developer
 highlights:
-  - 'Kept running through the 2024 and 2025 Formula 1 seasons: a player app for Android and iOS, an admin app for iOS and Cloud Functions in Python.'
-  - 'Points are scored once, on the server: a corrected result rescores every player, and changing a rule’s points took one line in the function, not an app update.'
-  - 'The data model went from one season to every season, so a 2024 bet keeps pointing at the 2024 line-up when drivers change teams.'
+  - 'Players predict qualifying and race results for every Formula 1 Grand Prix.'
+  - 'Points are scored automatically once the admin enters the official results.'
+  - 'Player stats such as the best weekend and points earned on each driver; the game ran through the 2024 and 2025 seasons.'
 featured: true
 order: 3
 ---
