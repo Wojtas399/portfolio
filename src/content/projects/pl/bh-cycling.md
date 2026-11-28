@@ -55,7 +55,7 @@ Intervals.icu zapisuje powiązanie zaplanowanego treningu z jazdą, która go wy
 Rozwiązanie ([ADR 0009](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0009-pairing-is-read-from-both-sides.md)) paruje trening z jazdą, gdy którakolwiek strona wskazuje drugą:
 
 - Czytanie tylko strony treningu nie wystarczyło: mieści ona jeden identyfikator, więc nie wyrazi kilku jazd sparowanych z jednym treningiem.
-- Treningi i jazdy pobierane są 7 dni poza każdą krawędź widocznego zakresu, więc trening zaplanowany tuż przed nim, a przejechany w nim, nadal się paruje.
+- Dane pobierane są z 7-dniowym zapasem przed i po widocznym okresie, więc trening zaplanowany na koniec listopada, a przejechany na początku grudnia, nadal się paruje.
 - Wyścigi nigdy nie wskazują swojej jazdy, co sprawdziłem na prawdziwym API, więc parują się tylko od strony jazdy, a niesparowany wyścig nie ma statusu, zamiast pokazywać się jako opuszczony.
 
 Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzystają z niej ekran główny, Kalendarz i Szczegóły treningu. Przypadki, które wciąż nie są idealne, na przykład parowanie oddalone o ponad 7 dni na granicy miesięcy, są opisane w ADR jako zaakceptowane.
