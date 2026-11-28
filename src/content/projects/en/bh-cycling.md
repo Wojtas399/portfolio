@@ -45,7 +45,7 @@ Each screen used to fetch Intervals.icu data its own way: Home refetched on ever
 
 ### Primitives that state their intent instead of `useEffect`
 
-Agents reach for `useEffect` "just in case", and an effect hides its coupling in a dependency array and invites loops and races. I banned `useEffect` and `useLayoutEffect` app-wide ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)). Each of the app's 10 effects became a primitive that says what it does: `Stack.Protected` guards decide where the user may be instead of redirects after sign-in, `useSyncExternalStore` reads the auth state and the Intervals.icu connection, and "today" rolls over at midnight through a store with a timer and an `AppState` listener. Derived values are computed in render; work caused by a tap runs in its handler. A lint rule enforces it, backed by a `git grep` that a disable comment can't silence. Rejected: a `useMountEffect` escape hatch.
+Agents reach for `useEffect` "just in case", and an effect hides its coupling in a dependency array and invites loops and races. I banned `useEffect` and `useLayoutEffect` app-wide ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)). Each of the app's 10 effects became a primitive that says what it does: `Stack.Protected` guards decide where the user may be instead of redirects after sign-in, `useSyncExternalStore` reads the auth state and the Intervals.icu connection, and "today" rolls over at midnight through a store with a timer and an `AppState` listener. Derived values are computed in render; work caused by a tap runs in its handler. A lint rule enforces it, backed by a `git grep` that a disable comment can't silence.
 
 ## The hardest problem
 
