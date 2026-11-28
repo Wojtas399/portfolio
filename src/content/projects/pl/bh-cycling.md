@@ -70,7 +70,7 @@ Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzyst
 ## Co zrobiłbym dziś inaczej
 
 - **Od pierwszego dnia wybrałbym TanStack Query.** Dodałem go dopiero wtedy, gdy każdy ekran pobierał już dane po swojemu, a Kalendarz miał własny cache. Przejście na niego zmieniło 69 plików.
-- **Dodałbym zabezpieczenia od pierwszego commita.** Zakazy efektów, komentarzy i asercji typów pojawiły się pół roku po starcie, gdy w kodzie było już do posprzątania 1666 komentarzy i 158 asercji.
+- **Dodałbym zabezpieczenia od pierwszego commita.** Zakazy efektów, komentarzy i asercji typów pojawiły się późno, gdy w kodzie było już do posprzątania 1666 komentarzy i 158 asercji.
 - **Jedną regułę domenową trzymałbym w jednym miejscu od pierwszego ekranu.** Status treningu (wykonany, opuszczony, zaplanowany) liczyły na trzy sposoby ekran główny, Kalendarz i Szczegóły treningu. Wersje się rozjechały i każda miała własne parowanie i własne testy, aż scaliłem je w jeden moduł ([ADR 0016](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0016-workout-status-applied-at-read-time-everywhere.md)).
 
 ## Diagram architektury
