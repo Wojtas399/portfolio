@@ -135,5 +135,4 @@ Aplikacja czyta Intervals.icu bezpośrednio, tokenem OAuth zawodnika. Firebase t
   <text class="note" x="251" y="585" text-anchor="middle">build dev, staging,</text>
   <text class="note" x="251" y="602" text-anchor="middle">sklepy z aplikacjami</text>
 </svg>
-<figcaption>Strzałki prowadzą od wywołującego do tego, co wywołuje. Przerywana ramka w kolorze akcentu to Intervals.icu, jedyna część, która nie należy do aplikacji.</figcaption>
 </figure>

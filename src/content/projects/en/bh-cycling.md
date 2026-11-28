@@ -136,5 +136,4 @@ The app reads Intervals.icu directly, with the athlete's OAuth token. Firebase k
   <text class="note" x="251" y="585" text-anchor="middle">dev build, staging,</text>
   <text class="note" x="251" y="602" text-anchor="middle">app stores</text>
 </svg>
-<figcaption>Arrows point from the caller to what it calls. The accent dashed box is Intervals.icu, the one part the app doesn’t own.</figcaption>
 </figure>
