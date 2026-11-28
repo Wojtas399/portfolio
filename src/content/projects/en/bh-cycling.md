@@ -35,7 +35,7 @@ order: 1
 
 Intervals.icu holds a cyclist's training: planned workouts, rides recorded by a bike computer or imported from Strava, races, notes, and fitness and wellness numbers. BH Cycling shows that data on the phone, for a quick look before and after a ride: what's planned for today and tomorrow, how the ride compared with the plan, and how fitness is trending.
 
-I've built it on my own since May 2026. The screens are the smaller part of the work; the harder parts are reading Intervals.icu data correctly and keeping a codebase that AI coding agents write most of consistent.
+I've built it on my own since May 2026. The hard parts are reading Intervals.icu data correctly and keeping consistent a codebase written mostly by AI coding agents.
 
 ## Key decisions
 
@@ -65,12 +65,12 @@ The rule lives in pure, Jest-tested functions in `lib/`, shared by Home, the Cal
 
 - **Every change goes through a pull request.** Rulesets block direct pushes to `main` and release branches and require two checks: ESLint with no warnings, Prettier, `tsc` and Jest for the app and the Cloud Functions, and a native fingerprint check that flags changes which can't ship over the air.
 - **Tests where they pay.** 159 Jest test files, mostly for the logic in `lib/` and the hooks; tests that render components are banned, so logic moves out of components instead. 9 end-to-end tests drive the staging release build on an iOS simulator and an Android emulator, against real staging Firebase ([ADR 0011](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0011-e2e-tests-use-tester-army-e2e-on-real-staging.md)).
-- **Rules for AI agents become checks.** Agents write most of the code; I decide what they build and what gets merged. Where they kept making the same mistake, the rule became a check: no effects ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)), no comments ([ADR 0013](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0013-no-comments.md)) and no type assertions ([ADR 0014](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0014-no-type-assertions.md)).
+- **AI agents follow a set process.** Agents work through [Matt Pocock's skills](https://github.com/mattpocock/skills): an idea is grilled into a spec and GitHub issues, which they build test-first; I decide what gets built and merged. Where agents kept making the same mistake, the rule became a check: no effects ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)), no comments ([ADR 0013](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0013-no-comments.md)) and no type assertions ([ADR 0014](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0014-no-type-assertions.md)).
 - **Decisions on record.** 16 ADRs, most of them naming the options I rejected.
 
 ## What I’d do differently today
 
-- **Collect real API responses before designing a join.** Pairing from the ride's side only held until a ride imported from Strava came back blank. I'd first gather real responses from every source: bike computers, Strava, races.
+- **Collect real API responses before designing a join.** Ride-side pairing held until a Strava ride came back blank. I'd first gather real responses from every source: bike computers, Strava, races.
 - **Add the guardrails with the first commit.** The bans on effects, comments and type assertions came six months in, when 1,666 comments and 158 assertions were already there to clean up.
 - **Decide up front what end-to-end tests are for.** The suite ran in CI for two days and was removed: it blocked nothing and used up build credit. I'd first decide whether it gates releases or is a manual pre-release check.
 

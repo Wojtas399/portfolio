@@ -34,7 +34,7 @@ order: 1
 
 Intervals.icu przechowuje trening kolarza: zaplanowane treningi, jazdy zapisane licznikiem rowerowym albo zaimportowane ze Stravy, wyścigi, notatki oraz wskaźniki formy i samopoczucia (wellness). BH Cycling pokazuje te dane na telefonie, do szybkiego zerknięcia przed jazdą i po niej: co jest zaplanowane na dziś i jutro, jak jazda wypadła na tle planu i jak zmienia się forma.
 
-Rozwijam ją sam, od maja 2026. Ekrany to mniejsza część pracy; trudniejsze jest poprawne odczytanie danych z Intervals.icu i utrzymanie spójności kodu, którego większość piszą agenci AI.
+Rozwijam ją sam, od maja 2026. Najtrudniejsze jest poprawne odczytanie danych z Intervals.icu i utrzymanie spójności kodu, którego większość piszą agenci AI.
 
 ## Kluczowe decyzje
 
@@ -64,7 +64,7 @@ Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzyst
 
 - **Każda zmiana przechodzi przez pull request.** Reguły (rulesets) blokują bezpośrednie pushe do `main` i gałęzi wydań i wymagają dwóch sprawdzeń: ESLint bez ostrzeżeń, Prettier, `tsc` i Jest dla aplikacji i Cloud Functions oraz sprawdzenia natywnego fingerprintu, które wyłapuje zmiany niemożliwe do wydania over-the-air.
 - **Testy tam, gdzie się opłacają.** 159 plików testów w Jest, głównie dla logiki w `lib/` i hooków; testy renderujące komponenty są zakazane, więc logika wychodzi z komponentów. 9 testów end-to-end steruje stagingowym buildem release na symulatorze iOS i emulatorze Androida, na prawdziwym stagingowym Firebase ([ADR 0011](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0011-e2e-tests-use-tester-army-e2e-on-real-staging.md)).
-- **Reguły dla agentów AI stają się sprawdzeniami.** Większość kodu piszą agenci AI; ja decyduję, co budują i co trafia do `main`. Gdy agenci powtarzali ten sam błąd, reguła stawała się automatycznym sprawdzeniem: bez efektów ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)), bez komentarzy ([ADR 0013](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0013-no-comments.md)) i bez asercji typów ([ADR 0014](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0014-no-type-assertions.md)).
+- **Agenci AI pracują według ustalonego procesu.** Pracują na [skillach Matta Pococka](https://github.com/mattpocock/skills): pomysł przechodzi przez serię pytań doprecyzowujących (grilling), staje się specyfikacją i ticketami w GitHub Issues, a agenci implementują je metodą TDD. Ja decyduję, co powstaje i co trafia do `main`. Gdy agenci powtarzali ten sam błąd, reguła stawała się automatycznym sprawdzeniem: bez efektów ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)), bez komentarzy ([ADR 0013](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0013-no-comments.md)) i bez asercji typów ([ADR 0014](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0014-no-type-assertions.md)).
 - **Decyzje na piśmie.** 16 ADR-ów, w większości z opcjami, które odrzuciłem.
 
 ## Co zrobiłbym dziś inaczej
