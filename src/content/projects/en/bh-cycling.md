@@ -81,7 +81,7 @@ The app reads Intervals.icu directly, with the athlete's OAuth token. Firebase k
 <figure class="diagram">
 <svg viewBox="0 0 340 634" role="img" aria-labelledby="architecture-title architecture-desc">
   <title id="architecture-title">BH Cycling architecture</title>
-  <desc id="architecture-desc">On the phone, screens read hooks, which give them ready data and actions over the lib modules. lib calls the Intervals.icu API over REST with the athlete's OAuth token. The Firebase SDK talks to Firebase, where Cloud Functions exchange the token with Intervals.icu and delete accounts, and Firestore stores the token, which the app can read but not write. GitHub Actions checks every change before EAS builds or updates the app for the dev build, staging and the stores.</desc>
+  <desc id="architecture-desc">On the phone, screens read hooks, which give them ready data and actions over the lib modules. lib holds the domain rules and the API client, which calls the Intervals.icu API over REST with the athlete's OAuth token. The Firebase SDK talks to Firebase, where Cloud Functions exchange the token with Intervals.icu and delete accounts, and Firestore stores the token, which the app can read but not write. GitHub Actions checks every change before EAS builds or updates the app for the dev build, staging and the stores.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path class="arrowhead" d="M0 0L10 5L0 10z"/>
@@ -100,8 +100,8 @@ The app reads Intervals.icu directly, with the athlete's OAuth token. Firebase k
   <path class="edge" d="M250 160V178" marker-end="url(#arrow)"/>
   <rect class="box" x="14" y="180" width="152" height="72" rx="10"/>
   <text x="90" y="201" text-anchor="middle">Logic · lib/</text>
-  <text class="note" x="90" y="220" text-anchor="middle">API client, pairing,</text>
-  <text class="note" x="90" y="237" text-anchor="middle">Workout Status</text>
+  <text class="note" x="90" y="220" text-anchor="middle">domain rules</text>
+  <text class="note" x="90" y="237" text-anchor="middle">and the API client</text>
   <rect class="box" x="174" y="180" width="152" height="72" rx="10"/>
   <text x="250" y="201" text-anchor="middle">Firebase SDK</text>
   <text class="note" x="250" y="220" text-anchor="middle">Auth · Firestore</text>
