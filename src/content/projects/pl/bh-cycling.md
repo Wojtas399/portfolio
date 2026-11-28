@@ -56,7 +56,7 @@ Rozwiązanie ([ADR 0009](https://github.com/Wojtas399/bh-cycling-app/blob/main/d
 
 - Czytanie tylko strony treningu nie wystarczyło: mieści ona jeden identyfikator, więc nie wyrazi kilku jazd sparowanych z jednym treningiem.
 - Dane pobierane są z 7-dniowym zapasem przed i po widocznym okresie, więc trening zaplanowany na koniec listopada, a przejechany na początku grudnia, nadal się paruje.
-- Wyścigi nigdy nie wskazują swojej jazdy, co sprawdziłem na prawdziwym API, więc parują się tylko od strony jazdy, a niesparowany wyścig nie ma statusu, zamiast pokazywać się jako opuszczony.
+- Wyścigi, w odróżnieniu od treningów, nie wskazują swojej jazdy (sprawdziłem to na prawdziwym API), więc łączą się tylko wtedy, gdy jazda wskazuje wyścig. Wyścig bez powiązania nie jest więc oznaczany jako opuszczony, bo mógł zostać przejechany, na przykład z jazdą ze Stravy, i po prostu nie ma statusu.
 
 Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzystają z niej ekran główny, Kalendarz i Szczegóły treningu. Przypadki, które wciąż nie są idealne, na przykład parowanie oddalone o ponad 7 dni na granicy miesięcy, są opisane w ADR jako zaakceptowane.
 

@@ -57,9 +57,9 @@ The fix ([ADR 0009](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/a
 
 - Reading only the workout's side wasn't enough: it holds one id, so it can't express several rides paired with one workout.
 - Data is fetched with a 7-day buffer before and after the visible period, so a workout planned for late November but ridden in early December still pairs.
-- Races never point to their ride, which I checked against the real API, so they pair from the ride's side only, and an unpaired race has no status instead of showing as missed.
+- Races, unlike workouts, never point to their ride (checked against the real API), so only the ride can pair them. An unpaired race may have been ridden via Strava, so it has no status rather than “missed”.
 
-The rule lives in pure, Jest-tested functions in `lib/`, shared by Home, the Calendar and Workout Details. Cases still off, such as a pairing more than 7 days apart across a month edge, are recorded in the ADR as accepted.
+The rule lives in pure, Jest-tested functions in `lib/`, shared by Home, the Calendar and Workout Details. The ADR records the accepted gaps, such as a pairing more than 7 days apart across a month edge.
 
 ## Quality
 
