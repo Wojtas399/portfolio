@@ -50,13 +50,13 @@ Agenci sięgają po `useEffect` „na wszelki wypadek”, a efekt ukrywa zależn
 
 ### Parowanie zaplanowanych treningów z jazdami, które je wykonały
 
-Intervals.icu zapisuje powiązanie zaplanowanego treningu z jazdą, która go wykonała, po obu stronach: w `paired_activity_id` treningu i w `paired_event_id` jazdy. Pierwsza wersja łączyła je tylko po stronie jazdy ([ADR 0007](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0007-home-and-calendar-show-unplanned-activities.md)), dopóki trening sparowany z jazdą ze Stravy nie pokazał się jako opuszczony, obok pustej, niezaplanowanej jazdy. Przyczyna leżała w API: jazda zaimportowana ze Stravy wraca z wyczyszczonymi wszystkimi polami poza identyfikatorem i czasem startu, więc jej `paired_event_id` jest zawsze pusty.
+Intervals.icu zapisuje powiązanie zaplanowanego treningu z jazdą, która go wykonała, po obu stronach: trening wskazuje jazdę, a jazda trening. Pierwsza wersja czytała tylko stronę jazdy ([ADR 0007](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0007-home-and-calendar-show-unplanned-activities.md)), dopóki trening wykonany jazdą ze Stravy nie pokazał się jako opuszczony, obok pustej, niezaplanowanej jazdy. Przyczyna leżała w API: jazda zaimportowana ze Stravy wraca z wyczyszczonymi wszystkimi polami poza identyfikatorem i czasem startu, więc nie wskazuje swojego treningu.
 
 Rozwiązanie ([ADR 0009](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0009-pairing-is-read-from-both-sides.md)) paruje trening z jazdą, gdy którakolwiek strona wskazuje drugą:
 
 - Czytanie tylko strony treningu nie wystarczyło: mieści ona jeden identyfikator, więc nie wyrazi kilku jazd sparowanych z jednym treningiem.
 - Treningi i jazdy pobierane są 7 dni poza każdą krawędź widocznego zakresu, więc trening zaplanowany tuż przed nim, a przejechany w nim, nadal się paruje.
-- Wyścigi nigdy nie mają `paired_activity_id`, co sprawdziłem na prawdziwym API, więc parują się tylko od strony jazdy, a niesparowany wyścig nie ma statusu, zamiast pokazywać się jako opuszczony.
+- Wyścigi nigdy nie wskazują swojej jazdy, co sprawdziłem na prawdziwym API, więc parują się tylko od strony jazdy, a niesparowany wyścig nie ma statusu, zamiast pokazywać się jako opuszczony.
 
 Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzystają z niej ekran główny, Kalendarz i Szczegóły treningu. Przypadki, które wciąż nie są idealne, na przykład parowanie oddalone o ponad 7 dni na granicy miesięcy, są opisane w ADR jako zaakceptowane.
 

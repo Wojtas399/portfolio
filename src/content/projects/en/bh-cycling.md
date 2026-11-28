@@ -51,13 +51,13 @@ Agents reach for `useEffect` "just in case", and an effect hides its coupling in
 
 ### Pairing planned workouts with the rides that completed them
 
-Intervals.icu stores the link between a planned workout and the ride that completed it on both sides: the workout's `paired_activity_id` and the ride's `paired_event_id`. The first version joined them on the ride's side only ([ADR 0007](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0007-home-and-calendar-show-unplanned-activities.md)), until a workout paired with a Strava ride showed up as missed, next to a blank unplanned ride. The cause was in the API: a ride imported from Strava comes back with every field blanked except its id and start time, so its `paired_event_id` is always empty.
+Intervals.icu stores the link between a planned workout and the ride that completed it on both sides: the workout points to the ride, and the ride points to the workout. The first version read the ride's side only ([ADR 0007](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0007-home-and-calendar-show-unplanned-activities.md)), until a workout completed by a Strava ride showed up as missed, next to a blank unplanned ride. The cause was in the API: a ride imported from Strava comes back with every field blanked except its id and start time, so it never points to its workout.
 
 The fix ([ADR 0009](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0009-pairing-is-read-from-both-sides.md)) pairs a workout and a ride when either side names the other:
 
 - Reading only the workout's side wasn't enough: it holds one id, so it can't express several rides paired with one workout.
 - Workouts and rides are fetched 7 days past each edge of the visible range, so a workout planned just outside it but ridden inside it still pairs.
-- Races never carry `paired_activity_id`, which I checked against the real API, so they pair from the ride's side only, and an unpaired race has no status instead of showing as missed.
+- Races never point to their ride, which I checked against the real API, so they pair from the ride's side only, and an unpaired race has no status instead of showing as missed.
 
 The rule lives in pure, Jest-tested functions in `lib/`, shared by Home, the Calendar and Workout Details. Cases still off, such as a pairing more than 7 days apart across a month edge, are recorded in the ADR as accepted.
 
