@@ -69,9 +69,9 @@ Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzyst
 
 ## Co zrobiłbym dziś inaczej
 
-- **Zebrałbym prawdziwe odpowiedzi API przed projektowaniem łączenia danych.** Parowanie tylko od strony jazdy działało, dopóki jazda zaimportowana ze Stravy nie wróciła pusta. Najpierw zebrałbym prawdziwe odpowiedzi z każdego źródła: liczników rowerowych, Stravy i wyścigów.
+- **Od pierwszego dnia wybrałbym TanStack Query.** Dodałem go po pięciu miesiącach, gdy każdy ekran pobierał już dane po swojemu, a Kalendarz miał własny cache. Przejście na niego zmieniło 69 plików.
 - **Dodałbym zabezpieczenia od pierwszego commita.** Zakazy efektów, komentarzy i asercji typów pojawiły się pół roku po starcie, gdy w kodzie było już do posprzątania 1666 komentarzy i 158 asercji.
-- **Od razu ustaliłbym, czemu służą testy end-to-end.** Zestaw działał w CI przez dwa dni i został usunięty: niczego nie blokował, a zużywał kredyty na buildy. Najpierw zdecydowałbym, czy blokuje wydania, czy jest ręcznym sprawdzeniem przed wydaniem.
+- **Jedną regułę domenową trzymałbym w jednym miejscu od pierwszego ekranu.** Status treningu (wykonany, opuszczony, zaplanowany) liczyły na trzy sposoby ekran główny, Kalendarz i Szczegóły treningu. Wersje się rozjechały i każda miała własne parowanie i własne testy, aż scaliłem je w jeden moduł ([ADR 0016](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0016-workout-status-applied-at-read-time-everywhere.md)).
 
 ## Diagram architektury
 
