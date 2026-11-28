@@ -70,7 +70,7 @@ The rule lives in pure, Jest-tested functions in `lib/`, shared by Home, the Cal
 
 ## What I’d do differently today
 
-- **Pick TanStack Query on day one.** I added it five months in, when every screen fetched data its own way and the Calendar had its own cache. Switching touched 69 files.
+- **Pick TanStack Query on day one.** I added it only after every screen had started fetching data its own way and the Calendar had its own cache. Switching touched 69 files.
 - **Add the guardrails with the first commit.** The bans on effects, comments and type assertions came six months in, when 1,666 comments and 158 assertions were already there to clean up.
 - **Keep each domain rule in one place from the start.** Home, Calendar and Workout Details each computed workout status their own way, and they drifted apart, each with its own pairing and tests, until I merged them into one module ([ADR 0016](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0016-workout-status-applied-at-read-time-everywhere.md)).
 
