@@ -28,7 +28,7 @@ The first version computed points on the phone with Riverpod providers: every ph
 
 ### One repository instead of a package pinned by commit
 
-Both apps reach Firebase through one Dart package, `betgrid_shared`, so a DTO change reaches both at once. For a few months the package had its own repository, which the apps pinned to a commit from February 2025: every DTO change took a commit there and a new pin in each app. In May 2025 I moved the admin app, the package and the Cloud Functions into one repository ([PR #15](https://github.com/Wojtas399/betgrid/pull/15)).
+Both apps reach Firebase through one Dart package, `betgrid_shared`, so a DTO change reaches both at once. For a few months the package had its own repository. From February 2025 each app pinned it to a specific commit, so every DTO change took a commit in the package repository and then a new pin in both apps. In May 2025 I moved the admin app, the package and the Cloud Functions into one repository.
 
 ## The hardest problem
 

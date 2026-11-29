@@ -28,7 +28,7 @@ Pierwsza wersja liczyła punkty na telefonie, providerami Riverpoda: każdy tele
 
 ### Jedno repozytorium zamiast pakietu przypiętego do commita
 
-Obie aplikacje korzystają z Firebase przez jeden pakiet w Dart, `betgrid_shared`, więc zmiana w DTO trafia do obu naraz. Przez kilka miesięcy pakiet miał własne repozytorium, które od lutego 2025 aplikacje przypinały do commita: każda zmiana w DTO wymagała commita tam i nowego przypięcia w każdej aplikacji. W maju 2025 przeniosłem aplikację administratora, pakiet i Cloud Functions do jednego repozytorium ([PR #15](https://github.com/Wojtas399/betgrid/pull/15)).
+Obie aplikacje korzystają z Firebase przez jeden pakiet w Dart, `betgrid_shared`, więc zmiana w DTO trafia do obu naraz. Przez kilka miesięcy pakiet miał własne repozytorium. Od lutego 2025 każda aplikacja wskazywała w nim konkretny commit, więc każda zmiana w DTO wymagała commita w repozytorium pakietu, a potem zmiany tego commita w obu aplikacjach. W maju 2025 przeniosłem aplikację administratora, pakiet i Cloud Functions do jednego repozytorium.
 
 ## Najtrudniejszy problem
 
