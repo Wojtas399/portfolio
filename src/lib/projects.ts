@@ -23,7 +23,7 @@ async function assertLanguageVersionsAgree(): Promise<void> {
       if (facts(project) !== factsById.get(sharedId(project))) {
         throw new Error(
           `Project "${project.id}" differs from its ${defaultLocale} version in more than the translated text ` +
-            '(summary, screenshot alt, case study with its role and highlights). Keep every other field the same in every language.',
+            '(summary, screenshot alt, case study with its highlights). Keep every other field the same in every language.',
         );
       }
     }

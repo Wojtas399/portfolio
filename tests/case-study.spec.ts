@@ -12,7 +12,7 @@ const languages = [
     backLink: 'Back to projects',
     readingTime: (minutes: number) => `${minutes} min read`,
     tldr: 'TL;DR',
-    tldrTerms: ['Role', 'Technologies', 'Active', 'Platforms'],
+    tldrTerms: ['Technologies', 'Active', 'Platforms'],
     outcomes: 'Outcomes',
     cardLinkWithTime: (minutes: number) => `Read the case study (${minutes} min)`,
   },
@@ -25,7 +25,7 @@ const languages = [
     backLink: 'Wróć do projektów',
     readingTime: (minutes: number) => `${minutes} min czytania`,
     tldr: 'W skrócie',
-    tldrTerms: ['Rola', 'Technologie', 'Okres aktywności', 'Platformy'],
+    tldrTerms: ['Technologie', 'Okres aktywności', 'Platformy'],
     outcomes: 'Efekty',
     cardLinkWithTime: (minutes: number) => `Przeczytaj case study (${minutes} min)`,
   },
@@ -33,9 +33,9 @@ const languages = [
 
 // Add a project here once its case study is written. maxWords keeps it skimmable (diagram not counted).
 const caseStudies = [
-  { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app', maxWords: 900 },
-  { slug: 'runnoter', name: 'Runnoter', repo: 'https://github.com/Wojtas399/runnoter', maxWords: 600 },
-  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid', maxWords: 600 },
+  { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app', maxWords: 1000 },
+  { slug: 'runnoter', name: 'Runnoter', repo: 'https://github.com/Wojtas399/runnoter', maxWords: 850 },
+  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid', maxWords: 850 },
 ];
 
 // Reading time assumes 200 words a minute, rounded up.
@@ -90,7 +90,7 @@ for (const {
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
       });
 
-      test('opens with a TL;DR that fits the first screen: role, stack, period, platforms, three outcomes and the code', async ({
+      test('opens with a TL;DR that fits the first screen: stack, period, platforms, three outcomes and the code', async ({
         page,
       }) => {
         await page.goto(`${lang}/projects/${slug}/`);

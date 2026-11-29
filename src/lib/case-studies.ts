@@ -12,7 +12,7 @@ import type { Project } from './projects';
 // A featured project with an empty body has no case study yet.
 
 /** A project with its case study written, and the TL;DR its page opens with. */
-export type CaseStudy = Project & { data: { role: string; highlights: string[] } };
+export type CaseStudy = Project & { data: { highlights: string[] } };
 
 /** The `##` sections every case study has, in this order. Their titles come from the UI dictionary. */
 const sections = [
@@ -43,7 +43,7 @@ function hasCaseStudy(project: Project): boolean {
 }
 
 function hasTldr(project: Project): project is CaseStudy {
-  return project.data.role !== undefined && project.data.highlights !== undefined;
+  return project.data.highlights !== undefined;
 }
 
 /** Link to a project's case study in one language, or undefined while it has none. */
@@ -98,7 +98,7 @@ async function structureProblems(project: Project, locale: Locale): Promise<stri
   const problems: string[] = [];
 
   if (!hasTldr(project)) {
-    problems.push(`"${project.id}" needs a \`role\` and three \`highlights\` in its frontmatter, for the TL;DR its page opens with`);
+    problems.push(`"${project.id}" needs three \`highlights\` in its frontmatter, for the TL;DR its page opens with`);
   }
   if (headings.some(({ depth }) => depth === 1)) {
     problems.push(`"${project.id}" has a "#" heading; the page title is the project name, so sections start at "##"`);
