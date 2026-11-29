@@ -1,5 +1,5 @@
 ---
-// A project's screen recording in a phone frame, muted and looping. Sized by its parent's height.
+// A project's recording, muted and looping, in a phone frame unless it draws its own. Sized by its parent's height.
 // Controls show even while it plays, so a visitor can always pause it (WCAG 2.2.2).
 import { getImage } from 'astro:assets';
 import PhoneFrame from './PhoneFrame.astro';
@@ -8,17 +8,20 @@ interface Props {
   /** The video's path under public/, as in the Projects entry. */
   src: string;
   poster: ImageMetadata;
+  /** The video draws its own phones, so it gets rounded corners instead of the CSS phone. */
+  includesDeviceFrame: boolean;
   label: string;
   /** Rendered width in CSS pixels; the poster is made for 2x screens, up to its own size. */
   width: number;
 }
 
-const { src, poster, label, width } = Astro.props;
+const { src, poster, includesDeviceFrame, label, width } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const Frame = includesDeviceFrame ? 'div' : PhoneFrame;
 const posterImage = await getImage({ src: poster, format: 'webp', width: Math.min(width * 2, poster.width) });
 ---
 
-<PhoneFrame>
+<Frame class={includesDeviceFrame ? 'h-full overflow-hidden rounded-[1.75rem] shadow-xl shadow-device/40' : undefined}>
   <video
     src={`${base}${src.replace(/^\//, '')}`}
     poster={posterImage.src}
@@ -33,7 +36,7 @@ const posterImage = await getImage({ src: poster, format: 'webp', width: Math.mi
     data-autoplay
     class="h-full w-auto max-w-none"
   ></video>
-</PhoneFrame>
+</Frame>
 
 <script>
   // Plays the recordings only for visitors who don't ask for reduced motion, so the HTML carries no

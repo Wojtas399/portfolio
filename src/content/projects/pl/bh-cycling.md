@@ -17,6 +17,7 @@ screenshots:
 recording:
   src: /recordings/bh-cycling.mp4
   poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
+  includesDeviceFrame: true
 highlights:
   - 'Pokazuje kolarzowi trening z Intervals.icu na telefonie: fitness, zmęczenie, formę i dzisiejszy wellness na jednym ekranie.'
   - 'Kalendarz treningów, notatek i wyścigów. Przy każdym treningu widać plan obok tego, co faktycznie przejechano, oraz czas w strefach.'

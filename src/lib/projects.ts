@@ -38,7 +38,7 @@ function facts({ data }: Project): string {
     period: data.period,
     repo: data.repo,
     screenshots: data.screenshots.map(({ src, includesDeviceFrame }) => [imageShape(src), includesDeviceFrame]),
-    recording: data.recording && [data.recording.src, imageShape(data.recording.poster)],
+    recording: data.recording && [data.recording.src, imageShape(data.recording.poster), data.recording.includesDeviceFrame],
     featured: data.featured,
     order: data.order,
   });

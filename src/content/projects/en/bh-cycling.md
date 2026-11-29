@@ -17,6 +17,7 @@ screenshots:
 recording:
   src: /recordings/bh-cycling.mp4
   poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
+  includesDeviceFrame: true
 highlights:
   - 'Brings a cyclist''s Intervals.icu training to the phone: fitness, fatigue, form and today''s wellness on one screen.'
   - 'A calendar of workouts, notes and races; each workout shows the plan next to what was actually ridden, plus time in zones.'

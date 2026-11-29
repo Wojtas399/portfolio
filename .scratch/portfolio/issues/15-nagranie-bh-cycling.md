@@ -4,7 +4,7 @@
 
 **Blocked by:** 05
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [ ] Nagranie z symulatora iOS dostarczone przez autora albo nagrane z uruchomionej aplikacji (HITL)
 - [ ] Wideo skompresowane do rozmiaru odpowiedniego dla sieci, z obrazkiem zastępczym (plakatem)
@@ -15,3 +15,4 @@
 ## Comments
 
 - 2026-11-27: Player and placeholder video on `portfolio`. Author: record real video and replace `public/recordings/bh-cycling.mp4` + poster (README "Screen recordings").
+- 2026-11-29: Author provided a 20 s promo video (9:16, Polish captions). Shown in both languages without the CSS phone (`recording.includesDeviceFrame: true`), 540×960, 271 KB; poster is its last frame (logo). Done.

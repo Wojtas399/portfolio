@@ -79,8 +79,15 @@ const projects = defineCollection({
           includesDeviceFrame: z.boolean().default(false),
         }),
       ),
-      // A short screen recording: video file under public/, path relative to the site root.
-      recording: z.object({ src: z.string().min(1), poster: image() }).optional(),
+      // A short recording of the app: video file under public/, path relative to the site root.
+      recording: z
+        .object({
+          src: z.string().min(1),
+          poster: image(),
+          // A promo video that draws its own phones gets no CSS frame, only rounded corners.
+          includesDeviceFrame: z.boolean().default(false),
+        })
+        .optional(),
       // A case study's TL;DR: three or four outcomes. Required once the case study is written.
       highlights: z.array(z.string().min(1)).min(3).max(4).optional(),
       featured: z.boolean(),

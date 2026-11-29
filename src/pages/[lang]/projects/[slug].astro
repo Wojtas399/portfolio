@@ -42,7 +42,7 @@ const projectsOnHome = `${getRelativeLocaleUrl(locale)}#projects`;
 // Rendered widths in the strip below: screenshots in h-64 items, the recording in an h-[32rem] one, big enough
 // for the browser's play and full screen controls.
 const screenshotWidth = 125;
-const recordingWidth = 230;
+const recordingWidth = 288;
 ---
 
 <BaseLayout title={`${t('caseStudy.title', { project: name })} · ${profile.name}`} description={summary}>
@@ -104,6 +104,7 @@ const recordingWidth = 230;
               <ScreenRecording
                 src={recording.src}
                 poster={recording.poster}
+                includesDeviceFrame={recording.includesDeviceFrame}
                 label={t('caseStudy.recording', { project: name })}
                 width={recordingWidth}
               />

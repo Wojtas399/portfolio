@@ -109,12 +109,15 @@ same values in both language files. It plays muted, in a loop, only for visitors
 for reduced motion; with reduced motion, or without JavaScript, it waits on its poster, and its
 controls show either way. `tests/recording.spec.ts` lists the projects that have one.
 
-BH Cycling's recording and poster are placeholders now. Replace both files, keeping their names
-(the Projects entry needs no change):
+A recording that already draws its own phones (a promo video rather than a raw screen capture) sets
+`includesDeviceFrame: true` and gets rounded corners instead of the CSS phone, like a screenshot with the
+same flag.
 
-1. Record 15–30 s of the app from the iOS Simulator: `xcrun simctl io booted recordVideo --codec=h264 recording.mov`,
-   Ctrl+C stops it. It records the screen only, which is what the page wants (it draws the phone in CSS).
-   `xcrun simctl status_bar booted override --time 9:41 --batteryLevel 100` tidies the status bar first.
+BH Cycling's recording is a 20 s promo video in 9:16 with Polish captions, shown in both languages. To
+replace a recording, keep its file names (the Projects entry needs no change):
+
+1. For a raw screen capture, record 15–30 s of the app from the iOS Simulator: `xcrun simctl io booted recordVideo --codec=h264 recording.mov`,
+   Ctrl+C stops it. `xcrun simctl status_bar booted override --time 9:41 --batteryLevel 100` tidies the status bar first.
 2. Compress it to an H.264 MP4 (every browser plays it, iOS Safari included) without sound, 960 px
    tall, about twice the size it's shown at. Aim for 1–2 MB; if it comes out larger, raise `-crf`
    (30, 32) or trim it with `-t`.
@@ -125,10 +128,11 @@ BH Cycling's recording and poster are placeholders now. Replace both files, keep
      -movflags +faststart public/recordings/bh-cycling.mp4
    ```
 
-3. Take its first frame as the poster, so playback starts without a jump:
+3. Take a frame as the poster. The first frame avoids a jump when playback starts; BH Cycling uses its
+   last frame (the logo), because its first one is nearly black:
 
    ```sh
-   ffmpeg -i public/recordings/bh-cycling.mp4 -frames:v 1 -q:v 2 -y src/assets/projects/bh-cycling/recording-poster.jpg
+   ffmpeg -sseof -0.5 -i public/recordings/bh-cycling.mp4 -frames:v 1 -q:v 2 -update 1 -y src/assets/projects/bh-cycling/recording-poster.jpg
    ```
 
 ## Colors
