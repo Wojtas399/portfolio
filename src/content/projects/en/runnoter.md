@@ -39,19 +39,21 @@ order: 2
 
 ## Problem
 
-Runnoter is a training log for runners: they plan workouts and races in a calendar, log each run's distance, pace and heart rate, and track mileage, weight and blood test results. In coach mode, a coach plans each runner's workouts and chats with them.
+A runner who trains to a plan needs one place for the plan, their progress and basic health data. That's what Runnoter is for: you plan workouts and races in it, log every run, and track mileage, weight and blood test results. Coach mode lets a coach guide other runners: plan their workouts and chat with them. All of it works offline too.
 
-I built it on my own from March 2023 to January 2024, one Flutter codebase for Android, iOS and the web. Two things made it more than a set of forms: it works offline, and in coach mode two people change the same plan.
+I built the app on my own from March 2023 to January 2024, as a single Flutter codebase that runs on Android and iOS devices and in the browser.
 
 ## Key decisions
 
 ### Firebase in its own package instead of inside the repositories
 
-All Firebase code sits in `firebase/`, a local Dart package that exposes 13 `Firebase*Service` classes and the DTOs they return. Mappers turn the DTOs into the app's own models, so no file in `lib/` imports a Firebase SDK. Calling Firestore straight from the repositories would have meant less code, but every repository test would then need a Firestore fake, and Firestore types would leak into the app's models. Instead, the app's tests replace the 13 services with mocktail mocks.
+All Firebase-related code lives in `firebase/`, a separate Dart package. The package exposes 13 `Firebase*Service` services and the DTOs they return, and mappers turn those DTOs into the app's models. As a result, no file in `lib/` imports a Firebase SDK.
 
-### Coach mode as a relation between users instead of a second app
+Calling Firestore straight from the repositories would have been simpler. But then Firestore types would end up in the app's models, and every repository test would need a Firestore fake. With a separate package, the tests simply replace the 13 services with mocktail mocks.
 
-A runner's document holds a `coachId`, set when a coaching request is accepted, and [`ClientGuard`](https://github.com/Wojtas399/runnoter/blob/main/lib/ui/config/guards/client_guard.dart) shows a runner's screens only to that coach. Because coaching is a relation, the coach's screens reuse the runner's: routes and repositories take the user's id, and the client calendar is the same `Calendar` widget given the runner's id.
+### A client's screens are the runner's screens with a different id
+
+A coach sees the same things for a client that a runner sees for themselves: the calendar, races, stats and health. Instead of writing those screens a second time, I parameterised them with the user's id. Routes and repositories take a `userId`, and the client's calendar is the same `Calendar` widget, given the runner's id. Access is guarded by [`ClientGuard`](https://github.com/Wojtas399/runnoter/blob/main/lib/ui/config/guards/client_guard.dart): it lets onto a client's screens only the coach whose `coachId` is stored in the runner's document.
 
 ## The hardest problem
 
@@ -61,7 +63,7 @@ On Android and iOS, Firestore queues offline writes in its local cache, so offli
 
 The fix was `asyncOrSyncCall()` in the package's [`utils.dart`](https://github.com/Wojtas399/runnoter/blob/main/firebase/lib/utils/utils.dart). Online, it awaits the write as before. Offline, it starts the write without awaiting it, so the write lands in the local cache at once and syncs on reconnect. 10 services call it 31 times. Two more changes made it work:
 
-- **`add()` became `doc()` followed by `set()`**, so the id is generated on the device and the new document can be read back from the cache.
+- **New documents get their id on the device.** `collection.add(dto)` returns a reference to the new document only after the server confirms the write. So the services first create a reference with `collection.doc()`, for which Firestore generates the id locally, and then write the data with `set()`. A new workout, race or message can then be read back from the cache right away and shown on screen.
 - **What needs the server says so instead of waiting.** Signing in, signing up and resetting a password check the connection first and show a no-internet dialog.
 
 ## Quality
@@ -72,9 +74,9 @@ The fix was `asyncOrSyncCall()` in the package's [`utils.dart`](https://github.c
 
 ## What I’d do differently today
 
-- **Let Firestore be the cache.** [`StateRepository`](https://github.com/Wojtas399/runnoter/blob/main/lib/data/model/state_repository.dart) keeps a second copy of the data, refreshed only when the app asks, so it goes stale when a coach and a runner change the same plan. I'd stream training data with `snapshots()`, as the chat does.
-- **Accept a coach on the server.** Accepting is two separate writes from the app, and the repository has no Firestore security rules. I'd use a Cloud Function or a transaction, with rules tested on the emulator.
-- **Check for the internet, not for a network.** On Wi-Fi without internet, `asyncOrSyncCall()` still sees a connection, so the write waits for the server.
+- **Refresh the copy of the data instead of trusting it.** [`StateRepository`](https://github.com/Wojtas399/runnoter/blob/main/lib/data/model/state_repository.dart) keeps an in-memory copy of the data, so a change on one screen shows up on the others at once. But the copy doesn't know about changes made on other devices: a workout opened once is then read from it without asking the database, and a workout deleted by the coach doesn't disappear for the runner, because a refresh only takes in new entries and never removes old ones. I'd treat the database as the source of truth: workouts fetched for a date range would replace every workout in that range in the copy, and the details screen would always fetch the workout from the database instead of taking it from the copy. This doesn't break offline mode: without internet, the data comes from Firestore's local cache, including writes still waiting to be sent.
+- **Generate repetitive code from [Mason](https://github.com/felangel/mason) templates.** Every new screen is the same set of files: a cubit, a state class with hand-written `props` and `copyWith`, and a cubit test. The app has 38 cubits and 35 cubit test files. Every new entity, in turn, means a DTO, a `Firebase*Service`, a mapper, a model, a repository interface and its implementation. I created them by copying earlier files and renaming things. I'd set up templates (bricks) for a screen with a cubit and for an entity, so each new piece takes one command and always has the same structure.
+- **Add end-to-end tests from the start.** 145 test files check cubits, repositories and mappers in isolation, but none of them goes through the app the way a user does. A change in one place could break a whole flow, such as planning a workout and seeing it in the calendar, and the only way to catch that was by hand. I had such tests planned, so that every change would come with confidence that I hadn't introduced a regression. Run in CI, they would cover the key paths: signing up, planning a workout, starting to work with a coach, and saving offline.
 
 ## Architecture diagram
 
@@ -133,5 +135,4 @@ Screens watch cubits, cubits call repositories, and only the `firebase` package 
   <text x="170" y="604" text-anchor="middle">GitHub Actions</text>
   <text class="note" x="170" y="623" text-anchor="middle">analyze · test app · test firebase</text>
 </svg>
-<figcaption>Arrows point from the caller to what it calls. The accent dashed boxes are Firebase services, which the app uses but doesn’t own.</figcaption>
 </figure>

@@ -28,19 +28,21 @@ order: 2
 
 ## Problem
 
-Runnoter to dziennik treningowy dla biegaczy: planują w nim treningi i starty, zapisują dystans, tempo i tętno każdego biegu oraz śledzą kilometraż, wagę i wyniki badań krwi. W trybie trenera trener planuje treningi każdego podopiecznego i pisze z nim na czacie.
+Biegacz, który trenuje według planu, potrzebuje jednego miejsca na plan treningów, swoje postępy i podstawowe parametry zdrowia. Do tego powstał Runnoter: można w nim planować treningi i starty, zapisywać każdy bieg oraz śledzić kilometraż, wagę i wyniki badań krwi. Tryb trenera pozwala prowadzić podopiecznych: planować im treningi i pisać z nimi na czacie. Całość działa także bez internetu.
 
-Zbudowałem ją sam, od marca 2023 do stycznia 2024, jako jeden kod we Flutterze na Androida, iOS i przeglądarkę. Dwie rzeczy sprawiły, że to coś więcej niż zestaw formularzy: aplikacja działa offline, a w trybie trenera dwie osoby zmieniają ten sam plan.
+Stworzyłem tę aplikację sam, od marca 2023 do stycznia 2024, jako jedną bazę kodu we Flutterze, uruchamianą na urządzeniach mobilnych z systemem Android i iOS oraz w przeglądarkach.
 
 ## Kluczowe decyzje
 
 ### Firebase w osobnym pakiecie zamiast w repozytoriach
 
-Cały kod Firebase siedzi w `firebase/`, lokalnym pakiecie Darta, który udostępnia 13 klas `Firebase*Service` i zwracane przez nie DTO. Mappery zamieniają DTO na własne modele aplikacji, więc żaden plik w `lib/` nie importuje SDK Firebase. Wywoływanie Firestore wprost z repozytoriów to mniej kodu, ale wtedy każdy test repozytorium potrzebowałby atrapy Firestore, a typy Firestore przeciekłyby do modeli aplikacji. Zamiast tego testy aplikacji zastępują 13 serwisów mockami z mocktail.
+Cały kod związany z Firebase znajduje się w `firebase/`, osobnym pakiecie Darta. Pakiet udostępnia 13 serwisów `Firebase*Service` i zwracane przez nie DTO, a mappery zamieniają te DTO na modele aplikacji. Dzięki temu żaden plik w `lib/` nie importuje SDK Firebase.
 
-### Tryb trenera jako relacja między użytkownikami zamiast drugiej aplikacji
+Prościej byłoby wywoływać Firestore bezpośrednio z repozytoriów. Wtedy jednak typy Firestore trafiłyby do modeli aplikacji, a każdy test repozytorium wymagałby atrapy Firestore. Przy osobnym pakiecie testy zastępują po prostu 13 serwisów mockami z mocktail.
 
-Dokument biegacza przechowuje `coachId`, ustawiany po akceptacji zaproszenia do współpracy, a [`ClientGuard`](https://github.com/Wojtas399/runnoter/blob/main/lib/ui/config/guards/client_guard.dart) pokazuje ekrany biegacza tylko temu trenerowi. Skoro współpraca to relacja, ekrany trenera korzystają z ekranów biegacza: trasy i repozytoria przyjmują identyfikator użytkownika, a kalendarz podopiecznego to ten sam widżet `Calendar`, któremu podaje się identyfikator biegacza.
+### Ekrany podopiecznego to ekrany biegacza z innym identyfikatorem
+
+Trener widzi u podopiecznego to samo, co biegacz u siebie: kalendarz, starty, statystyki i zdrowie. Zamiast pisać te ekrany drugi raz, sparametryzowałem je identyfikatorem użytkownika. Trasy i repozytoria przyjmują `userId`, a kalendarz podopiecznego to ten sam widżet `Calendar`, któremu podaje się identyfikator biegacza. Dostępu pilnuje [`ClientGuard`](https://github.com/Wojtas399/runnoter/blob/main/lib/ui/config/guards/client_guard.dart): wpuszcza na ekrany podopiecznego tylko trenera, którego `coachId` jest zapisany w dokumencie biegacza.
 
 ## Najtrudniejszy problem
 
@@ -50,7 +52,7 @@ Na Androidzie i iOS Firestore kolejkuje zapisy offline w lokalnej pamięci podr�
 
 Rozwiązaniem była funkcja `asyncOrSyncCall()` w pliku [`utils.dart`](https://github.com/Wojtas399/runnoter/blob/main/firebase/lib/utils/utils.dart) pakietu. Online czeka na zapis jak wcześniej. Offline uruchamia zapis bez czekania: zapis od razu trafia do lokalnej pamięci podręcznej i synchronizuje się po powrocie połączenia. 10 serwisów wywołuje ją 31 razy. Zadziałało to dzięki dwóm dodatkowym zmianom:
 
-- **`add()` zamieniłem na `doc()` i `set()`**, więc identyfikator powstaje na urządzeniu, a nowy dokument da się odczytać z pamięci podręcznej.
+- **Nowe dokumenty dostają identyfikator na urządzeniu.** `collection.add(dto)` zwraca referencję do nowego dokumentu dopiero po potwierdzeniu zapisu przez serwer. Dlatego serwisy najpierw tworzą referencję przez `collection.doc()`, dla której Firestore generuje identyfikator lokalnie, a potem zapisują dane przez `set()`. Nowy trening, start czy wiadomość można więc od razu odczytać z pamięci podręcznej i pokazać na ekranie.
 - **To, co wymaga serwera, mówi o tym, zamiast czekać.** Logowanie, rejestracja i reset hasła najpierw sprawdzają połączenie i pokazują dialog o braku internetu.
 
 ## Jakość
@@ -61,9 +63,9 @@ Rozwiązaniem była funkcja `asyncOrSyncCall()` w pliku [`utils.dart`](https://g
 
 ## Co zrobiłbym dziś inaczej
 
-- **Pozwoliłbym Firestore być pamięcią podręczną.** [`StateRepository`](https://github.com/Wojtas399/runnoter/blob/main/lib/data/model/state_repository.dart) trzyma drugą kopię danych, odświeżaną tylko wtedy, gdy aplikacja o to poprosi, więc kopia się dezaktualizuje, gdy trener i biegacz zmieniają ten sam plan. Strumieniowałbym dane treningowe przez `snapshots()`, tak jak robi to czat.
-- **Akceptowałbym trenera na serwerze.** Akceptacja to dwa osobne zapisy z aplikacji, a repozytorium nie ma reguł bezpieczeństwa Firestore. Użyłbym Cloud Function albo transakcji, z regułami przetestowanymi na emulatorze.
-- **Sprawdzałbym dostęp do internetu, a nie do sieci.** W sieci Wi-Fi bez internetu `asyncOrSyncCall()` wciąż widzi połączenie, więc zapis czeka na serwer.
+- **Odświeżałbym kopię danych, zamiast jej ufać.** [`StateRepository`](https://github.com/Wojtas399/runnoter/blob/main/lib/data/model/state_repository.dart) trzyma w pamięci kopię danych, dzięki której zmiana na jednym ekranie od razu pojawia się na pozostałych. Ale kopia nie wie o zmianach z innych urządzeń: otwarty raz trening jest potem czytany z niej bez pytania bazy, a trening usunięty przez trenera nie znika u biegacza, bo kopia przy odświeżaniu tylko przyjmuje nowe wpisy i nigdy nie usuwa starych. Traktowałbym bazę jako źródło prawdy: treningi pobrane dla danego zakresu dat zastępowałyby w kopii wszystkie treningi z tego zakresu, a ekran szczegółów zawsze pobierałby trening z bazy, zamiast brać go z kopii. Nie psuje to trybu offline: bez internetu dane pobierane są z lokalnej pamięci podręcznej Firestore, łącznie z zapisami, które jeszcze czekają na wysłanie.
+- **Generowałbym powtarzalny kod z szablonów [Masona](https://github.com/felangel/mason).** Każdy nowy ekran to ten sam zestaw plików: cubit, klasa stanu z ręcznie pisanymi `props` i `copyWith` oraz test cubitu. W aplikacji jest 38 cubitów i 35 plików ich testów. Każda nowa encja to z kolei DTO, serwis `Firebase*Service`, mapper, model, interfejs repozytorium i jego implementacja. Tworzyłem je, kopiując poprzednie pliki i zmieniając nazwy. Przygotowałbym szablony (bricks) dla ekranu z cubitem i dla encji, żeby nowy element powstawał jedną komendą i zawsze w tej samej strukturze.
+- **Dodałbym testy end-to-end od początku.** 145 plików testów sprawdza cubity, repozytoria i mappery osobno, ale żaden nie przechodzi przez aplikację tak jak użytkownik. Zmiana w jednym miejscu mogła więc zepsuć cały przepływ, na przykład zaplanowanie treningu i jego pojawienie się w kalendarzu, a wyłapać to można było tylko ręcznie. Miałem takie testy w planach, żeby przy każdej zmianie mieć pewność, że nie wprowadziłem regresji. Uruchamiane w CI, przechodziłyby najważniejsze ścieżki: rejestrację, planowanie treningu, nawiązanie współpracy z trenerem i zapis offline.
 
 ## Diagram architektury
 
@@ -122,5 +124,4 @@ Ekrany obserwują cubity, cubity wywołują repozytoria, a z Firebase rozmawia t
   <text x="170" y="604" text-anchor="middle">GitHub Actions</text>
   <text class="note" x="170" y="623" text-anchor="middle">analiza · test aplikacji · test firebase</text>
 </svg>
-<figcaption>Strzałki prowadzą od wywołującego do tego, co wywołuje. Przerywane ramki w kolorze akcentu to usługi Firebase, z których aplikacja korzysta, ale które do niej nie należą.</figcaption>
 </figure>
