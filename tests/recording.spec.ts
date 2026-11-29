@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-// Add a project here once its Projects entry has a `recording`.
-const recordings = [{ slug: 'bh-cycling', name: 'BH Cycling' }];
+// Add a project here once its Projects entry has a `recording`, with each language's video file.
+const recordings = [{ slug: 'bh-cycling', name: 'BH Cycling', files: { en: 'bh-cycling-en.mp4', pl: 'bh-cycling.mp4' } }];
 
 const languages = [
-  { lang: 'en', strip: 'Screenshots', label: (name: string) => `Screen recording of ${name}` },
-  { lang: 'pl', strip: 'Screenshoty', label: (name: string) => `Nagranie ekranu aplikacji ${name}` },
+  { lang: 'en' as const, strip: 'Screenshots', label: (name: string) => `Screen recording of ${name}` },
+  { lang: 'pl' as const, strip: 'Screenshoty', label: (name: string) => `Nagranie ekranu aplikacji ${name}` },
 ];
 
 for (const { lang, strip, label } of languages) {
-  for (const { slug, name } of recordings) {
+  for (const { slug, name, files } of recordings) {
     test(`the ${lang} ${name} case study shows the screen recording, muted, in a loop, next to the screenshots`, async ({ page }) => {
       await page.goto(`${lang}/projects/${slug}/`);
       const video = page.getByRole('main').getByLabel(label(name));
@@ -21,7 +21,10 @@ for (const { lang, strip, label } of languages) {
       await expect(video).toHaveAttribute('poster', /.+/);
       await expect(page.getByRole('list', { name: strip }).getByLabel(label(name))).toHaveCount(1);
 
-      const file = await page.request.get(await video.evaluate((element: HTMLVideoElement) => element.src));
+      const src = await video.evaluate((element: HTMLVideoElement) => element.src);
+      // A recording with captions has a video per language.
+      expect(new URL(src).pathname.split('/').pop()).toBe(files[lang]);
+      const file = await page.request.get(src);
       expect(file.ok()).toBe(true);
       expect(file.headers()['content-type']).toBe('video/mp4');
     });

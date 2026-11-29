@@ -105,7 +105,8 @@ Add a key to the English dictionary and `astro check` fails until Polish has it 
 
 A project's `recording` (`src`: the video's path under `public/`; `poster`: an image in
 `src/assets/`) shows as the first, larger phone in its case study's screenshot strip. Give it the
-same values in both language files. It plays muted, in a loop, only for visitors who don't ask
+same values in both language files, unless the video carries captions: then each language points at its
+own video and poster of the same size. It plays muted, in a loop, only for visitors who don't ask
 for reduced motion; with reduced motion, or without JavaScript, it waits on its poster, and its
 controls show either way. `tests/recording.spec.ts` lists the projects that have one.
 
@@ -113,7 +114,8 @@ A recording that already draws its own phones (a promo video rather than a raw s
 `includesDeviceFrame: true` and gets rounded corners instead of the CSS phone, like a screenshot with the
 same flag.
 
-BH Cycling's recording is a 20 s promo video in 9:16 with Polish captions, shown in both languages. To
+BH Cycling's recording is a 20 s promo video in 9:16 with captions: `bh-cycling.mp4` and
+`recording-poster.jpg` in Polish, `bh-cycling-en.mp4` and `recording-poster-en.jpg` in English. To
 replace a recording, keep its file names (the Projects entry needs no change):
 
 1. For a raw screen capture, record 15–30 s of the app from the iOS Simulator: `xcrun simctl io booted recordVideo --codec=h264 recording.mov`,

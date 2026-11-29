@@ -23,7 +23,7 @@ async function assertLanguageVersionsAgree(): Promise<void> {
       if (facts(project) !== factsById.get(sharedId(project))) {
         throw new Error(
           `Project "${project.id}" differs from its ${defaultLocale} version in more than the translated text ` +
-            '(summary, screenshot alt, case study with its highlights). Keep every other field the same in every language.',
+            '(summary, screenshot alt, recording file with its captions, case study with its highlights). Keep every other field the same in every language.',
         );
       }
     }
@@ -38,7 +38,8 @@ function facts({ data }: Project): string {
     period: data.period,
     repo: data.repo,
     screenshots: data.screenshots.map(({ src, includesDeviceFrame }) => [imageShape(src), includesDeviceFrame]),
-    recording: data.recording && [data.recording.src, imageShape(data.recording.poster), data.recording.includesDeviceFrame],
+    // A recording may carry captions, so each language can point at its own video file.
+    recording: data.recording && [imageShape(data.recording.poster), data.recording.includesDeviceFrame],
     featured: data.featured,
     order: data.order,
   });

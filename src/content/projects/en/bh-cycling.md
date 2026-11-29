@@ -15,8 +15,8 @@ screenshots:
   - src: ../../../assets/projects/bh-cycling/activity-details.png
     alt: 'Activity details: a race with its route map and power profile'
 recording:
-  src: /recordings/bh-cycling.mp4
-  poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
+  src: /recordings/bh-cycling-en.mp4
+  poster: ../../../assets/projects/bh-cycling/recording-poster-en.jpg
   includesDeviceFrame: true
 highlights:
   - 'Brings a cyclist''s Intervals.icu training to the phone: fitness, fatigue, form and today''s wellness on one screen.'
