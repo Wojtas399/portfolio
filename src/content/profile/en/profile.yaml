@@ -36,12 +36,8 @@ howIWork:
         A rule that matters is checked by a tool, not left to a prompt. In BH Cycling, lint fails on
         useEffect, on code comments and on type assertions, each rule backed by its own decision record,
         so agent-written code can't quietly drift.
-    - title: Tests, CI and review before merge
+    - title: Tests and CI before merge
       text: >-
         Jest tests cover the business logic, and end-to-end tests cover user flows on a real staging
         backend, on iOS and Android. Nothing reaches the main branch without a pull request: lint,
-        formatting, type checks and the Jest suite have to pass in CI, and I review the diff before I
-        merge it.
-  outro: >-
-    This site is built the same way: from a spec and tickets, with agents writing the code and Playwright
-    tests running in CI before every deploy.
+        formatting, type checks and the Jest suite have to pass in CI.

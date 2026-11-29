@@ -37,12 +37,8 @@ howIWork:
         Ważnej zasady pilnuje narzędzie, a nie prompt. W BH Cycling lint nie przepuszcza useEffect,
         komentarzy w kodzie ani asercji typów, a każdą z tych reguł uzasadnia osobny rekord decyzji,
         więc kod pisany przez agentów nie rozjeżdża się po cichu.
-    - title: Testy, CI i review przed włączeniem zmian
+    - title: Testy i CI przed włączeniem zmian
       text: >-
         Testy w Jest pokrywają logikę biznesową, a testy end-to-end ścieżki użytkownika na prawdziwym
         środowisku stagingowym, na iOS i Androidzie. Nic nie trafia na główną gałąź bez pull requesta:
-        w CI muszą przejść lint, formatowanie, sprawdzanie typów i testy w Jest, a diff przeglądam,
-        zanim go zmerguję.
-  outro: >-
-    Ta strona powstała w ten sam sposób: ze specyfikacji i ticketów, z kodem pisanym przez agentów
-    i testami Playwright uruchamianymi w CI przed każdym wdrożeniem.
+        w CI muszą przejść lint, formatowanie, sprawdzanie typów i testy w Jest.
