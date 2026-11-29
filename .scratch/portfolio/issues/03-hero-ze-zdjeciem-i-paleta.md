@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [ ] Tokeny palety w jednym miejscu: tło w granacie, powierzchnie w niebieskim, akcent w cyjanie, tekst jasny. Kontrast spełnia WCAG AA
 - [ ] Wyłącznie ciemny motyw, z jawnie ustawionym tłem strony
@@ -19,3 +19,5 @@
 
 - 2026-11-27: Code done on `portfolio`. Author: replace `src/assets/profile/portrait.jpg`, confirm palette hex values in `src/styles/global.css`, approve hero sentence, confirm name form (Wojciech vs Wojtek).
 - 2026-11-27: Author confirmed the name form "Wojciech Piekielny". Hero sentence now says "since 2021" to match Books Manager (11.2021).
+- 2026-11-29: Author provided the portrait; `src/assets/profile/portrait.jpg` replaced (square crop, 874×874). Remaining: confirm palette hex values in `src/styles/global.css`.
+- 2026-11-29: Author accepted the palette. Done.

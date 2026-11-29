@@ -4,7 +4,7 @@
 
 **Blocked by:** 05
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [ ] Szkic case study w ustalonej strukturze sekcji, przygotowany na podstawie analizy repozytorium Betgrid
 - [ ] Autor zweryfikował każde zdanie i dopisał uzasadnienia decyzji (HITL)
@@ -17,3 +17,4 @@
 
 - 2026-11-27: AI draft on `portfolio`. Author: verify `src/content/projects/{en,pl}/betgrid.md` (`# AUTHOR:` comments), provide screenshots.
 - 2026-11-29: Author verified the text on `portfolio`. Remaining: screenshots (`screenshots: []` in both `betgrid.md`).
+- 2026-11-29: Author decided to ship Betgrid without screenshots for now (the card shows the placeholder). Done.
