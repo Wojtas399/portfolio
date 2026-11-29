@@ -12,6 +12,20 @@ function shownOpacity(locator: Locator) {
   });
 }
 
+/** How opaque the faintest part of an element looks: the element itself or any element inside it. */
+function faintestPart(locator: Locator) {
+  return locator.evaluate((element) => {
+    const opacity = (element: Element) => {
+      let opacity = 1;
+      for (let node: Element | null = element; node; node = node.parentElement) {
+        opacity *= Number(getComputedStyle(node).opacity);
+      }
+      return opacity;
+    };
+    return Math.min(opacity(element), ...[...element.querySelectorAll('*')].map(opacity));
+  });
+}
+
 /**
  * The text and images of the page's main content that take up space, in document order: a short
  * description of each, whether it fits in the viewport (or covers it) and whether it looks fully opaque.
@@ -85,39 +99,32 @@ for (const lang of ['en', 'pl']) {
   });
 }
 
-test('content further down the home page fades in as the visitor scrolls to it', async ({ page }) => {
+test('content further down the home page fades in once the visitor scrolls to it', async ({ page }) => {
   await page.goto('en/');
   const heading = page.getByRole('heading', { level: 2, name: 'Contact' });
 
-  await expect.poll(() => shownOpacity(heading)).toBeLessThan(1);
+  await expect.poll(() => faintestPart(heading)).toBeLessThan(1);
 
   await heading.scrollIntoViewIfNeeded();
-  await expect.poll(() => shownOpacity(heading)).toBe(1);
+  await expect.poll(() => faintestPart(heading)).toBe(1);
 });
 
 test('the project cards side by side appear one after another', async ({ page }) => {
   await page.goto('en/');
   const cards = page.getByRole('region', { name: 'Projects' }).getByRole('article');
   await expect(cards).toHaveCount(3);
-  const viewportHeight = page.viewportSize()!.height;
-  const { top, height } = await cards.first().evaluate((card) => ({
-    top: card.getBoundingClientRect().top + window.scrollY,
-    height: card.getBoundingClientRect().height,
-  }));
 
-  // A third of the row has scrolled into view.
-  await scrollToY(page, top - viewportHeight + Math.min(height, viewportHeight) / 3);
+  await cards.first().scrollIntoViewIfNeeded();
   await expect
     .poll(
       async () => {
         const [first, second, third] = await Promise.all([0, 1, 2].map((index) => shownOpacity(cards.nth(index))));
         return first > second && second > third;
       },
-      { message: 'each card is less faded in than the one before it' },
+      { message: 'each card is less faded in than the one before it', intervals: [50] },
     )
     .toBe(true);
 
-  await cards.last().scrollIntoViewIfNeeded();
   for (const index of [0, 1, 2]) {
     await expect.poll(() => shownOpacity(cards.nth(index))).toBe(1);
   }

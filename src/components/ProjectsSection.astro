@@ -1,6 +1,8 @@
 ---
 // Home page section: the featured projects as cards, the other projects in a collapsed list below.
 import ProjectCard from './ProjectCard.astro';
+import RevealWords from './RevealWords.astro';
+import SectionLabel from './SectionLabel.astro';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
 import { getProjects } from '../lib/projects';
@@ -15,9 +17,10 @@ const { featured, other } = await getProjects(locale);
 ---
 
 <section id="projects" aria-labelledby="projects-heading" class="mx-auto max-w-5xl px-6 py-16">
-  <h2 id="projects-heading" data-reveal class="text-2xl font-bold tracking-tight sm:text-3xl">{t('projects.heading')}</h2>
+  <SectionLabel text={t('projects.label')} />
+  <h2 id="projects-heading" data-reveal="lines" class="text-2xl font-bold tracking-tight sm:text-3xl"><RevealWords text={t('projects.heading')} /></h2>
 
-  <div data-reveal-stagger="3" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <div data-reveal-stagger class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {featured.map((project) => <ProjectCard project={project} locale={locale} variant="featured" />)}
   </div>
 
@@ -32,7 +35,7 @@ const { featured, other } = await getProjects(locale);
         <path d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" />
       </svg>
     </summary>
-    <div data-reveal-stagger="2" class="mt-6 grid gap-6 md:grid-cols-2">
+    <div data-reveal-stagger class="mt-6 grid gap-6 md:grid-cols-2">
       {other.map((project) => <ProjectCard project={project} locale={locale} variant="compact" />)}
     </div>
   </details>

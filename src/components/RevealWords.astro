@@ -1,0 +1,18 @@
+---
+// Text whose words rise into place one after another when its data-reveal="lines" parent is revealed.
+interface Props {
+  text: string;
+}
+
+const words = Astro.props.text.split(/\s+/).filter(Boolean);
+---
+
+{
+  words.map((word, index) => (
+    <>
+      <span class="reveal-word" style={`--word: ${index}`}>
+        {word}
+      </span>{' '}
+    </>
+  ))
+}

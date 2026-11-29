@@ -1,4 +1,6 @@
 ---
+import RevealWords from './RevealWords.astro';
+import SectionLabel from './SectionLabel.astro';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
 import { caseStudyHref } from '../lib/case-studies';
@@ -15,9 +17,12 @@ const caseStudy = await caseStudyHref(locale, 'bh-cycling');
 ---
 
 <section id="how-i-work" aria-labelledby="how-i-work-heading" class="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-16">
-  <h2 id="how-i-work-heading" data-reveal class="text-2xl font-bold tracking-tight sm:text-3xl">{t('howIWork.heading')}</h2>
+  <div>
+    <SectionLabel text={t('howIWork.label')} />
+    <h2 id="how-i-work-heading" data-reveal="lines" class="text-2xl font-bold tracking-tight sm:text-3xl"><RevealWords text={t('howIWork.heading')} /></h2>
+  </div>
   <p data-reveal class="text-lg text-fg-muted">{howIWork.intro}</p>
-  <ul data-reveal-stagger="2" class="grid gap-6 sm:grid-cols-2">
+  <ul data-reveal-stagger class="grid gap-6 sm:grid-cols-2">
     {
       howIWork.practices.map((practice) => (
         <li class="flex flex-col gap-2">

@@ -1,0 +1,11 @@
+---
+// The small caption above a section heading. An accent block sweeps across it as it is revealed.
+// Decorative: the heading below names the section, so screen readers skip the caption.
+interface Props {
+  text: string;
+}
+---
+
+<p data-reveal="box" aria-hidden="true" class="mb-3 font-mono text-sm tracking-widest text-accent uppercase">
+  [ {Astro.props.text} ]
+</p>
