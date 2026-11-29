@@ -19,15 +19,15 @@ order: 3
 
 ## Problem
 
-Betgrid to gra w typowanie wyników Formuły 1. Przed każdym Grand Prix gracze typują wyniki kwalifikacji i wyścigu, od podium po kierowców, którzy nie ukończą wyścigu. Po weekendzie administrator wprowadza oficjalne wyniki, a każdy typ zamienia się w punkty i miejsce w klasyfikacji sezonu.
+Popularne aplikacje do typowania wyników Formuły 1 to w praktyce aplikacje bukmacherskie: każdy typ jest zakładem o prawdziwe pieniądze. Brakowało mi miejsca, w którym typuje się dla zabawy, a stawką są tylko punkty i miejsce w klasyfikacji. Do tego powstał Betgrid: przed każdym Grand Prix gracze typują wyniki kwalifikacji i wyścigu, od podium po kierowców, którzy nie ukończą wyścigu, a gdy administrator wprowadzi oficjalne wyniki, każdy typ zamienia się w punkty i miejsce w klasyfikacji sezonu.
 
-Zbudowałem ją sam i utrzymywałem przez sezony 2024 i 2025: aplikację gracza na Androida i iOS, aplikację administratora na iOS i punktację w Cloud Functions w Pythonie. Trudne było to, żeby każdy gracz widział te same punkty, także po poprawieniu wyniku, oraz przejście z jednego sezonu na wiele.
+Zbudowałem ją sam i utrzymywałem przez sezony 2024 i 2025: aplikację gracza na Androida i iOS, aplikację administratora na iOS i punktację w Cloud Functions w Pythonie.
 
 ## Kluczowe decyzje
 
 ### Punkty liczone na serwerze zamiast na każdym telefonie
 
-Pierwsza wersja liczyła punkty na telefonie, providerami Riverpoda: każdy telefon powtarzał tę pracę dla każdego pokazywanego gracza, a zmiana zasad wymagała aktualizacji aplikacji. Punktacja działa teraz w Cloud Function w Pythonie ([`main.py`](https://github.com/Wojtas399/betgrid/blob/main/shared/firebase_functions/main.py)), którą Firestore uruchamia, gdy aplikacja administratora doda lub zmieni wyniki Grand Prix. Funkcja podlicza typ każdego użytkownika i aktualizuje statystyki sezonu, a aplikacje tylko je czytają. Poprawiony wynik przelicza punkty wszystkich, a zmiana liczby punktów za trafiony typ DNF była zmianą jednej linii ([7d035fb](https://github.com/Wojtas399/betgrid/commit/7d035fb)).
+Pierwsza wersja liczyła punkty na telefonie, providerami Riverpoda: każdy telefon powtarzał tę pracę dla każdego pokazywanego gracza, a zmiana zasad wymagała aktualizacji aplikacji. Punktacja działa teraz w Cloud Function w Pythonie ([`main.py`](https://github.com/Wojtas399/betgrid/blob/main/shared/firebase_functions/main.py)), którą Firestore uruchamia, gdy aplikacja administratora doda lub zmieni wyniki Grand Prix. Funkcja podlicza typ każdego użytkownika i aktualizuje statystyki sezonu, a aplikacje tylko je czytają. Dzięki temu poprawka wyniku po weekendzie od razu przelicza punkty wszystkich graczy, a zasady punktacji zmieniam bez wydawania nowej wersji aplikacji.
 
 ### Jedno repozytorium zamiast pakietu przypiętego do commita
 
@@ -41,25 +41,24 @@ Pierwszy model Betgrida zakładał jeden sezon: kierowca był jednym dokumentem 
 
 Od września 2024 do lutego 2025 oddzieliłem to, co stałe, od tego, co zmienia się co sezon:
 
-- Stałe: `DriversPersonalData`, `GrandPrixesBasicInfo` i `TeamsBasicInfo`.
-- Zmienne, w `Season/{rok}/`: `Drivers` (numer i zespół), `GrandPrixes` (runda i daty), `Teams` i `GrandPrixesResults`.
-- Typy i punkty każdego użytkownika leżą w `Users/{id}/Season/{rok}/`.
+- **Stałe:** dane osobowe kierowców oraz podstawowe informacje o Grand Prix i zespołach.
+- **Zmienne, zapisane osobno dla każdego sezonu:** numer i zespół kierowcy, runda i daty każdego Grand Prix, zespoły startujące w danym sezonie oraz wyniki.
+- **Dane graczy:** typy i punkty każdego gracza również są zapisane osobno dla każdego sezonu.
 
-Typy, wyniki i punkty wskazują teraz kierowcę sezonu i Grand Prix sezonu, więc typ z 2024 nadal wskazuje skład z 2024. Zmiana przeszła przez każdą warstwę obu aplikacji i funkcji.
+Typy, wyniki i punkty wskazują teraz kierowcę i Grand Prix z konkretnego sezonu, więc typ z 2024 nadal wskazuje skład z 2024. Zmiana objęła każdą warstwę obu aplikacji i Cloud Functions.
 
 ## Jakość
 
-- **Punktacja ma testy:** 3 pliki testów w Pythonie, około 2300 linii.
-- **Testów w Dart już nie ma.** W listopadzie 2024 aplikacja gracza miała 76 plików testów, a trzy commity usunęły je na początku 2025 ([40c494d](https://github.com/Wojtas399/betgrid/commit/40c494d)).
-- **CI przestało działać** w maju 2025: przejście na monorepo przeniosło workflow do folderów aplikacji, gdzie GitHub ich nie uruchamia.
-- **Kod wciąż sprawdza** analizator, z regułami lintera ostrzejszymi niż domyślne.
+- **Punktacja ma testy.** Funkcje liczące punkty za kwalifikacje, wyścig i całe Grand Prix są pokryte testami w Pythonie. To najważniejsza logika gry: błąd w niej daje każdemu graczowi złe punkty.
+- **Powtarzalny kod powstaje z szablonów Masona.** Ekran, cubit, komponent, serwis Firebase i repozytorium generuje się z szablonów, więc każdy nowy element ma tę samą strukturę.
+- **Modele i stany generuje freezed, a zależności wstrzykuje injectable.** `copyWith` i porównywanie obiektów są generowane, a nie pisane ręcznie, a klasy dostają zależności przez konstruktor.
+- **Błędy trafiają do Crashlytics.** Aplikacja gracza zgłasza każdy nieobsłużony błąd do Firebase Crashlytics, więc o awarii u gracza wiedziałem bez czekania na zgłoszenie.
 
 ## Co zrobiłbym dziś inaczej
 
 - **Zamodelowałbym sezon od pierwszego dnia.** Prawie każdy byt w Formule 1 ma część, która zmienia się co rok.
-- **Utrzymałbym testy przez refaktoryzację**, testując Cubity i przypadki użycia na atrapach repozytoriów, żeby zmiana modelu dotykała tylko atrap.
 - **Postawiłbym CI w katalogu głównym w dniu przejścia na monorepo,** z jobem dla każdej aplikacji i jednym dla testów w Pythonie.
-
+- **Pobierałbym dane o Formule 1 z zewnętrznego API.** Kierowców, zespoły, kalendarz sezonu i wyniki każdego Grand Prix wprowadzałem ręcznie w aplikacji administratora. API z danymi o F1 dostarczałoby je automatycznie, a wyniki po wyścigu mogłaby pobierać sama Cloud Function i od razu przeliczać punkty.
 ## Diagram architektury
 
 W obu aplikacjach ekrany korzystają z Cubitów, a repozytoria trzymają pobrane dane w strumieniach rxdart. Żadna aplikacja nie liczy punktów: obie czytają to, co zapisuje Cloud Function.
@@ -120,5 +119,4 @@ W obu aplikacjach ekrany korzystają z Cubitów, a repozytoria trzymają pobrane
   <text class="note" x="170" y="505" text-anchor="middle">logowanie, awatary i grafiki zespołów,</text>
   <text class="note" x="170" y="522" text-anchor="middle">najnowsza wersja aplikacji</text>
 </svg>
-<figcaption>Strzałki prowadzą od wywołującego do tego, co wywołuje. Firestore uruchamia Cloud Function, gdy zapisane zostaną wyniki, a funkcja zapisuje punkty z powrotem.</figcaption>
 </figure>

@@ -31,15 +31,15 @@ order: 3
 
 ## Problem
 
-Betgrid is a Formula 1 prediction game. Before every Grand Prix, players bet on qualifying and race results, from the podium to the drivers who won't finish. After the weekend an admin enters the official results, and every bet is scored into points and season standings.
+Popular Formula 1 prediction apps are, in practice, betting apps: every pick is a wager with real money. I was missing a place where you predict just for fun, and the only stakes are points and a spot in the standings. That's what Betgrid is for: before every Grand Prix, players predict qualifying and race results, from the podium to the drivers who won't finish, and once the admin enters the official results, every bet turns into points and a place in the season standings.
 
-I built it on my own and ran it through the 2024 and 2025 seasons: a player app for Android and iOS, an admin app for iOS and scoring in Python Cloud Functions. The hard parts were giving every player the same points, even after a corrected result, and moving from one season to many.
+I built it on my own and ran it through the 2024 and 2025 seasons: a player app for Android and iOS, an admin app for iOS and scoring in Python Cloud Functions.
 
 ## Key decisions
 
 ### Points scored on the server instead of on every phone
 
-The first version computed points on the phone with Riverpod providers: every phone repeated the work for each player it showed, and a rule change needed an app update. Scoring now runs in a Python Cloud Function ([`main.py`](https://github.com/Wojtas399/betgrid/blob/main/shared/firebase_functions/main.py)) that Firestore starts when the admin app adds or updates a Grand Prix's results. It scores every user's bet and updates season stats; the apps only read them. A corrected result rescores everyone, and changing what a correct DNF bet is worth was a one-line change ([7d035fb](https://github.com/Wojtas399/betgrid/commit/7d035fb)).
+The first version computed points on the phone with Riverpod providers: every phone repeated the work for each player it showed, and a rule change needed an app update. Scoring now runs in a Python Cloud Function ([`main.py`](https://github.com/Wojtas399/betgrid/blob/main/shared/firebase_functions/main.py)) that Firestore starts when the admin app adds or updates a Grand Prix's results. It scores every user's bet and updates season stats; the apps only read them. This way, a result corrected after the weekend rescores every player at once, and I change the scoring rules without shipping a new app version.
 
 ### One repository instead of a package pinned by commit
 
@@ -53,24 +53,24 @@ Betgrid's first model assumed a single season: a driver was one document with na
 
 From September 2024 to February 2025 I split what stays from what changes each season:
 
-- What stays: `DriversPersonalData`, `GrandPrixesBasicInfo` and `TeamsBasicInfo`.
-- What changes, under `Season/{year}/`: `Drivers` (number and team), `GrandPrixes` (round and dates), `Teams` and `GrandPrixesResults`.
-- Each user's bets and points sit under `Users/{id}/Season/{year}/`.
+- **What stays:** drivers' personal data and the basic information about Grands Prix and teams.
+- **What changes, stored separately for each season:** a driver's number and team, the round and dates of each Grand Prix, the teams racing that season, and the results.
+- **Player data:** each player's bets and points are also stored separately for each season.
 
-Bets, results and points now name a season driver and a season Grand Prix, so a 2024 bet keeps pointing at the 2024 line-up. The change went through every layer of both apps and the functions.
+Bets, results and points now point at a driver and a Grand Prix of a specific season, so a 2024 bet keeps pointing at the 2024 line-up. The change went through every layer of both apps and the Cloud Functions.
 
 ## Quality
 
-- **The scoring has tests:** 3 Python test files, about 2,300 lines.
-- **The Dart tests are gone.** The player app had 76 test files in November 2024, removed by three commits in early 2025 ([40c494d](https://github.com/Wojtas399/betgrid/commit/40c494d)).
-- **CI stopped running** in May 2025: the monorepo move put the workflows into the app folders, where GitHub doesn't run them.
-- **Still checked** by the analyzer, with stricter lint rules than the defaults.
+- **The scoring has tests.** The functions that score qualifying, the race and the whole Grand Prix are covered by Python tests. It's the most important logic in the game: a bug there gives every player the wrong points.
+- **Repetitive code comes from Mason templates.** Screens, cubits, components, Firebase services and repositories are generated from templates, so every new piece has the same structure.
+- **freezed generates models and states, and injectable injects dependencies.** `copyWith` and equality are generated rather than written by hand, and classes get their dependencies through the constructor.
+- **Errors go to Crashlytics.** The player app reports every unhandled error to Firebase Crashlytics, so I knew about a crash on a player's phone without waiting for a report.
 
 ## What I’d do differently today
 
 - **Model the season from day one.** Almost every Formula 1 entity has a part that changes each year.
-- **Keep the tests through a refactor** by testing Cubits and use cases against fake repositories, so a model change only touches the fakes.
 - **Put CI at the root on the day of the monorepo move,** with a job per app and one for the Python tests.
+- **Get Formula 1 data from an external API.** I entered drivers, teams, the season calendar and every Grand Prix's results by hand in the admin app. An F1 data API would provide them automatically, and a Cloud Function could fetch the results after the race itself and rescore right away.
 
 ## Architecture diagram
 
@@ -132,5 +132,4 @@ In both apps, screens use Cubits, and repositories cache fetched data in rxdart 
   <text class="note" x="170" y="505" text-anchor="middle">sign-in, avatars and team images,</text>
   <text class="note" x="170" y="522" text-anchor="middle">latest app version</text>
 </svg>
-<figcaption>Arrows point from the caller to what it calls. Firestore starts the Cloud Function when results are written, and the function writes the points back.</figcaption>
 </figure>
