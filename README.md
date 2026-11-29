@@ -66,7 +66,7 @@ missing in either language (collections use `localizedGlob()` from
 Writing the Markdown body of a featured project, in both languages, publishes its case study
 at `/<locale>/projects/<slug>/` and adds a "Read the case study" link to its card. No code
 changes are needed. The page opens with a TL;DR box, on the first screen: the project's
-technologies, period and platforms, the three `highlights` (concrete outcomes) and the
+technologies, period and platforms, three or four `highlights` (concrete outcomes) and the
 repository link. The card link and the page show
 the reading time, counted at build time from the body's words without the diagram, at 200
 words a minute, rounded up. Keep the body short enough to skim: the tests cap BH Cycling at
@@ -74,7 +74,7 @@ words a minute, rounded up. Keep the body short enough to skim: the tests cap BH
 
 - a case study exists in one language only;
 - a case study has no `highlights` in its frontmatter, or `highlights` is not
-  three items;
+  three or four items;
 - a project that isn't featured has a body;
 - the body's `##` sections are not exactly, in this order: Problem, Key decisions,
   The hardest problem, Quality, What I'd do differently today, Architecture diagram (in

@@ -1,6 +1,6 @@
 ---
 name: Runnoter
-summary: Aplikacja do prowadzenia planu biegowego. Planowanie treningów i startów, kilometraż, waga i wyniki badań krwi oraz tryb trenera do prowadzenia innych biegaczy. Działa offline.
+summary: Aplikacja do prowadzenia planu biegowego. Planowanie treningów i startów, kilometraż, waga i wyniki badań krwi oraz tryb trenera do prowadzenia innych biegaczy.
 technologies: [Flutter, Dart, Bloc, RxDart, Firebase]
 platforms: [Android, iOS, Web]
 period: { start: '2023-03', end: '2024-01' }
@@ -18,7 +18,8 @@ screenshots:
 highlights:
   - 'Planowanie treningów i startów biegowych oraz kilometraż zaplanowany i przebiegnięty w ujęciu tygodnia i miesiąca.'
   - 'Dziennik zdrowia: waga, tętno spoczynkowe i wyniki badań krwi.'
-  - 'Tryb trenera do prowadzenia innych biegaczy, z czatem. Działa offline.'
+  - 'Tryb trenera do prowadzenia innych biegaczy, z czatem.'
+  - 'Tryb offline.'
 featured: true
 order: 2
 ---

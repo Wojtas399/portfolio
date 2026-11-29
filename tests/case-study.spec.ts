@@ -33,9 +33,9 @@ const languages = [
 
 // Add a project here once its case study is written. maxWords keeps it skimmable (diagram not counted).
 const caseStudies = [
-  { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app', maxWords: 1000 },
-  { slug: 'runnoter', name: 'Runnoter', repo: 'https://github.com/Wojtas399/runnoter', maxWords: 850 },
-  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid', maxWords: 850 },
+  { slug: 'bh-cycling', name: 'BH Cycling', repo: 'https://github.com/Wojtas399/bh-cycling-app', maxWords: 1000, highlights: 3 },
+  { slug: 'runnoter', name: 'Runnoter', repo: 'https://github.com/Wojtas399/runnoter', maxWords: 850, highlights: 4 },
+  { slug: 'betgrid', name: 'Betgrid', repo: 'https://github.com/Wojtas399/betgrid', maxWords: 850, highlights: 3 },
 ];
 
 // Reading time assumes 200 words a minute, rounded up.
@@ -67,7 +67,7 @@ for (const {
   tldrTerms,
   outcomes,
 } of languages) {
-  for (const { slug, name, repo, maxWords } of caseStudies) {
+  for (const { slug, name, repo, maxWords, highlights: highlightCount } of caseStudies) {
     test.describe(`${lang} ${name} case study`, () => {
       test('has every section, in order', async ({ page }) => {
         await page.goto(`${lang}/projects/${slug}/`);
@@ -102,7 +102,7 @@ for (const {
           await expect(definition).not.toBeEmpty();
         }
         const highlights = summary.getByRole('list', { name: outcomes, exact: true }).getByRole('listitem');
-        await expect(highlights).toHaveCount(3);
+        await expect(highlights).toHaveCount(highlightCount);
         for (const highlight of await highlights.all()) {
           await expect(highlight).not.toBeEmpty();
         }

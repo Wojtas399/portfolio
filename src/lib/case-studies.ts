@@ -98,7 +98,7 @@ async function structureProblems(project: Project, locale: Locale): Promise<stri
   const problems: string[] = [];
 
   if (!hasTldr(project)) {
-    problems.push(`"${project.id}" needs three \`highlights\` in its frontmatter, for the TL;DR its page opens with`);
+    problems.push(`"${project.id}" needs three or four \`highlights\` in its frontmatter, for the TL;DR its page opens with`);
   }
   if (headings.some(({ depth }) => depth === 1)) {
     problems.push(`"${project.id}" has a "#" heading; the page title is the project name, so sections start at "##"`);

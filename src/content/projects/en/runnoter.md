@@ -1,6 +1,6 @@
 ---
 name: Runnoter
-summary: App for managing a running plan. Schedule workouts and races, track mileage, weight and blood test results, and coach other runners in coach mode. Works offline.
+summary: App for managing a running plan. Schedule workouts and races, track mileage, weight and blood test results, and coach other runners in coach mode.
 technologies: [Flutter, Dart, Bloc, RxDart, Firebase]
 platforms: [Android, iOS, Web]
 period: { start: '2023-03', end: '2024-01' }
@@ -18,7 +18,8 @@ screenshots:
 highlights:
   - 'Plan running workouts and races and track scheduled against covered distance, week by week or month by month.'
   - 'A health log: weight, resting heart rate and blood test results.'
-  - 'Coach mode for guiding other runners, with chat. Works offline.'
+  - 'Coach mode for guiding other runners, with chat.'
+  - 'Offline mode.'
 featured: true
 order: 2
 ---
