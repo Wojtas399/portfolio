@@ -1,10 +1,14 @@
 ---
 // A phone drawn in CSS around a raw app screen. Sized by its parent's height.
+// The screen's corners and the Dynamic Island follow an iPhone's 393×852 pt screen in percentages, so at any
+// size the island sits in the status bar, between the clock and the icons, and the corners clip no more
+// than the device does: 55 pt corner radius, an island a little smaller and higher than the
+// device's (125×37 pt, 11 pt from the top), centred on the clock and clear of content right under the status bar.
 ---
 
-<div class="relative h-full rounded-[2.25rem] border border-line bg-canvas p-2 shadow-xl ring-1 shadow-device/40 ring-surface-raised">
-  <span aria-hidden="true" class="absolute top-3.5 left-1/2 z-10 h-4 w-1/4 -translate-x-1/2 rounded-full bg-device"></span>
-  <div class="h-full overflow-hidden rounded-[1.75rem]">
+<div class="relative h-full rounded-[calc(14%+0.5rem)/calc(6.5%+0.5rem)] border border-line bg-canvas p-2 shadow-xl ring-1 shadow-device/40 ring-surface-raised">
+  <div class="relative h-full overflow-hidden rounded-[14%/6.5%]">
     <slot />
+    <span aria-hidden="true" class="absolute top-[0.9%] left-1/2 h-[3.6%] w-[29%] -translate-x-1/2 rounded-full bg-device"></span>
   </div>
 </div>
