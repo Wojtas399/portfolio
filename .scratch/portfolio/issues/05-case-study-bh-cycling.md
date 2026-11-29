@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [ ] Szablon strony case study generowany z kolekcji „Projekty” dla wyróżnionych projektów, w obu językach
 - [ ] Stała struktura sekcji: Problem → Kluczowe decyzje → Najtrudniejszy problem → Jakość → Co zrobiłbym dziś inaczej → Diagram architektury
@@ -16,3 +16,4 @@
 ## Comments
 
 - 2026-11-27: Template and AI draft on `portfolio`. Author: verify every sentence in `src/content/projects/{en,pl}/bh-cycling.md` (see `# AUTHOR:` comments).
+- 2026-11-29: Author verified the text on `portfolio`. Done.

@@ -4,7 +4,7 @@
 
 **Blocked by:** 05
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [ ] Szkic case study w ustalonej strukturze sekcji, przygotowany na podstawie analizy repozytorium Runnoter
 - [ ] Autor zweryfikował każde zdanie i dopisał uzasadnienia decyzji (HITL)
@@ -16,3 +16,4 @@
 ## Comments
 
 - 2026-11-27: AI draft on `portfolio`. Author: verify `src/content/projects/{en,pl}/runnoter.md` (`# AUTHOR:` comments).
+- 2026-11-29: Author verified the text on `portfolio`. Done.

@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [ ] Sekcja między „Doświadczeniem” a „Kontaktem”, z treścią z kolekcji „Profil” w obu językach
 - [ ] Treść napisana lub zweryfikowana przez autora (HITL)
@@ -14,3 +14,4 @@
 ## Comments
 
 - 2026-11-27: Section and AI draft on `portfolio`. Author: verify `howIWork` text in `src/content/profile/{en,pl}/profile.yaml`.
+- 2026-11-29: Author verified the text on `portfolio`. Done.

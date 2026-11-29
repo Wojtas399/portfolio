@@ -16,3 +16,4 @@
 ## Comments
 
 - 2026-11-27: AI draft on `portfolio`. Author: verify `src/content/projects/{en,pl}/betgrid.md` (`# AUTHOR:` comments), provide screenshots.
+- 2026-11-29: Author verified the text on `portfolio`. Remaining: screenshots (`screenshots: []` in both `betgrid.md`).
