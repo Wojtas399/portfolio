@@ -1,14 +1,11 @@
 ---
-# AUTHOR: the case study below is an AI draft translated from the English version.
-# Verify every sentence against en/betgrid.md (its header lists the open points) and the repository.
 name: Betgrid
-summary: Gra w typowanie wyników Formuły 1. Gracze typują wyniki kwalifikacji i wyścigu każdego Grand Prix, a Cloud Function nalicza punkty, gdy aplikacja administratora wprowadzi oficjalne wyniki.
+summary: Gra w typowanie wyników Formuły 1 dla zabawy, bez prawdziwych pieniędzy. Typy na kwalifikacje i wyścig każdego Grand Prix, punkty naliczane automatycznie, klasyfikacja sezonu i statystyki graczy.
 technologies: [Flutter, Dart, Bloc, freezed, Firebase, Python]
 platforms: [Android, iOS]
 period: { start: '2024-02', end: '2025-05' }
 repo: https://github.com/Wojtas399/betgrid
 screenshots: []
-role: Jedyny programista
 highlights:
   - 'Gracze typują wyniki kwalifikacji i wyścigu każdego Grand Prix Formuły 1.'
   - 'Punkty naliczają się automatycznie, gdy administrator wprowadzi oficjalne wyniki.'
@@ -19,9 +16,9 @@ order: 3
 
 ## Problem
 
-Popularne aplikacje do typowania wyników Formuły 1 to w praktyce aplikacje bukmacherskie: każdy typ jest zakładem o prawdziwe pieniądze. Brakowało mi miejsca, w którym typuje się dla zabawy, a stawką są tylko punkty i miejsce w klasyfikacji. Do tego powstał Betgrid: przed każdym Grand Prix gracze typują wyniki kwalifikacji i wyścigu, od podium po kierowców, którzy nie ukończą wyścigu, a gdy administrator wprowadzi oficjalne wyniki, każdy typ zamienia się w punkty i miejsce w klasyfikacji sezonu.
+Kibic Formuły 1, który chce typować wyniki wyścigów, trafia głównie do aplikacji bukmacherskich, w których każdy typ jest zakładem o prawdziwe pieniądze. Brakuje mu miejsca, w którym typuje się dla zabawy, a stawką są tylko punkty i miejsce w klasyfikacji. Do tego powstał Betgrid: przed każdym Grand Prix gracze typują wyniki kwalifikacji i wyścigu, od podium po kierowców, którzy nie ukończą wyścigu, a gdy administrator wprowadzi oficjalne wyniki, każdy typ zamienia się w punkty i miejsce w klasyfikacji sezonu.
 
-Zbudowałem ją sam i utrzymywałem przez sezony 2024 i 2025: aplikację gracza na Androida i iOS, aplikację administratora na iOS i punktację w Cloud Functions w Pythonie.
+Stworzyłem tę aplikację sam, od lutego 2024 do maja 2025, i utrzymywałem ją przez sezony 2024 i 2025. Składa się z aplikacji gracza na urządzenia mobilne z systemem Android i iOS, aplikacji administratora na iOS i punktacji w Cloud Functions w Pythonie.
 
 ## Kluczowe decyzje
 
@@ -56,9 +53,10 @@ Typy, wyniki i punkty wskazują teraz kierowcę i Grand Prix z konkretnego sezon
 
 ## Co zrobiłbym dziś inaczej
 
-- **Zamodelowałbym sezon od pierwszego dnia.** Prawie każdy byt w Formule 1 ma część, która zmienia się co rok.
-- **Postawiłbym CI w katalogu głównym w dniu przejścia na monorepo,** z jobem dla każdej aplikacji i jednym dla testów w Pythonie.
+- **Zamodelowałbym sezon od pierwszego dnia.** Prawie każdy byt w Formule 1 ma część, która zmienia się co rok. Oddzielona od początku, nie wymagałaby przed drugim sezonem przebudowy obu aplikacji i Cloud Functions.
+- **Postawiłbym CI w dniu przejścia na monorepo.** Workflow w katalogu głównym miałby job dla każdej aplikacji i jeden dla testów w Pythonie. Zmiana we wspólnym pakiecie od razu sprawdzałaby wtedy obie aplikacje.
 - **Pobierałbym dane o Formule 1 z zewnętrznego API.** Kierowców, zespoły, kalendarz sezonu i wyniki każdego Grand Prix wprowadzałem ręcznie w aplikacji administratora. API z danymi o F1 dostarczałoby je automatycznie, a wyniki po wyścigu mogłaby pobierać sama Cloud Function i od razu przeliczać punkty.
+
 ## Diagram architektury
 
 W obu aplikacjach ekrany korzystają z Cubitów, a repozytoria trzymają pobrane dane w strumieniach rxdart. Żadna aplikacja nie liczy punktów: obie czytają to, co zapisuje Cloud Function.
@@ -84,7 +82,7 @@ W obu aplikacjach ekrany korzystają z Cubitów, a repozytoria trzymają pobrane
   <path class="edge" d="M84 160V178" marker-end="url(#arrow)"/>
   <rect class="box" x="12" y="180" width="144" height="52" rx="10"/>
   <text x="84" y="202" text-anchor="middle">Repozytoria</text>
-  <text class="note" x="84" y="221" text-anchor="middle">cache rxdart · mutex</text>
+  <text class="note" x="84" y="221" text-anchor="middle">pamięć podręczna</text>
   <rect class="group" x="174" y="2" width="164" height="244" rx="14"/>
   <text class="group-label" x="186" y="24">APLIKACJA ADMINA</text>
   <rect class="box" x="184" y="36" width="144" height="124" rx="10"/>
@@ -95,7 +93,7 @@ W obu aplikacjach ekrany korzystają z Cubitów, a repozytoria trzymają pobrane
   <path class="edge" d="M256 160V178" marker-end="url(#arrow)"/>
   <rect class="box" x="184" y="180" width="144" height="52" rx="10"/>
   <text x="256" y="202" text-anchor="middle">Repozytoria</text>
-  <text class="note" x="256" y="221" text-anchor="middle">cache rxdart · mutex</text>
+  <text class="note" x="256" y="221" text-anchor="middle">pamięć podręczna</text>
   <path class="edge" d="M84 232V264" marker-end="url(#arrow)"/>
   <path class="edge" d="M256 232V264" marker-end="url(#arrow)"/>
   <rect class="box" x="14" y="266" width="312" height="52" rx="10"/>

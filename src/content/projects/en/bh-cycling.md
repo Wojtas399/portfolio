@@ -1,11 +1,8 @@
 ---
-# AUTHOR: the case study below is an AI draft written from the repository (README, ADRs, CI, tests).
-# Verify every sentence, and rewrite what you can't defend in an interview, in both languages.
-# The text was cut in November 2026 to a skimmable length; the TL;DR (role, highlights) condenses it. Verify both.
 name: BH Cycling
 summary: Cycling training app built on Intervals.icu. Planned workouts, ridden activities, races and fitness in a phone-first, dark interface.
 technologies: [React Native, Expo, TypeScript, TanStack Query, Firebase]
-platforms: [iOS, Android]
+platforms: [Android, iOS]
 period: { start: '2026-05' }
 repo: https://github.com/Wojtas399/bh-cycling-app
 screenshots:
@@ -17,12 +14,9 @@ screenshots:
     alt: 'Workout details: the planned profile next to the ridden one, with time in zones'
   - src: ../../../assets/projects/bh-cycling/activity-details.png
     alt: 'Activity details: a race with its route map and power profile'
-# AUTHOR: the recording and its poster are placeholders. Replace both files as described in
-# "Screen recordings" in README.md; this entry needs no change.
 recording:
   src: /recordings/bh-cycling.mp4
   poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
-role: Solo developer, directing AI coding agents
 highlights:
   - 'Brings a cyclist''s Intervals.icu training to the phone: fitness, fatigue, form and today''s wellness on one screen.'
   - 'A calendar of workouts, notes and races; each workout shows the plan next to what was actually ridden, plus time in zones.'
@@ -33,19 +27,19 @@ order: 1
 
 ## Problem
 
-Intervals.icu holds a cyclist's training: planned workouts, rides recorded by a bike computer or imported from Strava, races, notes, and fitness and wellness numbers. BH Cycling shows that data on the phone, for a quick look before and after a ride: what's planned for today and tomorrow, how the ride compared with the plan, and how fitness is trending.
+A cyclist who trains to a plan in Intervals.icu needs a quick look on the phone before and after a ride: what's planned for today and tomorrow, how the ride compared with the plan, and how their fitness is trending. That's what BH Cycling is for: it brings Intervals.icu data to the phone, namely planned workouts, rides recorded by a bike computer or imported from Strava, races, notes, and fitness and wellness numbers.
 
-I've built it on my own since May 2026. The hard parts are reading Intervals.icu data correctly and keeping consistent a codebase written mostly by AI coding agents.
+I've been building the app on my own since May 2026, for Android and iOS devices. Most of the code is written by AI coding agents whose work I direct.
 
 ## Key decisions
 
 ### TanStack Query for all server state instead of per-screen fetching
 
-Each screen used to fetch Intervals.icu data its own way: Home refetched on every visit with no cache, and the Calendar had a hand-rolled in-memory cache ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)) that every new screen would have copied. I made TanStack Query the single layer for server state across the app ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). Intervals.icu reads are queries; forms that change something remotely (sign-in, settings, connecting Intervals.icu) are mutations. App-wide rules: query keys are scoped to the athlete, data goes stale after 5 minutes and refetches when the app returns to the foreground, sign-out clears the whole cache, and a single global `QueryCache.onError` handles every 401.
+Each screen used to fetch Intervals.icu data its own way: Home refetched on every visit with no cache, and the Calendar had a hand-rolled in-memory cache ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)) that every new screen would have copied. I made TanStack Query the single layer for server state across the app ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). Intervals.icu reads are queries; forms that change something remotely (sign-in, settings, connecting Intervals.icu) are mutations. App-wide rules: query keys are scoped to the athlete, data goes stale after a few minutes and refetches when the app returns to the foreground, sign-out clears the whole cache, and a single global `QueryCache.onError` handles every 401.
 
 ### Primitives that state their intent instead of `useEffect`
 
-Agents reach for `useEffect` "just in case", and an effect hides its coupling in a dependency array and invites loops and races. I banned `useEffect` and `useLayoutEffect` app-wide ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)). Each of the app's 10 effects became a primitive that says what it does: `Stack.Protected` guards decide where the user may be instead of redirects after sign-in, `useSyncExternalStore` reads the auth state and the Intervals.icu connection, and "today" rolls over at midnight through a store with a timer and an `AppState` listener. Derived values are computed in render; work caused by a tap runs in its handler. A lint rule enforces it, backed by a `git grep` that a disable comment can't silence.
+Agents reach for `useEffect` "just in case", and an effect hides its coupling in a dependency array and invites loops and races. I banned `useEffect` and `useLayoutEffect` app-wide ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)). Each effect became a primitive that says what it does: `Stack.Protected` guards decide where the user may be instead of redirects after sign-in, `useSyncExternalStore` reads the auth state and the Intervals.icu connection, and "today" rolls over at midnight through a store with a timer and an `AppState` listener. Derived values are computed in render; work caused by a tap runs in its handler. A lint rule enforces it, backed by a `git grep` that a disable comment can't silence.
 
 ## The hardest problem
 
@@ -56,23 +50,23 @@ Intervals.icu stores the link between a planned workout and the ride that comple
 The fix ([ADR 0009](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0009-pairing-is-read-from-both-sides.md)) pairs a workout and a ride when either side names the other:
 
 - Reading only the workout's side wasn't enough: it holds one id, so it can't express several rides paired with one workout.
-- Data is fetched with a 7-day buffer before and after the visible period, so a workout planned for late November but ridden in early December still pairs.
+- Data is fetched with a buffer of a few days before and after the visible period, so a workout planned for late November but ridden in early December still pairs.
 - Races, unlike workouts, never point to their ride (checked against the real API), so only the ride can pair them. An unpaired race may have been ridden via Strava, so it has no status rather than “missed”.
 
-The rule lives in pure, Jest-tested functions in `lib/`, shared by Home, the Calendar and Workout Details. The ADR records the accepted gaps, such as a pairing more than 7 days apart across a month edge.
+The rule lives in pure, Jest-tested functions in `lib/`, shared by Home, the Calendar and Workout Details. The ADR records the accepted gaps, such as a workout and a ride further apart than the buffer across a month edge.
 
 ## Quality
 
 - **Every change goes through a pull request.** Rulesets block direct pushes to `main` and release branches and require two checks: ESLint with no warnings, Prettier, `tsc` and Jest for the app and the Cloud Functions, and a native fingerprint check that flags changes which can't ship over the air.
-- **Tests where they pay.** 159 Jest test files, mostly for the logic in `lib/` and the hooks; tests that render components are banned, so logic moves out of components instead. 9 end-to-end tests drive the staging release build on an iOS simulator and an Android emulator, against real staging Firebase ([ADR 0011](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0011-e2e-tests-use-tester-army-e2e-on-real-staging.md)).
+- **Tests are where they pay.** Jest tests mostly cover the logic in `lib/` and the hooks; tests that render components are banned, so logic moves out of components instead. End-to-end tests drive the staging release build on an iOS simulator and an Android emulator, against real staging Firebase ([ADR 0011](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0011-e2e-tests-use-tester-army-e2e-on-real-staging.md)).
 - **AI agents follow a set process.** Agents work through [Matt Pocock's skills](https://github.com/mattpocock/skills): an idea is grilled into a spec and GitHub issues, which they build test-first; I decide what gets built and merged. Where agents kept making the same mistake, the rule became a check: no effects ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)), no comments ([ADR 0013](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0013-no-comments.md)) and no type assertions ([ADR 0014](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0014-no-type-assertions.md)).
-- **Decisions on record.** 16 ADRs, most of them naming the options I rejected.
+- **Decisions are on record.** Every major decision has its ADR, most of them naming the options I rejected.
 
 ## What I’d do differently today
 
-- **Pick TanStack Query on day one.** I added it only after every screen had started fetching data its own way and the Calendar had its own cache. Switching touched 69 files.
-- **Add the guardrails with the first commit.** The bans on effects, comments and type assertions came late, when 1,666 comments and 158 assertions were already there to clean up.
-- **Keep each domain rule in one place from the start.** Home, Calendar and Workout Details each computed workout status their own way, and they drifted apart, each with its own pairing and tests, until I merged them into one module ([ADR 0016](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0016-workout-status-applied-at-read-time-everywhere.md)).
+- **Pick TanStack Query on day one.** I added it only after every screen had started fetching data its own way and the Calendar had its own cache. Switching touched dozens of files.
+- **Add the guardrails with the first commit.** The bans on effects, comments and type assertions came late, when they had to be cleaned up across the whole codebase. Added at the start, they would have stopped these mistakes in the first pull request.
+- **Keep each domain rule in one place from the start.** Home, Calendar and Workout Details each computed workout status (completed, missed, planned) their own way. The versions drifted apart, each with its own pairing and tests, until I merged them into one module ([ADR 0016](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0016-workout-status-applied-at-read-time-everywhere.md)).
 
 ## Architecture diagram
 

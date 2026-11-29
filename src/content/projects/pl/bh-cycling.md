@@ -1,10 +1,8 @@
 ---
-# AUTHOR: the case study below is an AI draft translated from the English version.
-# Verify every sentence against en/bh-cycling.md and the repository.
 name: BH Cycling
 summary: Aplikacja treningowa dla kolarzy oparta na Intervals.icu. Zaplanowane treningi, przejechane aktywności, wyścigi i forma w ciemnym interfejsie projektowanym z myślą o telefonie.
 technologies: [React Native, Expo, TypeScript, TanStack Query, Firebase]
-platforms: [iOS, Android]
+platforms: [Android, iOS]
 period: { start: '2026-05' }
 repo: https://github.com/Wojtas399/bh-cycling-app
 screenshots:
@@ -16,12 +14,9 @@ screenshots:
     alt: 'Szczegóły treningu: profil zaplanowany obok przejechanego i czas w strefach'
   - src: ../../../assets/projects/bh-cycling/activity-details.png
     alt: 'Szczegóły aktywności: wyścig z mapą trasy i profilem mocy'
-# AUTHOR: the recording and its poster are placeholders. Replace both files as described in
-# "Screen recordings" in README.md; this entry needs no change.
 recording:
   src: /recordings/bh-cycling.mp4
   poster: ../../../assets/projects/bh-cycling/recording-poster.jpg
-role: Jedyny programista, kieruję pracą agentów AI
 highlights:
   - 'Pokazuje kolarzowi trening z Intervals.icu na telefonie: fitness, zmęczenie, formę i dzisiejszy wellness na jednym ekranie.'
   - 'Kalendarz treningów, notatek i wyścigów. Przy każdym treningu widać plan obok tego, co faktycznie przejechano, oraz czas w strefach.'
@@ -32,19 +27,19 @@ order: 1
 
 ## Problem
 
-Intervals.icu przechowuje trening kolarza: zaplanowane treningi, jazdy zapisane licznikiem rowerowym albo zaimportowane ze Stravy, wyścigi, notatki oraz wskaźniki formy i samopoczucia (wellness). BH Cycling pokazuje te dane na telefonie, do szybkiego zerknięcia przed jazdą i po niej: co jest zaplanowane na dziś i jutro, jak jazda wypadła na tle planu i jak zmienia się forma.
+Kolarz, który trenuje według planu w Intervals.icu, potrzebuje przed jazdą i po niej szybko sprawdzić na telefonie, co ma zaplanowane na dziś i jutro, jak jazda wypadła na tle planu i jak zmienia się jego forma. Do tego powstał BH Cycling: pokazuje na telefonie dane z Intervals.icu, czyli zaplanowane treningi, jazdy zapisane licznikiem rowerowym albo zaimportowane ze Stravy, wyścigi, notatki oraz wskaźniki formy i samopoczucia (wellness).
 
-Rozwijam ją sam, od maja 2026. Najtrudniejsze jest poprawne odczytanie danych z Intervals.icu i utrzymanie spójności kodu, którego większość piszą agenci AI.
+Tworzę tę aplikację sam, od maja 2026, na urządzenia mobilne z systemem Android i iOS. Większość kodu piszą agenci AI, których pracą kieruję.
 
 ## Kluczowe decyzje
 
 ### TanStack Query dla całego stanu z serwera zamiast pobierania per ekran
 
-Każdy ekran pobierał dane z Intervals.icu po swojemu: ekran główny przy każdym wejściu, bez cache’u, a Kalendarz miał własny cache w pamięci ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)), który każdy nowy ekran musiałby skopiować. TanStack Query stał się jedną warstwą stanu z serwera dla całej aplikacji ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). Odczyty z Intervals.icu są zapytaniami (query), a formularze zmieniające coś na serwerze (logowanie, ustawienia, połączenie z Intervals.icu) mutacjami. Zasady wspólne dla całej aplikacji: klucze zapytań są przypisywane do zawodnika, dane tracą świeżość po 5 minutach i pobierają się ponownie, gdy aplikacja wraca na pierwszy plan, wylogowanie czyści cały cache, a każdą odpowiedź 401 obsługuje jeden globalny `QueryCache.onError`.
+Każdy ekran pobierał dane z Intervals.icu po swojemu: ekran główny przy każdym wejściu, bez pamięci podręcznej, a Kalendarz miał własną pamięć podręczną ([ADR 0001](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0001-calendar-in-memory-cache-manual-refresh.md)), który każdy nowy ekran musiałby skopiować. TanStack Query stał się jedną warstwą stanu z serwera dla całej aplikacji ([ADR 0005](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0005-intervals-data-in-tanstack-query.md)). Odczyty z Intervals.icu są zapytaniami (query), a formularze zmieniające coś na serwerze (logowanie, ustawienia, połączenie z Intervals.icu) mutacjami. Zasady wspólne dla całej aplikacji: klucze zapytań są przypisywane do zawodnika, dane po kilku minutach tracą świeżość i pobierają się ponownie, gdy aplikacja wraca na pierwszy plan, wylogowanie czyści całą pamięć podręczną, a każdą odpowiedź 401 obsługuje jeden globalny `QueryCache.onError`.
 
 ### Prymitywy mówiące, co robią, zamiast `useEffect`
 
-Agenci sięgają po `useEffect` „na wszelki wypadek”, a efekt ukrywa zależności w tablicy oraz sprzyja pętlom i wyścigom. Zakazałem `useEffect` i `useLayoutEffect` w całym kodzie aplikacji ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)). Każdy z 10 efektów stał się prymitywem, który mówi, co robi: strażnicy `Stack.Protected` decydują, gdzie użytkownik może być, zamiast przekierowań po zalogowaniu, `useSyncExternalStore` czyta stan logowania i połączenie z Intervals.icu, a „dzisiaj” zmienia się o północy dzięki store’owi z timerem i nasłuchem `AppState`. Wartości pochodne liczone są podczas renderu, a praca wywołana dotknięciem działa w jego handlerze. Pilnuje tego reguła lintera i `git grep`, którego nie wyłączy żaden komentarz.
+Agenci sięgają po `useEffect` „na wszelki wypadek”, a efekt ukrywa zależności w tablicy oraz sprzyja pętlom i wyścigom. Zakazałem `useEffect` i `useLayoutEffect` w całym kodzie aplikacji ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)). Każdy efekt stał się prymitywem, który mówi, co robi: strażnicy `Stack.Protected` decydują, gdzie użytkownik może być, zamiast przekierowań po zalogowaniu, `useSyncExternalStore` czyta stan logowania i połączenie z Intervals.icu, a „dzisiaj” zmienia się o północy dzięki store’owi z timerem i nasłuchem `AppState`. Wartości pochodne liczone są podczas renderu, a praca wywołana dotknięciem działa w jego handlerze. Pilnuje tego reguła lintera i `git grep`, którego nie wyłączy żaden komentarz.
 
 ## Najtrudniejszy problem
 
@@ -55,23 +50,23 @@ Intervals.icu zapisuje powiązanie zaplanowanego treningu z jazdą, która go wy
 Rozwiązanie ([ADR 0009](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0009-pairing-is-read-from-both-sides.md)) paruje trening z jazdą, gdy którakolwiek strona wskazuje drugą:
 
 - Czytanie tylko strony treningu nie wystarczyło: mieści ona jeden identyfikator, więc nie wyrazi kilku jazd sparowanych z jednym treningiem.
-- Dane pobierane są z 7-dniowym zapasem przed i po widocznym okresie, więc trening zaplanowany na koniec listopada, a przejechany na początku grudnia, nadal się paruje.
+- Dane pobierane są z kilkudniowym zapasem przed i po widocznym okresie, więc trening zaplanowany na koniec listopada, a przejechany na początku grudnia, nadal się paruje.
 - Wyścigi, w odróżnieniu od treningów, nie wskazują swojej jazdy (sprawdziłem to na prawdziwym API), więc łączą się tylko wtedy, gdy jazda wskazuje wyścig. Wyścig bez powiązania nie jest więc oznaczany jako opuszczony, bo mógł zostać przejechany, na przykład z jazdą ze Stravy, i po prostu nie ma statusu.
 
-Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzystają z niej ekran główny, Kalendarz i Szczegóły treningu. Przypadki, które wciąż nie są idealne, na przykład parowanie oddalone o ponad 7 dni na granicy miesięcy, są opisane w ADR jako zaakceptowane.
+Reguła żyje w czystych funkcjach w `lib/`, pokrytych testami w Jest, i korzystają z niej ekran główny, Kalendarz i Szczegóły treningu. Przypadki, które wciąż nie są idealne, na przykład trening i jazda oddalone o więcej niż ten zapas na granicy miesięcy, są opisane w ADR jako zaakceptowane.
 
 ## Jakość
 
 - **Każda zmiana przechodzi przez pull request.** Reguły (rulesets) blokują bezpośrednie pushe do `main` i gałęzi wydań i wymagają dwóch sprawdzeń: ESLint bez ostrzeżeń, Prettier, `tsc` i Jest dla aplikacji i Cloud Functions oraz sprawdzenia natywnego fingerprintu, które wyłapuje zmiany niemożliwe do wydania over-the-air.
-- **Testy tam, gdzie się opłacają.** 159 plików testów w Jest, głównie dla logiki w `lib/` i hooków; testy renderujące komponenty są zakazane, więc logika wychodzi z komponentów. 9 testów end-to-end steruje stagingowym buildem release na symulatorze iOS i emulatorze Androida, na prawdziwym stagingowym Firebase ([ADR 0011](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0011-e2e-tests-use-tester-army-e2e-on-real-staging.md)).
+- **Testy są tam, gdzie się opłacają.** Testy w Jest sprawdzają głównie logikę w `lib/` i hooki; testy renderujące komponenty są zakazane, więc logika wychodzi z komponentów. Testy end-to-end sterują stagingowym buildem release na symulatorze iOS i emulatorze Androida, na prawdziwym stagingowym Firebase ([ADR 0011](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0011-e2e-tests-use-tester-army-e2e-on-real-staging.md)).
 - **Agenci AI pracują według ustalonego procesu.** Pracują na [skillach Matta Pococka](https://github.com/mattpocock/skills): pomysł przechodzi przez serię pytań doprecyzowujących (grilling), staje się specyfikacją i ticketami w GitHub Issues, a agenci implementują je metodą TDD. Ja decyduję, co powstaje i co trafia do `main`. Gdy agenci powtarzali ten sam błąd, reguła stawała się automatycznym sprawdzeniem: bez efektów ([ADR 0012](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0012-no-effects.md)), bez komentarzy ([ADR 0013](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0013-no-comments.md)) i bez asercji typów ([ADR 0014](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0014-no-type-assertions.md)).
-- **Decyzje na piśmie.** 16 ADR-ów, w większości z opcjami, które odrzuciłem.
+- **Decyzje są zapisane.** Każda ważna decyzja ma swój ADR, w większości z opcjami, które odrzuciłem.
 
 ## Co zrobiłbym dziś inaczej
 
-- **Od pierwszego dnia wybrałbym TanStack Query.** Dodałem go dopiero wtedy, gdy każdy ekran pobierał już dane po swojemu, a Kalendarz miał własny cache. Przejście na niego zmieniło 69 plików.
-- **Dodałbym zabezpieczenia od pierwszego commita.** Zakazy efektów, komentarzy i asercji typów pojawiły się późno, gdy w kodzie było już do posprzątania 1666 komentarzy i 158 asercji.
-- **Jedną regułę domenową trzymałbym w jednym miejscu od pierwszego ekranu.** Status treningu (wykonany, opuszczony, zaplanowany) liczyły na trzy sposoby ekran główny, Kalendarz i Szczegóły treningu. Wersje się rozjechały i każda miała własne parowanie i własne testy, aż scaliłem je w jeden moduł ([ADR 0016](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0016-workout-status-applied-at-read-time-everywhere.md)).
+- **Od pierwszego dnia wybrałbym TanStack Query.** Dodałem go dopiero wtedy, gdy każdy ekran pobierał już dane po swojemu, a Kalendarz miał własną pamięć podręczną. Przejście na niego objęło dziesiątki plików.
+- **Dodałbym zabezpieczenia od pierwszego commita.** Zakazy efektów, komentarzy i asercji typów pojawiły się późno, gdy trzeba je już było sprzątać w całym kodzie. Wprowadzone na starcie, zatrzymywałyby te błędy w pierwszym pull requeście.
+- **Jedną regułę domenową trzymałbym w jednym miejscu od pierwszego ekranu.** Ekran główny, Kalendarz i Szczegóły treningu liczyły status treningu (wykonany, opuszczony, zaplanowany) każdy po swojemu. Wersje się rozjechały, każda z własnym parowaniem i testami, aż scaliłem je w jeden moduł ([ADR 0016](https://github.com/Wojtas399/bh-cycling-app/blob/main/docs/adr/0016-workout-status-applied-at-read-time-everywhere.md)).
 
 ## Diagram architektury
 
