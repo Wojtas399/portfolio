@@ -24,19 +24,27 @@ const caseStudy = await caseStudyHref(locale, sharedId(project));
 const screenshot = screenshots[0];
 // Rendered image width at the media height below (h-80 / h-48), at 1x and 2x.
 const imageWidth = variant === 'featured' ? 170 : 100;
+// Each card lays its parts (name, summary, case study link, technologies, details, repository) out on rows
+// of the grid it sits in (subgrid), so each part lines up across a row of cards. A featured card adds its
+// media as the first row; a compact one puts it in a column beside the parts, once cards sit side by side
+// (md). The rows have no gap, so a card without a case study link leaves no extra space; parts are spaced
+// by their top margin (`step`) instead.
+const step = variant === 'featured' ? 'mt-4' : 'md:mt-4';
 ---
 
 <article
   aria-labelledby={headingId}
   class:list={[
-    'flex gap-6 rounded-2xl border border-line bg-surface p-5',
-    variant === 'featured' ? 'flex-col' : 'flex-col sm:flex-row sm:items-start',
+    'rounded-2xl border border-line bg-surface p-5',
+    variant === 'featured'
+      ? 'row-span-7 grid grid-rows-subgrid gap-y-0'
+      : 'flex flex-col gap-6 sm:flex-row sm:items-start md:row-span-6 md:grid md:grid-cols-[auto_1fr] md:grid-rows-subgrid md:gap-y-0',
   ]}
 >
   <div
     class:list={[
       'flex shrink-0 justify-center',
-      variant === 'featured' ? 'h-80 rounded-xl bg-canvas/60 py-4' : 'h-48',
+      variant === 'featured' ? 'mb-6 h-80 rounded-xl bg-canvas/60 py-4' : 'h-48 md:row-span-6',
     ]}
   >
     {
@@ -55,28 +63,36 @@ const imageWidth = variant === 'featured' ? 170 : 100;
     }
   </div>
 
-  <div class="flex min-w-0 flex-1 flex-col gap-4">
+  <div class:list={[variant === 'featured' ? 'contents' : 'flex min-w-0 flex-1 flex-col gap-4 md:contents']}>
     <h3 id={headingId} class:list={['font-semibold', variant === 'featured' ? 'text-2xl' : 'text-xl']}>
       {name}
     </h3>
-    <p class="text-fg-muted">{summary}</p>
+    <p class:list={['text-fg-muted', step]}>{summary}</p>
     {
-      caseStudy && (
-        <a href={caseStudy} class="self-start font-semibold text-accent underline-offset-4 hover:text-accent-hover hover:underline">
+      caseStudy ? (
+        <a
+          href={caseStudy}
+          class:list={[
+            'self-start justify-self-start font-semibold text-accent underline-offset-4 hover:text-accent-hover hover:underline',
+            step,
+          ]}
+        >
           {t('caseStudy.cardLink', { minutes: String(readingMinutes(project)) })}{' '}
           <span aria-hidden="true">→</span>
           <span class="sr-only">{` (${name})`}</span>
         </a>
+      ) : (
+        <div class="hidden md:block" />
       )
     }
-    <ul aria-label={t('projects.technologies')} class="flex flex-wrap gap-2">
+    <ul aria-label={t('projects.technologies')} class:list={['flex flex-wrap gap-2', step]}>
       {
         technologies.map((technology) => (
           <li class="rounded-full border border-line px-3 py-0.5 text-xs text-fg-muted">{technology}</li>
         ))
       }
     </ul>
-    <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+    <dl class:list={['grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm', step]}>
       <dt class="text-fg-muted">{t('projects.platforms')}</dt>
       <dd>{platforms.join(' · ')}</dd>
       <dt class="text-fg-muted">{t('projects.period')}</dt>
@@ -86,7 +102,10 @@ const imageWidth = variant === 'featured' ? 170 : 100;
     </dl>
     <a
       href={repo}
-      class="mt-auto inline-flex items-center gap-2 self-start rounded-md font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline"
+      class:list={[
+        'inline-flex items-center gap-2 self-start justify-self-start rounded-md font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline',
+        step,
+      ]}
     >
       <GitHubIcon class="size-5" />
       {t('projects.repoLink')}
