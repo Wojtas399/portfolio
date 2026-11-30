@@ -10,7 +10,7 @@ const timelines = [
       { company: 'Gotiva', role: 'React & Flutter Developer', period: 'Mar 2025 – Oct 2025' },
       { company: 'Synergity', role: 'Junior Flutter Engineer', period: 'Jan 2023 – Feb 2023' },
     ],
-    education: 'BEng in Applied Computer Science and Measurement Systems, University of Wrocław, 2020–2024',
+    education: 'Bachelor of Science: Computer Science and Measurement Systems, University of Wrocław, 2020–2024',
   },
   {
     lang: 'pl',

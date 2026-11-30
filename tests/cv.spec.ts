@@ -32,7 +32,7 @@ const cvs = [
       ],
     },
     projects: { heading: 'Projects', periods: { 'BH Cycling': 'May 2026 – present', Runnoter: 'Mar 2023 – Jan 2024' } },
-    education: { heading: 'Education', text: 'BEng in Applied Computer Science and Measurement Systems, University of Wrocław, 2020–2024' },
+    education: { heading: 'Education', text: 'Bachelor of Science: Computer Science and Measurement Systems, University of Wrocław, 2020–2024' },
     contact: { email: 'E-mail', portfolio: 'Portfolio' },
     homeLink: { section: 'Contact', name: 'View CV' },
   },
