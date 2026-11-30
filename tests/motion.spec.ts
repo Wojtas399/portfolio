@@ -82,6 +82,8 @@ for (const lang of ['en', 'pl']) {
       for (const summary of await page.locator('main summary').all()) {
         await summary.click();
       }
+      // They slide open, so the page reaches its full height once that has finished.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
       const maxScroll = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
 
       const seen = new Set<number>();

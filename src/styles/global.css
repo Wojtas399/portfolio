@@ -96,6 +96,41 @@
   }
 }
 
+/*
+ * A collapsed part (<details data-disclosure>, "Other projects"): it slides open and shut, and each time
+ * it opens, the children of its [data-disclosure-items] rise one after another. Browsers without
+ * ::details-content open it at once and still play the rise.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-disclosure] {
+    interpolate-size: allow-keywords;
+  }
+
+  [data-disclosure]::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.6s allow-discrete;
+  }
+
+  [data-disclosure][open]::details-content {
+    block-size: auto;
+  }
+
+  [data-disclosure][open] [data-disclosure-items] > * {
+    animation: reveal-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  [data-disclosure][open] [data-disclosure-items] > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  [data-disclosure][open] [data-disclosure-items] > :nth-child(n + 3) {
+    animation-delay: 0.2s;
+  }
+}
+
 @keyframes reveal-unhold {
   to {
     opacity: 1;
