@@ -1,10 +1,8 @@
 ---
 import RevealWords from './RevealWords.astro';
 import SectionLabel from './SectionLabel.astro';
-import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
-import { cvPdfPath } from '../lib/cv-pdf';
 import { displayUrl } from '../lib/display-url';
 import { getProfile } from '../lib/profile';
 
@@ -46,19 +44,13 @@ const links = [
     }
   </ul>
 
-  <p data-reveal class="mt-8 flex flex-wrap gap-4">
+  <p data-reveal class="mt-8">
     <a
-      href={`${base}${cvPdfPath(locale)}`}
+      href={`${base}cv/wojciech-piekielny-cv.pdf`}
       download
       class="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-canvas transition-colors hover:bg-accent-hover"
     >
       {t('contact.cvDownload')}
-    </a>
-    <a
-      href={getRelativeLocaleUrl(locale, 'cv/')}
-      class="inline-block rounded-full border-2 border-accent px-6 py-2.5 font-semibold text-accent transition-colors hover:bg-surface"
-    >
-      {t('contact.cv')}
     </a>
   </p>
 </section>

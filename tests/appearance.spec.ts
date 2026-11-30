@@ -19,9 +19,6 @@ function colorOf(page: Page, selector: string, property: 'backgroundColor' | 'co
   }, property);
 }
 
-// The CV is dark on screen like every page, and dark text on white paper when printed.
-const isCv = (path: string) => /(^|\/)cv\/$/.test(path);
-
 test.describe('every page of the site', () => {
   // Without JavaScript the site root shows its language links instead of redirecting, so it gets checked too.
   test.use({ javaScriptEnabled: false });
@@ -46,29 +43,6 @@ test.describe('every page of the site', () => {
         expect(background.luminance, `page background on /${path}`).toBeLessThan(0.05);
         expect((await colorOf(page, 'body', 'color')).luminance, `text on /${path}`).toBeGreaterThan(0.7);
         await expect(page.locator('html'), `color-scheme on /${path}`).toHaveCSS('color-scheme', 'dark');
-      }
-    });
-  });
-
-  test.describe('printed, as the CV PDF is', () => {
-    // axe needs JavaScript.
-    test.use({ javaScriptEnabled: true, reducedMotion: 'reduce' });
-
-    test('shows the CV as dark text on white paper, with WCAG AA contrast', async ({ page }) => {
-      const cvPaths = paths.filter(isCv);
-      expect(cvPaths).toEqual(['en/cv/', 'pl/cv/']);
-
-      for (const path of cvPaths) {
-        await page.goto(path);
-        await page.emulateMedia({ media: 'print' });
-
-        const background = await colorOf(page, 'html', 'backgroundColor');
-        expect(background.alpha, `page background on /${path}`).toBe(1);
-        expect(background.luminance, `page background on /${path}`).toBeGreaterThan(0.95);
-        expect((await colorOf(page, 'body', 'color')).luminance, `text on /${path}`).toBeLessThan(0.05);
-        await expect(page.locator('html'), `color-scheme on /${path}`).toHaveCSS('color-scheme', 'light');
-        const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
-        expect(violations, `contrast on printed /${path}`).toEqual([]);
       }
     });
   });

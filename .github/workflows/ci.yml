@@ -26,7 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Builds the site with its CV PDFs (npm run build, as the deploy does) and runs
+      # Builds the site (npm run build, as the deploy does) and runs
       # Playwright against `astro preview` of the build.
       - run: npm test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -46,10 +46,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
-        with:
-          # The action uploads dist/ as it is after this command, so the CV PDFs that
-          # `npm run build` prints with Playwright's Chromium ship with the site.
-          build-cmd: npx playwright install --with-deps chromium && npm run build
 
   deploy:
     name: Deploy to GitHub Pages

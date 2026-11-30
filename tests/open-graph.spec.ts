@@ -60,10 +60,6 @@ test('the home page and every case study, in each language, have a preview image
     images.set(image, path);
   }
 
-  // Other pages show the home page's image in their language.
-  for (const path of pages.filter((path) => /^[a-z]{2}\/cv\/$/.test(path))) {
-    expect(await previewImage(page, path), `${path} preview image`).toBe(await previewImage(page, path.slice(0, 3)));
-  }
   expect(await previewImage(page, ''), 'the site root preview image').toBe(await previewImage(page, 'en/'));
 });
 

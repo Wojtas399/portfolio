@@ -8,8 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && npm run cv:pdf",
-    "cv:pdf": "node scripts/cv-pdf.ts",
+    "build": "astro check && astro build",
     "preview": "astro preview",
     "test": "playwright test",
     "astro": "astro"
